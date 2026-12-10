@@ -6,41 +6,44 @@
 
 ## 1. Contact & location
 
-- **Indirizzo / Address:** TODO (e.g. Via XX Settembre 00, 21100 Varese VA)
-- **Telefono / Phone:** TODO
-- **Email:** TODO
-- **Orari / Hours:**
-  - Lunedì / Monday: TODO (or "Chiuso / Closed")
-  - Martedì / Tuesday: TODO
-  - Mercoledì / Wednesday: TODO
-  - Giovedì / Thursday: TODO
-  - Venerdì / Friday: TODO
-  - Sabato / Saturday: TODO
-  - Domenica / Sunday: TODO
+- **Indirizzo / Address:** Via Cavallotti 4, Varese
+- **Telefono / Phone:** _da definire_ (not yet available)
+- **Email:** mangiadischipub@gmail.com
+- **Orari / Hours:** Tutti i giorni · 18:00 – 02:00
+  _(Da confermare se c'è una chiusura settimanale.)_
 - **Social:**
-  - Instagram: TODO
-  - Facebook: TODO
-  - Other: TODO
+  - Instagram: [@mangiadischi_pub_varese](https://instagram.com/mangiadischi_pub_varese)
+  - Facebook: _nessuno / TBA_
+  - Other: _TBA_
 
 ---
 
 ## 2. Hero / tagline
 
-**Italiano** (1–2 short lines):
-> TODO — es. "Vinile, birra artigianale e pinsa romana nel cuore di Varese."
+**Italiano** (headline):
+> **Sounds Good**
+> _(Tagline minimale, forte. Si usa come headline principale della homepage.)_
 
-**English** (1–2 short lines, or leave blank and Claude will translate):
-> TODO
+**English** (same word, same vibe):
+> **Sounds Good**
 
 ---
 
 ## 3. About us / Chi siamo
 
-**Italiano** — storia del pub, 1–3 paragrafi:
-> TODO
+**Brief dal cliente:** _musica · relax · food · vibes_ (4 pilastri — da espandere in copy).
 
-**English** — same story in English, or leave blank for Claude to translate:
-> TODO
+**Italiano** — bozza basata sui 4 pilastri (da confermare):
+
+> **Musica.** Il nome parla da sé: _mangiadischi_. Un pub costruito attorno al vinile, al rock che non invecchia, ai 45 giri che ancora ti fanno battere il piede.
+>
+> **Relax.** Un posto dove rallentare. Luci basse, suoni caldi, nessuna fretta. Resta quanto vuoi.
+>
+> **Food.** Cucina italiana onesta — pinsa romana, hamburger, taglieri, primi di casa. Tutto con il nome di una canzone o di una band che ami.
+>
+> **Vibes.** Più che un pub: un posto dove tornare. Perché qui, semplicemente, _sounds good_.
+
+**English** — translation pending (same structure).
 
 ---
 

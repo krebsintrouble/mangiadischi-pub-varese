@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chi siamo — Mangiadischi Pub Varese</title>
+
+  <meta name="description" content="Mangiadischi Pub Varese — un pub costruito attorno al vinile, al rock e alla cucina italiana. Musica, relax, food, vibes a Varese." />
+  <meta name="theme-color" content="#141313" />
+
+  <link rel="icon" type="image/png" href="../assets/images/logo.png" />
+  <link rel="apple-touch-icon" href="../assets/images/logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Chi siamo — Mangiadischi Pub Varese" />
+  <meta property="og:description" content="Un pub costruito attorno al vinile, al rock e alla cucina italiana." />
+  <meta property="og:image" content="../assets/images/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@400;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+
+  <style>
+    /* Page hero */
+    .page-hero {
+      padding: clamp(72px, 10vw, 128px) 24px clamp(48px, 7vw, 72px);
+      max-width: 1280px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .page-hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(44px, 8vw, 88px);
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+    .page-hero .lede {
+      max-width: 60ch;
+      margin: 0 auto;
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: var(--ink-muted);
+    }
+
+    /* Story section */
+    .story {
+      padding: clamp(48px, 7vw, 88px) 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .story-block {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      padding: 32px 28px;
+    }
+    .story-block .block-num {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin: 0 0 14px;
+    }
+    .story-block h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .story-block p {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Pull-quote */
+    .pullquote {
+      padding: clamp(56px, 8vw, 96px) 24px;
+      background: var(--surface-dim);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: center;
+    }
+    .pullquote blockquote {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .pullquote blockquote em { font-style: italic; opacity: 0.85; }
+    .pullquote .attrib {
+      margin-top: 20px;
+      font-family: "Red Hat Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    /* Visit (reuse) */
+    .visit { padding: clamp(56px, 8vw, 96px) 24px; max-width: 1280px; margin: 0 auto; }
+    .visit-head { text-align: center; margin-bottom: clamp(32px, 5vw, 48px); }
+    .visit-head h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .visit-head p { color: var(--ink-muted); margin: 0; max-width: 52ch; margin-inline: auto; }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand">
+        <img src="../assets/images/logo.png" alt="" />
+        <span class="name">Mangiadischi</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menù</a>
+        <a href="chi-siamo.html" class="active">Chi siamo</a>
+        <span class="lang-switch" aria-label="Lingua">
+          <span class="active">IT</span>
+          <span class="disabled" title="English coming soon">EN</span>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <p class="eyebrow">Chi siamo</p>
+    <h1>Un pub, un giradischi, una tavola.</h1>
+    <p class="lede">Mangiadischi è nato intorno a una piccola idea: la musica che ami e il cibo che ti fa stare bene, nello stesso posto, alla stessa ora, senza fretta.</p>
+  </section>
+
+  <!-- ===== STORY GRID ===== -->
+  <section class="story">
+    <div class="story-grid">
+      <article class="story-block">
+        <p class="block-num">01 — Musica</p>
+        <h2>Il nome parla da sé.</h2>
+        <p>Il <em>mangiadischi</em> era il piccolo giradischi portatile degli anni '60: lo aprivi, ci infilavi un 45 giri, e la musica partiva. È da lì che prende il nome il nostro pub — dal rock che non invecchia, dal soul, dal blues, dai dischi che fanno ancora battere il piede.</p>
+      </article>
+      <article class="story-block">
+        <p class="block-num">02 — Relax</p>
+        <h2>Prenditi il tuo tempo.</h2>
+        <p>Luci basse, suoni caldi, nessuno che ti dice di sbrigarti. Un posto dove rallentare dopo il lavoro, incontrare qualcuno, o semplicemente startene da solo con un disco e una birra. Resta quanto vuoi.</p>
+      </article>
+      <article class="story-block">
+        <p class="block-num">03 — Food</p>
+        <h2>Cucina onesta, nomi sinceri.</h2>
+        <p>Pinsa romana, hamburger, taglieri, primi di casa — con una regola: ogni piatto porta il nome di una canzone, di una band o di un'artista che amiamo. "Sultan of Swing", "Bohemian Rhapsody", "Mina", "Ring of Fire". Perché un menù è anche una playlist.</p>
+      </article>
+      <article class="story-block">
+        <p class="block-num">04 — Vibes</p>
+        <h2>Più che un pub.</h2>
+        <p>Un posto dove tornare. Un posto che riconosci quando entri. Un posto che, semplicemente, ti sta bene addosso. Perché alla fine è lì che vogliamo arrivare: a farti dire — <em>sounds good</em>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== PULL QUOTE ===== -->
+  <section class="pullquote">
+    <blockquote>
+      "Un menù è anche <em>una playlist</em>. Scegli la tua traccia."
+    </blockquote>
+    <p class="attrib">Mangiadischi Pub · Varese</p>
+  </section>
+
+  <!-- ===== VISIT ===== -->
+  <section class="visit" id="visita">
+    <div class="visit-head">
+      <p class="eyebrow">Ghost Track · Dove siamo</p>
+      <h2>Vieni a trovarci.</h2>
+      <p>In centro a Varese, aperti ogni sera dalle 18:00 fino a tardi.</p>
+    </div>
+    <div class="info-grid">
+      <article class="info-card">
+        <h3>Indirizzo</h3>
+        <p>Via Cavallotti 4</p>
+        <p>21100 Varese</p>
+      </article>
+      <article class="info-card">
+        <h3>Orari</h3>
+        <p>Tutti i giorni</p>
+        <p class="mono">18:00 — 02:00</p>
+      </article>
+      <article class="info-card">
+        <h3>Contatti</h3>
+        <a href="mailto:mangiadischipub@gmail.com">mangiadischipub@gmail.com</a>
+        <p class="todo">Telefono in arrivo</p>
+      </article>
+      <article class="info-card">
+        <h3>Seguici</h3>
+        <a href="https://instagram.com/mangiadischi_pub_varese" target="_blank" rel="noopener">Instagram · @mangiadischi_pub_varese</a>
+      </article>
+    </div>
+    <div style="text-align:center; margin-top: clamp(32px, 5vw, 48px);">
+      <a href="menu.html" class="btn primary">Sfoglia il menù</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <h3>Dove siamo</h3>
+        <p>Via Cavallotti 4</p>
+        <p>21100 Varese, Italia</p>
+      </div>
+      <div>
+        <h3>Orari</h3>
+        <p>Tutti i giorni</p>
+        <p>18:00 — 02:00</p>
+      </div>
+      <div>
+        <h3>Contatti</h3>
+        <a href="mailto:mangiadischipub@gmail.com">mangiadischipub@gmail.com</a>
+        <p class="todo">Telefono in arrivo</p>
+      </div>
+      <div>
+        <h3>Seguici</h3>
+        <a href="https://instagram.com/mangiadischi_pub_varese" target="_blank" rel="noopener">@mangiadischi_pub_varese</a>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      Mangiadischi Pub Varese · 2026 · Sounds Good
+    </div>
+  </footer>
+</body>
+</html>

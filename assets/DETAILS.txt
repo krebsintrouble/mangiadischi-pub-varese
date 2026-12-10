@@ -1,0 +1,17 @@
+  1. Contact info (address, phone, email) — unblocks the footer across all pages
+  2. Opening hours — unblocks the footer + will be on the About page
+  3. Hamburger allergens — kitchen's call, so you'll need to ask
+  4. Hero copy (1-2 lines in Italian describing the pub vibe) — unblocks the homepage
+  5. About us short story — unblocks the About page
+  6. Instagram/Facebook handles — unblocks social links
+  7. Drinks menu (optional for now — menu page works without it)
+
+
+
+1. mangiadischipub@gmail.com / via cavallotti 4 , varese / N/A
+2. 18:00 - 02:00
+3. TBA
+4. Sounds Good
+5. About music relax food vibes
+6. mangiadischi_pub_varese - instagram
+7. TBA

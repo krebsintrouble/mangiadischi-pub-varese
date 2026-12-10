@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mangiadischi Pub Varese — Sounds Good</title>
+
+  <meta name="description" content="Mangiadischi Pub Varese — vinile, cucina e birre in Via Cavallotti 4. Un pub dove la musica è di casa. Aperto tutti i giorni dalle 18:00." />
+  <meta name="theme-color" content="#141313" />
+
+  <link rel="icon" type="image/png" href="../assets/images/logo.png" />
+  <link rel="apple-touch-icon" href="../assets/images/logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mangiadischi Pub Varese — Sounds Good" />
+  <meta property="og:description" content="Vinile, cucina e birre in Via Cavallotti 4, Varese. Un pub dove la musica è di casa." />
+  <meta property="og:image" content="../assets/images/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@400;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+
+  <style>
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 68px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(48px, 10vw, 120px) 24px clamp(48px, 7vw, 80px);
+      background:
+        radial-gradient(1000px 500px at 50% 0%, rgba(244,240,239,0.05), transparent 60%),
+        var(--surface);
+      overflow: hidden;
+    }
+    .hero .logo-ring {
+      width: clamp(96px, 15vw, 140px);
+      height: auto;
+      margin-bottom: clamp(24px, 4vw, 40px);
+      filter: drop-shadow(0 6px 20px rgba(0,0,0,0.4));
+    }
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(56px, 13vw, 160px);
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+      margin: 0 0 clamp(18px, 3vw, 28px);
+      color: var(--ink);
+    }
+    .hero .hero-subline {
+      max-width: 44ch;
+      margin: 0 auto clamp(28px, 5vw, 44px);
+      font-size: clamp(14px, 1.8vw, 18px);
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .hero .cta-row {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero .scroll-hint {
+      margin-top: clamp(40px, 7vw, 72px);
+      font-family: "Red Hat Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      opacity: 0.7;
+    }
+
+    /* ===== PILLARS ===== */
+    .pillars {
+      background: var(--surface-dim);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .pillars-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(56px, 8vw, 96px) 24px;
+    }
+    .pillars-head {
+      text-align: center;
+      margin-bottom: clamp(36px, 5vw, 56px);
+    }
+    .pillars-head h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .pillars-head p {
+      color: var(--ink-muted);
+      max-width: 52ch;
+      margin: 0 auto;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .pillar {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      padding: 28px 24px;
+      transition: border-color 150ms ease-out, transform 200ms ease-out, background 150ms ease-out;
+    }
+    .pillar:hover {
+      border-color: var(--ink-dim);
+      transform: translateY(-2px);
+      background: var(--surface-container);
+    }
+    .pillar .pillar-num {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin: 0 0 12px;
+    }
+    .pillar h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .pillar p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* ===== MENU TEASER ===== */
+    .menu-teaser {
+      padding: clamp(56px, 8vw, 96px) 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .menu-teaser-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(32px, 5vw, 48px);
+      flex-wrap: wrap;
+    }
+    .menu-teaser-head h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+    .menu-teaser-head .eyebrow {
+      margin-bottom: 8px;
+    }
+    .tracklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .tracklist li {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 4px;
+      border-bottom: 1px solid var(--outline-variant);
+      transition: background 150ms ease-out, padding-left 200ms ease-out;
+    }
+    .tracklist li:hover {
+      background: var(--surface-container-low);
+      padding-left: 16px;
+    }
+    .tracklist li a {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex: 1;
+      text-decoration: none;
+      color: inherit;
+    }
+    .tracklist .track-num {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      flex-shrink: 0;
+      width: 32px;
+    }
+    .tracklist .track-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(20px, 2.5vw, 28px);
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+    .tracklist .track-sub {
+      flex: 1;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+    .tracklist .track-arrow {
+      font-family: "Red Hat Mono", monospace;
+      color: var(--ink-dim);
+      transition: color 150ms ease-out, transform 200ms ease-out;
+    }
+    .tracklist li:hover .track-arrow {
+      color: var(--ink);
+      transform: translateX(4px);
+    }
+    .menu-teaser-footer {
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    /* ===== VISIT (CONTACT) ===== */
+    .visit {
+      background: var(--surface-dim);
+      border-top: 1px solid var(--outline-variant);
+      padding: clamp(56px, 8vw, 96px) 24px;
+    }
+    .visit-inner { max-width: 1280px; margin: 0 auto; }
+    .visit-head {
+      text-align: center;
+      margin-bottom: clamp(32px, 5vw, 48px);
+    }
+    .visit-head h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .visit-head p { color: var(--ink-muted); margin: 0; max-width: 52ch; margin-inline: auto; }
+
+    @media (max-width: 640px) {
+      .menu-teaser-head { flex-direction: column; align-items: flex-start; }
+      .tracklist li { gap: 14px; padding: 16px 4px; }
+      .tracklist .track-num { width: 24px; font-size: 10px; }
+      .tracklist .track-name { font-size: 18px; }
+      .tracklist .track-sub { display: none; }
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand">
+        <img src="../assets/images/logo.png" alt="" />
+        <span class="name">Mangiadischi</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="menu.html">Menù</a>
+        <a href="chi-siamo.html">Chi siamo</a>
+        <span class="lang-switch" aria-label="Lingua">
+          <span class="active">IT</span>
+          <span class="disabled" title="English coming soon">EN</span>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <img src="../assets/images/logo.png" alt="Mangiadischi Pub Varese" class="logo-ring" />
+    <h1>Sounds Good.</h1>
+    <p class="hero-subline">
+      Un pub a Varese dove la musica è di casa.<br />
+      Vinile, cucina e birre, dalle 18:00 fino a tardi.
+    </p>
+    <div class="cta-row">
+      <a href="menu.html" class="btn primary">Sfoglia il menù</a>
+      <a href="chi-siamo.html" class="btn secondary">Chi siamo</a>
+    </div>
+    <p class="scroll-hint">Via Cavallotti 4 · Varese</p>
+  </section>
+
+  <!-- ===== PILLARS ===== -->
+  <section class="pillars" id="pillars">
+    <div class="pillars-inner">
+      <header class="pillars-head">
+        <p class="eyebrow">Side A · Il concept</p>
+        <h2>Musica, relax, food, vibes.</h2>
+        <p>Quattro pilastri, un solo posto. Un pub costruito attorno al vinile e al rock che non invecchia.</p>
+      </header>
+      <div class="pillars-grid">
+        <article class="pillar">
+          <p class="pillar-num">01 — Musica</p>
+          <h3>Musica.</h3>
+          <p>Il nome parla da sé: <em>mangiadischi</em>. Costruito attorno al vinile, al rock che non invecchia, ai 45 giri che fanno ancora battere il piede.</p>
+        </article>
+        <article class="pillar">
+          <p class="pillar-num">02 — Relax</p>
+          <h3>Relax.</h3>
+          <p>Luci basse, suoni caldi, nessuna fretta. Un posto dove rallentare — e restare quanto vuoi.</p>
+        </article>
+        <article class="pillar">
+          <p class="pillar-num">03 — Food</p>
+          <h3>Food.</h3>
+          <p>Cucina italiana onesta: pinsa romana, hamburger, taglieri, primi di casa. Ogni piatto porta il nome di una canzone o di una band che ami.</p>
+        </article>
+        <article class="pillar">
+          <p class="pillar-num">04 — Vibes</p>
+          <h3>Vibes.</h3>
+          <p>Più che un pub: un posto dove tornare. Perché qui, semplicemente, <em>sounds good</em>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU TEASER ===== -->
+  <section class="menu-teaser" id="menu-teaser">
+    <header class="menu-teaser-head">
+      <div>
+        <p class="eyebrow">Side B · Tracklist</p>
+        <h2>Il menù, traccia per traccia.</h2>
+      </div>
+      <a href="menu.html" class="btn-ghost">Menù completo</a>
+    </header>
+    <ol class="tracklist">
+      <li><a href="menu.html#intro"><span class="track-num">01</span><span class="track-name">Intro · Soundcheck</span><span class="track-sub">Antipasti — taglieri, fritti, gnocchi</span><span class="track-arrow">→</span></a></li>
+      <li><a href="menu.html#strofa"><span class="track-num">02</span><span class="track-name">Strofa · Lato A</span><span class="track-sub">Primi — gramigna del Toni, gnocchi al ragù</span><span class="track-arrow">→</span></a></li>
+      <li><a href="menu.html#ritornello"><span class="track-num">03</span><span class="track-name">Ritornello · Lato B</span><span class="track-sub">Secondi — costine, stinco, galletto, tagliata</span><span class="track-arrow">→</span></a></li>
+      <li><a href="menu.html#giri-45"><span class="track-num">04</span><span class="track-name">I 45 Giri</span><span class="track-sub">Panini — Il Frontman, Il Chitarrista, Il Bassista</span><span class="track-arrow">→</span></a></li>
+      <li><a href="menu.html#giri-33"><span class="track-num">05</span><span class="track-name">I 33 Giri</span><span class="track-sub">Hamburger — AC/DC, Led Zeppelin, Guns N' Roses</span><span class="track-arrow">→</span></a></li>
+      <li><a href="menu.html#unplugged"><span class="track-num">06</span><span class="track-name">Unplugged · Remix</span><span class="track-sub">Pinse — Pop, Rock, Blues, Reggae, Funky</span><span class="track-arrow">→</span></a></li>
+      <li><a href="menu.html#assolo"><span class="track-num">07</span><span class="track-name">Assolo · Hit Parade</span><span class="track-sub">Sfiziosità — Mina, Shakira, Red Hot Chili Peppers</span><span class="track-arrow">→</span></a></li>
+      <li><a href="menu.html#mixer"><span class="track-num">08</span><span class="track-name">Mixer</span><span class="track-sub">Contorni — patate, verdure grigliate, purè</span><span class="track-arrow">→</span></a></li>
+    </ol>
+    <div class="menu-teaser-footer">
+      <a href="menu.html" class="btn primary">Apri il menù completo</a>
+    </div>
+  </section>
+
+  <!-- ===== VISIT ===== -->
+  <section class="visit" id="visita">
+    <div class="visit-inner">
+      <header class="visit-head">
+        <p class="eyebrow">Ghost Track · Vieni a trovarci</p>
+        <h2>Dove e quando.</h2>
+        <p>Siamo in centro a Varese, aperti ogni sera dalle 18:00 fino a tardi.</p>
+      </header>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>Indirizzo</h3>
+          <p>Via Cavallotti 4</p>
+          <p>21100 Varese</p>
+        </article>
+        <article class="info-card">
+          <h3>Orari</h3>
+          <p>Tutti i giorni</p>
+          <p class="mono">18:00 — 02:00</p>
+        </article>
+        <article class="info-card">
+          <h3>Contatti</h3>
+          <a href="mailto:mangiadischipub@gmail.com">mangiadischipub@gmail.com</a>
+          <p class="todo">Telefono in arrivo</p>
+        </article>
+        <article class="info-card">
+          <h3>Seguici</h3>
+          <a href="https://instagram.com/mangiadischi_pub_varese" target="_blank" rel="noopener">Instagram · @mangiadischi_pub_varese</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <h3>Dove siamo</h3>
+        <p>Via Cavallotti 4</p>
+        <p>21100 Varese, Italia</p>
+      </div>
+      <div>
+        <h3>Orari</h3>
+        <p>Tutti i giorni</p>
+        <p>18:00 — 02:00</p>
+      </div>
+      <div>
+        <h3>Contatti</h3>
+        <a href="mailto:mangiadischipub@gmail.com">mangiadischipub@gmail.com</a>
+        <p class="todo">Telefono in arrivo</p>
+      </div>
+      <div>
+        <h3>Seguici</h3>
+        <a href="https://instagram.com/mangiadischi_pub_varese" target="_blank" rel="noopener">@mangiadischi_pub_varese</a>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      Mangiadischi Pub Varese · 2026 · Sounds Good
+    </div>
+  </footer>
+</body>
+</html>

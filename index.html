@@ -3,262 +3,31 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mangiadischi Pub Varese — Apriamo presto · Opening soon</title>
-
-  <meta name="description" content="Mangiadischi Pub Varese — vinile, cucina e birre artigianali nel cuore di Varese. Apriamo presto. Vinyl, kitchen and craft beer in Varese. Opening soon." />
+  <title>Mangiadischi Pub Varese</title>
+  <meta name="description" content="Mangiadischi Pub Varese — un pub a Varese dove la musica è di casa. Vinile, cucina e birre in Via Cavallotti 4." />
   <meta name="theme-color" content="#141313" />
-
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
-  <link rel="apple-touch-icon" href="assets/images/logo.png" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mangiadischi Pub Varese — Apriamo presto" />
-  <meta property="og:description" content="Vinile, cucina e birre artigianali nel cuore di Varese. Apriamo presto · Opening soon." />
+  <meta property="og:title" content="Mangiadischi Pub Varese — Sounds Good" />
+  <meta property="og:description" content="Un pub a Varese dove la musica è di casa. Via Cavallotti 4." />
   <meta property="og:image" content="assets/images/logo.png" />
-  <meta name="twitter:card" content="summary" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@400;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --surface: #141313;
-      --surface-dim: #0E0E0E;
-      --surface-container: #201F1F;
-      --ink: #F4F0EF;
-      --ink-muted: #C4C7C7;
-      --outline: #444748;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background: var(--surface);
-      color: var(--ink);
-      font-family: "Mulish", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      background:
-        radial-gradient(1200px 600px at 50% -10%, rgba(244,240,239,0.04), transparent 60%),
-        radial-gradient(900px 500px at 50% 110%, rgba(244,240,239,0.03), transparent 60%),
-        var(--surface);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .page {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 48px 24px;
-      max-width: 720px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .logo {
-      width: clamp(140px, 28vw, 220px);
-      height: auto;
-      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5));
-      margin-bottom: clamp(24px, 4vw, 40px);
-    }
-
-    .eyebrow {
-      font-family: "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin: 0 0 clamp(16px, 3vw, 24px);
-    }
-
-    .headline {
-      font-family: "Playfair Display", Georgia, serif;
-      font-weight: 700;
-      font-size: clamp(36px, 7vw, 64px);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-
-    .headline .divider {
-      display: inline-block;
-      width: 40px;
-      height: 1px;
-      background: var(--outline);
-      vertical-align: middle;
-      margin: 0 16px 10px;
-    }
-
-    .headline .en {
-      color: var(--ink-muted);
-      font-style: italic;
-      font-weight: 600;
-      font-size: 0.72em;
-    }
-
-    .subline {
-      margin: clamp(20px, 4vw, 32px) auto 0;
-      max-width: 44ch;
-      font-size: clamp(14px, 2vw, 17px);
-      line-height: 1.6;
-      color: var(--ink-muted);
-    }
-
-    .subline .en {
-      display: block;
-      margin-top: 6px;
-      font-style: italic;
-      opacity: 0.75;
-    }
-
-    .meta {
-      margin-top: clamp(40px, 7vw, 64px);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 24px;
-      justify-content: center;
-      font-family: "Red Hat Mono", ui-monospace, monospace;
-      font-size: 12px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .meta span::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background: var(--ink);
-      opacity: 0.6;
-    }
-
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: clamp(32px, 6vw, 48px);
-      padding: 14px 26px;
-      border: 1px solid var(--outline);
-      background: transparent;
-      color: var(--ink);
-      font-family: "Red Hat Mono", monospace;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 9999px;
-      transition: background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
-    }
-    .cta:hover {
-      background: var(--ink);
-      color: var(--surface);
-      border-color: var(--ink);
-    }
-    .cta::after {
-      content: "→";
-      font-family: inherit;
-      letter-spacing: 0;
-    }
-
-    .cta-note {
-      margin-top: 14px;
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      opacity: 0.6;
-      font-family: "Red Hat Mono", monospace;
-    }
-
-    footer.site-footer {
-      padding: 24px;
-      text-align: center;
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      opacity: 0.6;
-      border-top: 1px solid var(--outline);
-      font-family: "Red Hat Mono", ui-monospace, monospace;
-    }
-
-    @media (max-width: 480px) {
-      .headline .divider { display: none; }
-      .headline .en {
-        display: block;
-        margin-top: 4px;
-        font-size: 0.65em;
-      }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .logo { animation: rise 600ms ease-out both; }
-      .eyebrow, .headline, .subline, .meta { animation: fade 800ms ease-out both; }
-      .eyebrow { animation-delay: 100ms; }
-      .headline { animation-delay: 150ms; }
-      .subline { animation-delay: 300ms; }
-      .meta { animation-delay: 450ms; }
-
-      @keyframes rise {
-        from { opacity: 0; transform: translateY(12px); }
-        to   { opacity: 1; transform: translateY(0); }
-      }
-      @keyframes fade {
-        from { opacity: 0; transform: translateY(6px); }
-        to   { opacity: 1; transform: translateY(0); }
-      }
-    }
-  </style>
+  <!-- Prefer the browser's language if available; fall back to Italian. -->
+  <script>
+    (function () {
+      var supported = ['it', 'en'];
+      var available = ['it']; /* EN coming soon — IT only for now */
+      var lang = (navigator.language || 'it').slice(0, 2).toLowerCase();
+      var target = (available.indexOf(lang) !== -1) ? lang : 'it';
+      location.replace(target + '/index.html');
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=it/index.html" />
+  <link rel="canonical" href="it/index.html" />
 </head>
-<body>
-  <main class="page">
-    <img src="assets/images/logo.png" alt="Mangiadischi Pub Varese" class="logo" />
-
-    <p class="eyebrow">Varese · Italia</p>
-
-    <h1 class="headline">
-      Apriamo presto
-      <span class="divider" aria-hidden="true"></span>
-      <span class="en">Opening soon</span>
-    </h1>
-
-    <p class="subline">
-      Vinile, cucina e birre artigianali nel cuore di Varese.
-      <span class="en">Vinyl, kitchen and craft beer in the heart of Varese.</span>
-    </p>
-
-    <div class="meta" aria-hidden="true">
-      <span>Vinyl</span>
-      <span>Kitchen</span>
-      <span>Taps &amp; Cellar</span>
-    </div>
-
-    <a href="it/menu.html" class="cta">Sfoglia il menù</a>
-    <p class="cta-note">Anteprima · Preview</p>
-  </main>
-
-  <footer class="site-footer">
-    Mangiadischi Pub Varese · 2026
-  </footer>
+<body style="background:#141313;color:#F4F0EF;font-family:system-ui,sans-serif;margin:0;padding:48px 24px;text-align:center;">
+  <p>Ti stiamo portando alla versione italiana del sito…</p>
+  <p><a href="it/index.html" style="color:#F4F0EF;">Clicca qui se non vieni reindirizzato</a></p>
 </body>
 </html>
