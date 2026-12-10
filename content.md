@@ -1,6 +1,6 @@
 # Mangiadischi Pub Varese — Content
 
-> Fill in whatever you have. Leave the `TODO` lines for anything you don't know yet — Claude will use Stitch placeholders for those or ask again. You can write in Italian; English translations can be drafted by Claude unless you want to write them yourself.
+> Source of truth for the website copy. Fill TODO lines as info becomes available. Claude will read this file and translate it into the pages on each build.
 
 ---
 
@@ -46,36 +46,84 @@
 
 ## 4. Menu — Cucina (Food)
 
-> For each item: Name · Description · Price · Allergens (comma-separated numbers from the EU list below) · optional Kitchen tag
-> EU allergen codes:
-> 01 Glutine · 02 Crostacei · 03 Uova · 04 Pesce · 05 Arachidi · 06 Soia · 07 Latte/Latticini · 08 Frutta a guscio · 09 Sedano · 10 Senape · 11 Sesamo · 12 Solfiti · 13 Lupini · 14 Molluschi
+> **Decisions (locked 2026-12-10):**
+> - **Prices:** hidden for now — add later
+> - **Dual names:** show both slash-separated on the card
+> - **Allergens:** EU codes [01]–[14] (01 Glutine · 02 Crostacei · 03 Uova · 04 Pesce · 05 Arachidi · 06 Soia · 07 Latte/Latticini · 08 Frutta a guscio · 09 Sedano · 10 Senape · 11 Sesamo · 12 Solfiti · 13 Lupini · 14 Molluschi)
+> - **Missing allergens:** mark `TBD` on the card until kitchen confirms
 
-Example row (delete and replace):
-- **Smash Vinyl Burger** — Doppio smash di manzo, cheddar stagionato, bacon croccante, salsa della casa, bun artigianale. · €14.00 · Allergeni: 01, 03, 07, 10
+### 4.1 Intro / Soundcheck (Antipasti)
 
-### Hamburger / Smash
+- **Sultan of Swing** — Tagliere di salumi, formaggi, miele e pinsa al rosmarino. · Allergeni: 03, 06, 09, 10, 11, 13
+- **Disco Inferno** — Gran fritto: anelli di cipolla, roasti, mozzarelle stick, jalapeño, alette di pollo, patatine fritte con salse. · Allergeni: 03, 06, 09, 10, 11, 14
+- **Il Mangiadischi** — Super tagliere composto da Sultan of Swing + Disco Inferno. · Allergeni: 03, 06, 09, 10, 11, 13, 14
+- **C'è Chi Dice No** — Gnocco fritto, prosciutto crudo di alta qualità, stracciatella. · Allergeni: 03, 06, 09, 10
 
-- TODO
-- TODO
+### 4.2 Strofa / Lato A (Primi)
 
-### Pinsa Romana
+- **Gramigna del Toni** — Pasta gramigna, salsiccia, pomodoro e panna. · Allergeni: 03, 07, 09, 11, 14
+- **Gnocchi al Ragù della Nonna (del Toni)** — Gnocchi di patate con ragù (pomodoro, carne macinata, salsiccia). · Allergeni: 09, 12, 14
+- **[Primo #3 — in arrivo]** — Riso alla Pilota *o* Zuppa di Cipolle (TBD). · Allergeni: TBD
 
-- TODO
-- TODO
+### 4.3 Ritornello / Lato B (Secondi)
 
-### Antipasti / Starters
+- **We Are the Champions** — Deliziose costine cotte a bassa temperatura con salsa BBQ, servite con patate fritte. Disponibile mezza baffa o baffa intera. · Allergeni: 07, 09, 11
+- **Bohemian Rhapsody** — Stinco di maiale cotto a bassa temperatura, laccato alla Guinness, servito con patate fritte. · Allergeni: 03, 06, 09, 10
+- **Little Red Rooster** — Galletto marinato e speziato cotto alla piastra, servito con patate fritte. · Allergeni: 09, 11, 12
+- **Evergreen · L'Italiano (Toto Cutugno)** — Tagliata di manzo con rucola, pomodorini e scaglie di grana, servita con patate fritte. · Allergeni: 03, 09
+- **Tutto il Resto è Noia** — Cotoletta di pollo con fontina e prosciutto cotto, servita con patate fritte. · Allergeni: 03, 09, 14
+- **Ring of Fire** — Spiedini di carne (maiale/pollo) e verdure selezionate, serviti con patate fritte. · Allergeni: 09, 11, 12
 
-- TODO
+### 4.4 I 45 Giri (Panini)
 
-### Dolci / Desserts
+- **Il Frontman · Il Rocchettaro** — Pane croccante con pulled pork, bacon, salsa BBQ e maionese alla birra. · Allergeni: 03, 06*, 07, 09, 10, 11, 12, 14  *(06 dipende dal pane)*
+- **Il Chitarrista · Il Metallaro** — Pane croccante con pollo, insalata, cetrioli, pomodoro e maionese all'erba cipollina. · Allergeni: 03*, 06, 09, 10, 11, 12, 14  *(03 dipende se il pollo è impanato)*
+- **Il Bassista · Il Jazzista** — Pane croccante, porchetta, provola affumicata, patate al forno speziate e fondo di carne. · Allergeni: 03, 06, 09, 10, 12, 14
+- **Il Batterista · Il Produttore · Il Punk** — Pane croccante con salsiccia, peperoni, cipolla, insalata, formaggio e salsa rosa. · Allergeni: TBD *(da confermare)*
+- **Il Tastierista · Il Fonico · L'Hippie** — Club sandwich a tre strati con prosciutto cotto, uovo, bacon, lattuga gentile, pomodoro ramato, cetrioli e maionese. · Allergeni: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14
 
-- TODO
+### 4.5 I 33 Giri (Hamburger)
+
+> Note: per tema, tutti gli hamburger portano nomi femminili / di band — il nome "sensibilità" della sezione.
+> Allergeni di tutta la categoria: **TBD** — in attesa di conferma dalla cucina.
+
+- **AC/DC · Rolling Stones** — Hamburger di manzo, scamorza affumicata, funghi trifolati e maionese al tartufo, serviti con patate fritte. · Allergeni: TBD
+- **Led Zeppelin · Metallica** — Singola carne di manzo, crema di zola, bacon, rucola, cipolla croccante e maionese al pepe nero. · Allergeni: TBD
+- **Guns N' Roses · Pink Floyd** — Doppia carne di manzo, cheddar, bacon, cipolla caramellata e salsa BBQ, serviti con patate fritte. · Allergeni: TBD
+- **Litfiba · PFM** — Hamburger di pollo fritto croccante, insalata gentile, cetrioli e salsa piccante, serviti con patate fritte. · Allergeni: TBD
+- **Nirvana · The Beatles** — Hamburger di verdure, pomodoro ramato, songino e salsa guacamole, serviti con patate fritte. · Allergeni: TBD
+
+### 4.6 Unplugged · Remix (Pinse)
+
+- **Pop · Margherita** — Pomodoro San Marzano DOP, mozzarella, basilico fresco e olio EVO. · Allergeni: 02, 05, 08
+- **Rock · Würstel e Patatine** — Pomodoro San Marzano DOP, mozzarella, würstel e patatine. · Allergeni: 05, 08, 09
+- **Blues · Crudo e Bufala** — Pomodoro San Marzano DOP, mozzarella di bufala e prosciutto crudo. · Allergeni: 08, 09
+- **Reggae · Napoli** — Pomodoro San Marzano DOP, mozzarella, acciughe, olive, origano e olio EVO. · Allergeni: 09, 11, 14
+- **Funky · Diavola** — Pomodoro San Marzano DOP, mozzarella e spianata calabra. · Allergeni: 08, 09, 10
+
+### 4.7 Assolo · Ghost Track · Hit Parade (Sfiziosità)
+
+- **Vita Spericolata** — Alette di pollo servite con salsa BBQ. · Allergeni: 04, 05, 06
+- **Red Hot Chili Peppers** — Jalapeño, peperoncini ripieni di formaggio fuso, impanati e fritti. · Allergeni: 01, 02, 03
+- **Pippo Baudo** — Patatine fritte con buccia affogate in salsa cheddar e bacon croccante. · Allergeni: 02, 05, 09
+- **Mike Buongiorno** — Patate "twister" speziate e fritte. · Allergeni: 01, 02, 03
+- **Mina** — Anelli di cipolla pastellati alla birra. · Allergeni: 02, 04, 08
+- **Aretha Franklin** — Mozzarella stick filanti con maionese all'erba cipollina. · Allergeni: 05, 08, 10
+- **Shakira** — NACHOS: tortillas di chips calde con chili di carne, formaggio fuso, pomodorini e salsa guacamole. · Allergeni: 03, 07, 12
+- **Amy Winehouse** — Roasti di patate con prosciutto cotto, fontina e uovo al tegamino. · Allergeni: 06, 09, 14
+
+### 4.8 Mixer (Contorni)
+
+- **Verdure grigliate** — · Allergeni: —
+- **Patate fritte** — · Allergeni: —
+- **Purè di patate** — · Allergeni: 07
+- **Patate al forno** — · Allergeni: —
 
 ---
 
 ## 5. Menu — Bar (Drinks)
 
-> Same format: Name · Description · Price · Allergens
+> **Note:** drinks menu not yet provided. Will be added in a future session.
 
 ### Birre alla spina / On Tap
 
@@ -103,9 +151,8 @@ Example row (delete and replace):
 
 > Recurring nights to feature on homepage. For each: Name · When · 1-line description.
 
-- **Northern Soul 45s** — ogni primo giovedì del mese · TODO
-- **Black Grooves Live** — TODO
-- **Post-Punk LP Night** — TODO
+- TODO
+- TODO
 
 Any one-off upcoming gigs to mention? TODO
 
