@@ -41,25 +41,10 @@
       width: clamp(260px, 44vw, 460px);
       height: auto;
       margin-bottom: clamp(20px, 3vw, 32px);
-      filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
-      animation: vinyl-spin 25s linear infinite;
-      transform-origin: center center;
-      will-change: transform;
-    }
-    .hero .hero-wordmark:hover {
-      animation-play-state: paused;
-      cursor: pointer;
-    }
-
-    @keyframes vinyl-spin {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero .hero-wordmark {
-        animation: none;
-      }
+      /* Soft outer glow that follows the now-transparent logo outline */
+      filter:
+        drop-shadow(0 0 12px rgba(244, 240, 239, 0.08))
+        drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
     }
     .hero h1 {
       font-family: "Playfair Display", Georgia, serif;
