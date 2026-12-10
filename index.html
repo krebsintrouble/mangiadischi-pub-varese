@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,21 +13,31 @@
   <meta property="og:description" content="Un pub a Varese dove la musica è di casa. Via Felice Cavallotti 4." />
   <meta property="og:image" content="assets/images/logo-wordmark.png" />
 
-  <!-- Prefer the browser's language if available; fall back to Italian. -->
+  <link rel="alternate" hreflang="it" href="it/index.html" />
+  <link rel="alternate" hreflang="en" href="en/index.html" />
+  <link rel="alternate" hreflang="x-default" href="it/index.html" />
+
   <script>
     (function () {
-      var supported = ['it', 'en'];
-      var available = ['it']; /* EN coming soon — IT only for now */
-      var lang = (navigator.language || 'it').slice(0, 2).toLowerCase();
-      var target = (available.indexOf(lang) !== -1) ? lang : 'it';
+      // Supported locales — order matters for the fallback (first = default)
+      var available = ['it', 'en'];
+      var fallback = 'it';
+
+      // Pull the user's preferred language from the browser
+      var raw = (navigator.languages && navigator.languages[0]) || navigator.language || navigator.userLanguage || fallback;
+      var lang = String(raw).slice(0, 2).toLowerCase();
+
+      var target = (available.indexOf(lang) !== -1) ? lang : fallback;
       location.replace(target + '/index.html');
     })();
   </script>
   <meta http-equiv="refresh" content="0; url=it/index.html" />
-  <link rel="canonical" href="it/index.html" />
 </head>
 <body style="background:#141313;color:#F4F0EF;font-family:system-ui,sans-serif;margin:0;padding:48px 24px;text-align:center;">
-  <p>Ti stiamo portando alla versione italiana del sito…</p>
-  <p><a href="it/index.html" style="color:#F4F0EF;">Clicca qui se non vieni reindirizzato</a></p>
+  <p>Redirecting · Reindirizzamento in corso…</p>
+  <p>
+    <a href="it/index.html" style="color:#F4F0EF;margin-right:16px;">Italiano</a>
+    <a href="en/index.html" style="color:#F4F0EF;">English</a>
+  </p>
 </body>
 </html>
