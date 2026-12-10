@@ -86,6 +86,84 @@
       line-height: 1.6;
     }
 
+    /* Manifesto */
+    .manifesto {
+      padding: clamp(72px, 10vw, 128px) 24px;
+      background:
+        radial-gradient(900px 400px at 50% 0%, rgba(244,240,239,0.04), transparent 65%),
+        var(--surface);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .manifesto-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .manifesto .eyebrow { margin-bottom: 20px; }
+    .manifesto .intro {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0 0 clamp(40px, 6vw, 64px);
+    }
+    .manifesto ol.credo {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 clamp(40px, 6vw, 64px);
+      text-align: left;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .manifesto ol.credo li {
+      display: flex;
+      align-items: baseline;
+      gap: clamp(16px, 3vw, 28px);
+      padding: clamp(20px, 3vw, 28px) 4px;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .manifesto ol.credo .num {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      color: var(--ink-dim);
+      flex-shrink: 0;
+      min-width: 36px;
+    }
+    .manifesto ol.credo .line {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(20px, 3vw, 30px);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 0;
+    }
+    .manifesto ol.credo .line em {
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+    .manifesto .outro {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(24px, 3.5vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0;
+    }
+    .manifesto .outro em { font-style: italic; color: var(--ink-soft); }
+    .manifesto .sign {
+      margin-top: 24px;
+      font-family: "Red Hat Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
     /* Pull-quote */
     .pullquote {
       padding: clamp(56px, 8vw, 96px) 24px;
@@ -180,6 +258,44 @@
         <h2>Più che un pub.</h2>
         <p>Un posto dove tornare. Un posto che riconosci quando entri. Un posto che, semplicemente, ti sta bene addosso. Perché alla fine è lì che vogliamo arrivare: a farti dire — <em>sounds good</em>.</p>
       </article>
+    </div>
+  </section>
+
+  <!-- ===== MANIFESTO ===== -->
+  <section class="manifesto" id="manifesto">
+    <div class="manifesto-inner">
+      <p class="eyebrow">A-Side · Il manifesto</p>
+      <p class="intro">Prima di sederti, c'è una cosa che devi sapere.</p>
+
+      <ol class="credo" aria-label="Il nostro manifesto">
+        <li>
+          <span class="num">01</span>
+          <p class="line">La musica non è un sottofondo. <em>È la stanza.</em></p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <p class="line">Il tempo non si misura in ore. <em>Si misura in canzoni.</em></p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <p class="line">Non abbiamo clienti. <em>Abbiamo ascoltatori.</em></p>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <p class="line">Un piatto buono non ha bisogno di essere spiegato. <em>Basta assaggiarlo.</em></p>
+        </li>
+        <li>
+          <span class="num">05</span>
+          <p class="line">I dischi non si consumano. <em>Si ascoltano.</em></p>
+        </li>
+        <li>
+          <span class="num">06</span>
+          <p class="line">Qui non si entra per caso. <em>Si torna per abitudine.</em></p>
+        </li>
+      </ol>
+
+      <p class="outro">E se tutto questo <em>ti suona bene</em> —<br />sei nel posto giusto.</p>
+      <p class="sign">Mangiadischi · Varese · 2026</p>
     </div>
   </section>
 
