@@ -264,6 +264,104 @@ img { max-width: 100%; display: block; }
   font-size: 13px;
 }
 
+/* ============ MAP SECTION ============ */
+.map-section {
+  padding: clamp(48px, 7vw, 88px) 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--outline-variant);
+}
+.map-section-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.map-section-head {
+  text-align: center;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+.map-section-head h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 44px);
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  color: var(--ink);
+  line-height: 1.05;
+}
+.map-section-head p { color: var(--ink-muted); margin: 0; max-width: 54ch; margin-inline: auto; }
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+.map-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  min-height: 360px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.map-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.map-sidebar {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.map-sidebar .eyebrow { margin: 0; }
+.map-sidebar h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 22px;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.map-sidebar .mono {
+  margin: 0;
+  color: var(--ink-muted);
+  font-family: "Red Hat Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.map-sidebar .hours-row {
+  margin: 8px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--outline-variant);
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.map-sidebar .hours-row span.mono {
+  display: block;
+  margin-top: 2px;
+}
+.map-sidebar .btn,
+.map-sidebar .btn-ghost {
+  margin-top: 4px;
+  justify-content: center;
+}
+.map-sidebar .btn.primary + .btn-ghost { margin-top: 2px; }
+.map-sidebar .spacer { flex: 1; }
+
+@media (max-width: 760px) {
+  .map-layout { grid-template-columns: 1fr; gap: 16px; }
+  .map-frame { min-height: 280px; }
+}
+
 /* ============ FOOTER ============ */
 .site-footer {
   background: var(--surface-dim);
