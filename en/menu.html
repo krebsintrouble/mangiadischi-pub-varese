@@ -619,6 +619,33 @@
       .items { grid-template-columns: 1fr; }
     }
 
+
+    /* ============ ALLERGEN ICONS ============ */
+    .al-ico {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .chip .al-ico { width: 15px; height: 15px; margin-right: 2px; }
+    .allergen-pill {
+      gap: 4px;
+      padding: 0 8px;
+      min-width: 32px;
+    }
+    .allergen-pill .al-ico { width: 12px; height: 12px; opacity: 0.85; }
+    .allergen-table .icon-cell {
+      width: 52px;
+      text-align: center;
+      padding-right: 0;
+    }
+    .allergen-table .icon-cell svg {
+      width: 26px;
+      height: 26px;
+      color: var(--ink);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * {
         animation-duration: 0.01ms !important;
@@ -628,6 +655,24 @@
   </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+<symbol id="al-01" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7.5" rx="4.2" ry="4.8"/><ellipse cx="12" cy="16.5" rx="4.2" ry="4.8"/><path d="M8.2 11.8c1.3 1 6.3 1 7.6 0"/></g></symbol>
+<symbol id="al-02" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M5 8.5c2.5 1.5 4.5 2 7 2s4.5-.5 7-2"/><path d="M5 15.5c2.5-1.5 4.5-2 7-2s4.5.5 7 2"/></g></symbol>
+<symbol id="al-03" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6v2.5l2 2v10.5c0 1-.7 2-1.8 2H8.8c-1.1 0-1.8-1-1.8-2V8l2-2z"/><path d="M9 11.5h6"/></g></symbol>
+<symbol id="al-04" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4C6.5 4 3 10 3 16c0 1.6 1 2.5 2.5 2.5h13c1.5 0 2.5-.9 2.5-2.5 0-6-3.5-12-9-12z"/><path d="M12 4v14.5"/><path d="M6 18l-1-9"/><path d="M18 18l1-9"/><path d="M9 18.5L8 7"/><path d="M15 18.5L16 7"/></g></symbol>
+<symbol id="al-05" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4 7-6 11-6 3.5 0 6.5 2 7 6-0.5 4-3.5 6-7 6-4 0-8-2-11-6z"/><path d="M3 12l-1.5-2.5M3 12l-1.5 2.5"/><circle cx="17" cy="10.5" r="0.9" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="al-06" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="7" cy="8" rx="1.8" ry="2.8" transform="rotate(-25 7 8)"/><ellipse cx="14" cy="7" rx="1.8" ry="2.8" transform="rotate(30 14 7)"/><ellipse cx="10" cy="14" rx="1.8" ry="2.8" transform="rotate(15 10 14)"/><ellipse cx="17" cy="15" rx="1.8" ry="2.8" transform="rotate(-20 17 15)"/><ellipse cx="6" cy="17" rx="1.8" ry="2.8" transform="rotate(40 6 17)"/></g></symbol>
+<symbol id="al-07" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15C4 8.5 8.5 4 15 4c2.8 0 5 1.8 5 4.5 0 6.5-4.5 11-11 11-2.8 0-5-1.8-5-4.5z"/><circle cx="9" cy="15" r="1.3"/><circle cx="12.5" cy="11.5" r="1.3"/><circle cx="16" cy="8" r="1.3"/></g></symbol>
+<symbol id="al-08" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c0-4.5 4-7.5 9-7.5 3.5 0 6.5 2 8 4.5l-2 2c-1.3-1.3-3-2-5-2"/><path d="M5 13.5c0 3 2.3 5 5 5 2 0 3.6-.8 5-2"/><path d="M18 10l2.5-2.5"/><path d="M3 13l-1.5-1M3 13l-1.5 1.5"/><circle cx="19" cy="10" r="0.7" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="al-09" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V10"/><path d="M12 10c-2.5 0-4.5-1.5-4.5-4 0-.8.6-1.5 1.4-1.5C11 4.5 12 7 12 10z"/><path d="M12 10c2.5 0 4.5-1.5 4.5-4 0-.8-.6-1.5-1.4-1.5C13 4.5 12 7 12 10z"/><path d="M12 15c-2.5 0-4.5-1.5-4.5-4 0-.8.6-1.2 1.4-1.2C11 9.8 12 12 12 15z"/><path d="M12 15c2.5 0 4.5-1.5 4.5-4 0-.8-.6-1.2-1.4-1.2C13 9.8 12 12 12 15z"/><path d="M12 20c-2.5 0-4.5-1.5-4.5-4 0-.8.6-1.2 1.4-1.2C11 14.8 12 17 12 20z"/><path d="M12 20c2.5 0 4.5-1.5 4.5-4 0-.8-.6-1.2-1.4-1.2C13 14.8 12 17 12 20z"/></g></symbol>
+<symbol id="al-10" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="8" r="3.5"/><circle cx="16.5" cy="8" r="3.5"/><circle cx="12" cy="16" r="3.5"/></g></symbol>
+<symbol id="al-11" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v2.5c0 .5 2.5 1.5 2.5 5V20c0 .8-.7 1.5-1.5 1.5h-6c-.8 0-1.5-.7-1.5-1.5v-9.5c0-3.5 2.5-4.5 2.5-5z"/><path d="M9 11h6"/></g></symbol>
+<symbol id="al-12" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 21V9c0-3 2-5 5.5-5s5.5 2 5.5 5v12"/><path d="M6.5 9h11"/><path d="M10 21V9"/><path d="M14 21V9"/></g></symbol>
+<symbol id="al-13" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6"/><path d="M10 3.5v6l-5 9c-.7 1.2.2 2.5 1.6 2.5h10.8c1.4 0 2.3-1.3 1.6-2.5l-5-9v-6"/><path d="M7 15h10"/></g></symbol>
+<symbol id="al-14" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="13.5" rx="5.8" ry="7.5"/></g></symbol>
+</defs>
+</svg>
   <!-- ===== HEADER ===== -->
   <header class="site-header">
     <div class="site-header-inner">
@@ -683,20 +728,20 @@
       <span class="hint">Click to filter</span>
     </div>
     <div class="chips" role="group" aria-label="Filter by allergen">
-      <button class="chip" data-code="01" type="button"><span class="chip-code">[01]</span><span class="chip-label">Gluten</span></button>
-      <button class="chip" data-code="02" type="button"><span class="chip-code">[02]</span><span class="chip-label">Crustaceans</span></button>
-      <button class="chip" data-code="03" type="button"><span class="chip-code">[03]</span><span class="chip-label">Eggs</span></button>
-      <button class="chip" data-code="04" type="button"><span class="chip-code">[04]</span><span class="chip-label">Fish</span></button>
-      <button class="chip" data-code="05" type="button"><span class="chip-code">[05]</span><span class="chip-label">Peanuts</span></button>
-      <button class="chip" data-code="06" type="button"><span class="chip-code">[06]</span><span class="chip-label">Soy</span></button>
-      <button class="chip" data-code="07" type="button"><span class="chip-code">[07]</span><span class="chip-label">Milk</span></button>
-      <button class="chip" data-code="08" type="button"><span class="chip-code">[08]</span><span class="chip-label">Tree nuts</span></button>
-      <button class="chip" data-code="09" type="button"><span class="chip-code">[09]</span><span class="chip-label">Celery</span></button>
-      <button class="chip" data-code="10" type="button"><span class="chip-code">[10]</span><span class="chip-label">Mustard</span></button>
-      <button class="chip" data-code="11" type="button"><span class="chip-code">[11]</span><span class="chip-label">Sesame</span></button>
-      <button class="chip" data-code="12" type="button"><span class="chip-code">[12]</span><span class="chip-label">Sulphites</span></button>
-      <button class="chip" data-code="13" type="button"><span class="chip-code">[13]</span><span class="chip-label">Lupin</span></button>
-      <button class="chip" data-code="14" type="button"><span class="chip-code">[14]</span><span class="chip-label">Molluscs</span></button>
+      <button class="chip" data-code="01" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-01"/></svg><span class="chip-code">[01]</span><span class="chip-label">Peanuts</span></button>
+      <button class="chip" data-code="02" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-02"/></svg><span class="chip-code">[02]</span><span class="chip-label">Tree nuts</span></button>
+      <button class="chip" data-code="03" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-03"/></svg><span class="chip-code">[03]</span><span class="chip-label">Milk</span></button>
+      <button class="chip" data-code="04" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg><span class="chip-code">[04]</span><span class="chip-label">Molluscs</span></button>
+      <button class="chip" data-code="05" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-05"/></svg><span class="chip-code">[05]</span><span class="chip-label">Fish</span></button>
+      <button class="chip" data-code="06" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg><span class="chip-code">[06]</span><span class="chip-label">Sesame</span></button>
+      <button class="chip" data-code="07" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg><span class="chip-code">[07]</span><span class="chip-label">Soy</span></button>
+      <button class="chip" data-code="08" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-08"/></svg><span class="chip-code">[08]</span><span class="chip-label">Crustaceans</span></button>
+      <button class="chip" data-code="09" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-09"/></svg><span class="chip-code">[09]</span><span class="chip-label">Gluten</span></button>
+      <button class="chip" data-code="10" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-10"/></svg><span class="chip-code">[10]</span><span class="chip-label">Lupin</span></button>
+      <button class="chip" data-code="11" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg><span class="chip-code">[11]</span><span class="chip-label">Mustard</span></button>
+      <button class="chip" data-code="12" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg><span class="chip-code">[12]</span><span class="chip-label">Celery</span></button>
+      <button class="chip" data-code="13" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-13"/></svg><span class="chip-code">[13]</span><span class="chip-label">Sulphites</span></button>
+      <button class="chip" data-code="14" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg><span class="chip-code">[14]</span><span class="chip-label">Eggs</span></button>
     </div>
     <div class="filter-reset-row">
       <span class="count" id="result-count">—</span>
@@ -715,36 +760,36 @@
         <p class="subtitle">Starters</p>
       </header>
       <div class="items">
-        <article class="item" data-allergens="03,06,09,10,11,13">
+        <article class="item" data-allergens="06,07,10,11,12,14">
           <h3 class="item-name">Sultan of Swing</h3>
           <p class="item-desc">A board of cured meats, cheeses, honey and rosemary pinsa.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="06">06</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="10">10</span><span class="allergen-pill" data-code="11">11</span><span class="allergen-pill" data-code="13">13</span>
+            <span class="allergen-pill" data-code="06"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg>06</span><span class="allergen-pill" data-code="07"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg>07</span><span class="allergen-pill" data-code="10"><svg class="al-ico" aria-hidden="true"><use href="#al-10"/></svg>10</span><span class="allergen-pill" data-code="11"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg>11</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="03,06,09,10,11,14">
+        <article class="item" data-allergens="04,06,07,11,12,14">
           <h3 class="item-name">Disco Inferno</h3>
           <p class="item-desc">A big fry-up: onion rings, hash browns, mozzarella sticks, jalapeño, chicken wings and fries with dipping sauces.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="06">06</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="10">10</span><span class="allergen-pill" data-code="11">11</span><span class="allergen-pill" data-code="14">14</span>
+            <span class="allergen-pill" data-code="04"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg>04</span><span class="allergen-pill" data-code="06"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg>06</span><span class="allergen-pill" data-code="07"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg>07</span><span class="allergen-pill" data-code="11"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg>11</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="03,06,09,10,11,13,14">
+        <article class="item" data-allergens="04,06,07,10,11,12,14">
           <h3 class="item-name">Il Mangiadischi</h3>
           <p class="item-desc">The super board — Sultan of Swing + Disco Inferno on one plate.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="06">06</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="10">10</span><span class="allergen-pill" data-code="11">11</span><span class="allergen-pill" data-code="13">13</span><span class="allergen-pill" data-code="14">14</span>
+            <span class="allergen-pill" data-code="04"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg>04</span><span class="allergen-pill" data-code="06"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg>06</span><span class="allergen-pill" data-code="07"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg>07</span><span class="allergen-pill" data-code="10"><svg class="al-ico" aria-hidden="true"><use href="#al-10"/></svg>10</span><span class="allergen-pill" data-code="11"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg>11</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="03,06,09,10">
+        <article class="item" data-allergens="07,11,12,14">
           <h3 class="item-name">C'è Chi Dice No</h3>
           <p class="item-desc">Fried dough (<em>gnocco fritto</em>) with premium cured ham and stracciatella cheese.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="06">06</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="10">10</span>
+            <span class="allergen-pill" data-code="07"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg>07</span><span class="allergen-pill" data-code="11"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg>11</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
       </div>
@@ -758,20 +803,20 @@
         <p class="subtitle">Pasta</p>
       </header>
       <div class="items">
-        <article class="item" data-allergens="03,07,09,11,14">
+        <article class="item" data-allergens="03,04,06,12,14">
           <h3 class="item-name">Gramigna del Toni</h3>
           <p class="item-desc">Gramigna pasta with sausage, tomato and cream.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="07">07</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="11">11</span><span class="allergen-pill" data-code="14">14</span>
+            <span class="allergen-pill" data-code="03"><svg class="al-ico" aria-hidden="true"><use href="#al-03"/></svg>03</span><span class="allergen-pill" data-code="04"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg>04</span><span class="allergen-pill" data-code="06"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg>06</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="09,12,14">
+        <article class="item" data-allergens="04,12,13">
           <h3 class="item-name">Grandma's Ragù Gnocchi<small>Del Toni</small></h3>
           <p class="item-desc">Potato gnocchi in a tomato ragù with minced beef and sausage.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="12">12</span><span class="allergen-pill" data-code="14">14</span>
+            <span class="allergen-pill" data-code="04"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg>04</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="13"><svg class="al-ico" aria-hidden="true"><use href="#al-13"/></svg>13</span>
           </div>
         </article>
         <article class="item placeholder" data-allergens="">
@@ -792,52 +837,52 @@
         <p class="subtitle">Mains</p>
       </header>
       <div class="items">
-        <article class="item" data-allergens="07,09,11">
+        <article class="item" data-allergens="03,06,12">
           <h3 class="item-name">We Are the Champions</h3>
           <p class="item-desc">Slow-cooked pork ribs glazed with BBQ sauce, served with fries. Available as a half rack or full rack.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="07">07</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="11">11</span>
+            <span class="allergen-pill" data-code="03"><svg class="al-ico" aria-hidden="true"><use href="#al-03"/></svg>03</span><span class="allergen-pill" data-code="06"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg>06</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span>
           </div>
         </article>
-        <article class="item" data-allergens="03,06,09,10">
+        <article class="item" data-allergens="07,11,12,14">
           <h3 class="item-name">Bohemian Rhapsody</h3>
           <p class="item-desc">Slow-cooked pork shank glazed with Guinness, served with fries.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="06">06</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="10">10</span>
+            <span class="allergen-pill" data-code="07"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg>07</span><span class="allergen-pill" data-code="11"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg>11</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="09,11,12">
+        <article class="item" data-allergens="06,12,13">
           <h3 class="item-name">Little Red Rooster</h3>
           <p class="item-desc">Marinated, spiced cornish hen seared on the plancha, served with fries.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="11">11</span><span class="allergen-pill" data-code="12">12</span>
+            <span class="allergen-pill" data-code="06"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg>06</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="13"><svg class="al-ico" aria-hidden="true"><use href="#al-13"/></svg>13</span>
           </div>
         </article>
-        <article class="item" data-allergens="03,09">
+        <article class="item" data-allergens="12,14">
           <h3 class="item-name">Evergreen · L'Italiano<small>Toto Cutugno</small></h3>
           <p class="item-desc">Sliced beef with rocket, cherry tomatoes and Grana cheese shavings, served with fries.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="09">09</span>
+            <span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="03,09,14">
+        <article class="item" data-allergens="04,12,14">
           <h3 class="item-name">Tutto il Resto è Noia</h3>
           <p class="item-desc">Breaded chicken cutlet topped with fontina and ham, served with fries.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="14">14</span>
+            <span class="allergen-pill" data-code="04"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg>04</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="09,11,12">
+        <article class="item" data-allergens="06,12,13">
           <h3 class="item-name">Ring of Fire</h3>
           <p class="item-desc">Pork and chicken meat skewers with seasonal vegetables, served with fries.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="11">11</span><span class="allergen-pill" data-code="12">12</span>
+            <span class="allergen-pill" data-code="06"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg>06</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="13"><svg class="al-ico" aria-hidden="true"><use href="#al-13"/></svg>13</span>
           </div>
         </article>
       </div>
@@ -851,28 +896,28 @@
         <p class="subtitle">Sandwiches</p>
       </header>
       <div class="items">
-        <article class="item" data-allergens="03,06,07,09,10,11,12,14">
+        <article class="item" data-allergens="03,04,06,07,11,12,13,14">
           <h3 class="item-name">The Frontman · The Rocker</h3>
           <p class="item-desc">Crusty bread with pulled pork, bacon, BBQ sauce and beer-infused mayo.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="06">06</span><span class="allergen-pill" data-code="07">07</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="10">10</span><span class="allergen-pill" data-code="11">11</span><span class="allergen-pill" data-code="12">12</span><span class="allergen-pill" data-code="14">14</span>
+            <span class="allergen-pill" data-code="03"><svg class="al-ico" aria-hidden="true"><use href="#al-03"/></svg>03</span><span class="allergen-pill" data-code="04"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg>04</span><span class="allergen-pill" data-code="06"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg>06</span><span class="allergen-pill" data-code="07"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg>07</span><span class="allergen-pill" data-code="11"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg>11</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="13"><svg class="al-ico" aria-hidden="true"><use href="#al-13"/></svg>13</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="03,06,09,10,11,12,14">
+        <article class="item" data-allergens="04,06,07,11,12,13,14">
           <h3 class="item-name">The Guitarist · The Metalhead</h3>
           <p class="item-desc">Crusty bread with chicken, lettuce, cucumber, tomato and chive mayo.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="06">06</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="10">10</span><span class="allergen-pill" data-code="11">11</span><span class="allergen-pill" data-code="12">12</span><span class="allergen-pill" data-code="14">14</span>
+            <span class="allergen-pill" data-code="04"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg>04</span><span class="allergen-pill" data-code="06"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg>06</span><span class="allergen-pill" data-code="07"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg>07</span><span class="allergen-pill" data-code="11"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg>11</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="13"><svg class="al-ico" aria-hidden="true"><use href="#al-13"/></svg>13</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="03,06,09,10,12,14">
+        <article class="item" data-allergens="04,07,11,12,13,14">
           <h3 class="item-name">The Bassist · The Jazzman</h3>
           <p class="item-desc">Crusty bread with porchetta, smoked provola cheese, spiced roast potatoes and meat jus.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="06">06</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="10">10</span><span class="allergen-pill" data-code="12">12</span><span class="allergen-pill" data-code="14">14</span>
+            <span class="allergen-pill" data-code="04"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg>04</span><span class="allergen-pill" data-code="07"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg>07</span><span class="allergen-pill" data-code="11"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg>11</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="13"><svg class="al-ico" aria-hidden="true"><use href="#al-13"/></svg>13</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
         <article class="item" data-allergens="">
@@ -887,7 +932,7 @@
           <p class="item-desc">Three-layer club sandwich with ham, egg, bacon, baby lettuce, ramato tomato, cucumber and mayo.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="01">01</span><span class="allergen-pill" data-code="02">02</span><span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="04">04</span><span class="allergen-pill" data-code="05">05</span><span class="allergen-pill" data-code="06">06</span><span class="allergen-pill" data-code="07">07</span><span class="allergen-pill" data-code="08">08</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="10">10</span><span class="allergen-pill" data-code="11">11</span><span class="allergen-pill" data-code="12">12</span><span class="allergen-pill" data-code="13">13</span><span class="allergen-pill" data-code="14">14</span>
+            <span class="allergen-pill" data-code="01"><svg class="al-ico" aria-hidden="true"><use href="#al-01"/></svg>01</span><span class="allergen-pill" data-code="02"><svg class="al-ico" aria-hidden="true"><use href="#al-02"/></svg>02</span><span class="allergen-pill" data-code="03"><svg class="al-ico" aria-hidden="true"><use href="#al-03"/></svg>03</span><span class="allergen-pill" data-code="04"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg>04</span><span class="allergen-pill" data-code="05"><svg class="al-ico" aria-hidden="true"><use href="#al-05"/></svg>05</span><span class="allergen-pill" data-code="06"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg>06</span><span class="allergen-pill" data-code="07"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg>07</span><span class="allergen-pill" data-code="08"><svg class="al-ico" aria-hidden="true"><use href="#al-08"/></svg>08</span><span class="allergen-pill" data-code="09"><svg class="al-ico" aria-hidden="true"><use href="#al-09"/></svg>09</span><span class="allergen-pill" data-code="10"><svg class="al-ico" aria-hidden="true"><use href="#al-10"/></svg>10</span><span class="allergen-pill" data-code="11"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg>11</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span><span class="allergen-pill" data-code="13"><svg class="al-ico" aria-hidden="true"><use href="#al-13"/></svg>13</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
       </div>
@@ -938,44 +983,44 @@
         <p class="subtitle">Pinsa (Roman flatbread)</p>
       </header>
       <div class="items">
-        <article class="item" data-allergens="02,05,08">
+        <article class="item" data-allergens="01,02,08">
           <h3 class="item-name">Pop · Margherita</h3>
           <p class="item-desc">San Marzano DOP tomato, mozzarella, fresh basil and EVO oil.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="02">02</span><span class="allergen-pill" data-code="05">05</span><span class="allergen-pill" data-code="08">08</span>
+            <span class="allergen-pill" data-code="01"><svg class="al-ico" aria-hidden="true"><use href="#al-01"/></svg>01</span><span class="allergen-pill" data-code="02"><svg class="al-ico" aria-hidden="true"><use href="#al-02"/></svg>02</span><span class="allergen-pill" data-code="08"><svg class="al-ico" aria-hidden="true"><use href="#al-08"/></svg>08</span>
           </div>
         </article>
-        <article class="item" data-allergens="05,08,09">
+        <article class="item" data-allergens="01,02,12">
           <h3 class="item-name">Rock · Hot Dog & Fries</h3>
           <p class="item-desc">San Marzano DOP tomato, mozzarella, hot dogs and fries.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="05">05</span><span class="allergen-pill" data-code="08">08</span><span class="allergen-pill" data-code="09">09</span>
+            <span class="allergen-pill" data-code="01"><svg class="al-ico" aria-hidden="true"><use href="#al-01"/></svg>01</span><span class="allergen-pill" data-code="02"><svg class="al-ico" aria-hidden="true"><use href="#al-02"/></svg>02</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span>
           </div>
         </article>
-        <article class="item" data-allergens="08,09">
+        <article class="item" data-allergens="02,12">
           <h3 class="item-name">Blues · Prosciutto Crudo & Buffalo</h3>
           <p class="item-desc">San Marzano DOP tomato, buffalo mozzarella and cured ham.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="08">08</span><span class="allergen-pill" data-code="09">09</span>
+            <span class="allergen-pill" data-code="02"><svg class="al-ico" aria-hidden="true"><use href="#al-02"/></svg>02</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span>
           </div>
         </article>
-        <article class="item" data-allergens="09,11,14">
+        <article class="item" data-allergens="04,06,12">
           <h3 class="item-name">Reggae · Napoli</h3>
           <p class="item-desc">San Marzano DOP tomato, mozzarella, anchovies, olives, oregano and EVO oil.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="11">11</span><span class="allergen-pill" data-code="14">14</span>
+            <span class="allergen-pill" data-code="04"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg>04</span><span class="allergen-pill" data-code="06"><svg class="al-ico" aria-hidden="true"><use href="#al-06"/></svg>06</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span>
           </div>
         </article>
-        <article class="item" data-allergens="08,09,10">
+        <article class="item" data-allergens="02,11,12">
           <h3 class="item-name">Funky · Diavola</h3>
           <p class="item-desc">San Marzano DOP tomato, mozzarella and spicy Calabrian salami.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="08">08</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="10">10</span>
+            <span class="allergen-pill" data-code="02"><svg class="al-ico" aria-hidden="true"><use href="#al-02"/></svg>02</span><span class="allergen-pill" data-code="11"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg>11</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span>
           </div>
         </article>
       </div>
@@ -989,68 +1034,68 @@
         <p class="subtitle">Snacks and small plates</p>
       </header>
       <div class="items">
-        <article class="item" data-allergens="04,05,06">
+        <article class="item" data-allergens="01,05,07">
           <h3 class="item-name">Vita Spericolata</h3>
           <p class="item-desc">Chicken wings with BBQ sauce.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="04">04</span><span class="allergen-pill" data-code="05">05</span><span class="allergen-pill" data-code="06">06</span>
+            <span class="allergen-pill" data-code="01"><svg class="al-ico" aria-hidden="true"><use href="#al-01"/></svg>01</span><span class="allergen-pill" data-code="05"><svg class="al-ico" aria-hidden="true"><use href="#al-05"/></svg>05</span><span class="allergen-pill" data-code="07"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg>07</span>
           </div>
         </article>
-        <article class="item" data-allergens="01,02,03">
+        <article class="item" data-allergens="08,09,14">
           <h3 class="item-name">Red Hot Chili Peppers</h3>
           <p class="item-desc">Jalapeño poppers stuffed with melted cheese, breaded and deep-fried.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="01">01</span><span class="allergen-pill" data-code="02">02</span><span class="allergen-pill" data-code="03">03</span>
+            <span class="allergen-pill" data-code="08"><svg class="al-ico" aria-hidden="true"><use href="#al-08"/></svg>08</span><span class="allergen-pill" data-code="09"><svg class="al-ico" aria-hidden="true"><use href="#al-09"/></svg>09</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="02,05,09">
+        <article class="item" data-allergens="01,08,12">
           <h3 class="item-name">Pippo Baudo</h3>
           <p class="item-desc">Skin-on fries drowned in cheddar sauce with crispy bacon.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="02">02</span><span class="allergen-pill" data-code="05">05</span><span class="allergen-pill" data-code="09">09</span>
+            <span class="allergen-pill" data-code="01"><svg class="al-ico" aria-hidden="true"><use href="#al-01"/></svg>01</span><span class="allergen-pill" data-code="08"><svg class="al-ico" aria-hidden="true"><use href="#al-08"/></svg>08</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span>
           </div>
         </article>
-        <article class="item" data-allergens="01,02,03">
+        <article class="item" data-allergens="08,09,14">
           <h3 class="item-name">Mike Buongiorno</h3>
           <p class="item-desc">Spiced "twister" fries.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="01">01</span><span class="allergen-pill" data-code="02">02</span><span class="allergen-pill" data-code="03">03</span>
+            <span class="allergen-pill" data-code="08"><svg class="al-ico" aria-hidden="true"><use href="#al-08"/></svg>08</span><span class="allergen-pill" data-code="09"><svg class="al-ico" aria-hidden="true"><use href="#al-09"/></svg>09</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="02,04,08">
+        <article class="item" data-allergens="02,05,08">
           <h3 class="item-name">Mina</h3>
           <p class="item-desc">Beer-battered onion rings.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="02">02</span><span class="allergen-pill" data-code="04">04</span><span class="allergen-pill" data-code="08">08</span>
+            <span class="allergen-pill" data-code="02"><svg class="al-ico" aria-hidden="true"><use href="#al-02"/></svg>02</span><span class="allergen-pill" data-code="05"><svg class="al-ico" aria-hidden="true"><use href="#al-05"/></svg>05</span><span class="allergen-pill" data-code="08"><svg class="al-ico" aria-hidden="true"><use href="#al-08"/></svg>08</span>
           </div>
         </article>
-        <article class="item" data-allergens="05,08,10">
+        <article class="item" data-allergens="01,02,11">
           <h3 class="item-name">Aretha Franklin</h3>
           <p class="item-desc">Stringy mozzarella sticks with chive mayo.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="05">05</span><span class="allergen-pill" data-code="08">08</span><span class="allergen-pill" data-code="10">10</span>
+            <span class="allergen-pill" data-code="01"><svg class="al-ico" aria-hidden="true"><use href="#al-01"/></svg>01</span><span class="allergen-pill" data-code="02"><svg class="al-ico" aria-hidden="true"><use href="#al-02"/></svg>02</span><span class="allergen-pill" data-code="11"><svg class="al-ico" aria-hidden="true"><use href="#al-11"/></svg>11</span>
           </div>
         </article>
-        <article class="item" data-allergens="03,07,12">
+        <article class="item" data-allergens="03,13,14">
           <h3 class="item-name">Shakira</h3>
           <p class="item-desc">Nachos: warm tortilla chips with beef chili, melted cheese, cherry tomatoes and guacamole.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="03">03</span><span class="allergen-pill" data-code="07">07</span><span class="allergen-pill" data-code="12">12</span>
+            <span class="allergen-pill" data-code="03"><svg class="al-ico" aria-hidden="true"><use href="#al-03"/></svg>03</span><span class="allergen-pill" data-code="13"><svg class="al-ico" aria-hidden="true"><use href="#al-13"/></svg>13</span><span class="allergen-pill" data-code="14"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg>14</span>
           </div>
         </article>
-        <article class="item" data-allergens="06,09,14">
+        <article class="item" data-allergens="04,07,12">
           <h3 class="item-name">Amy Winehouse</h3>
           <p class="item-desc">Hash browns with ham, fontina cheese and a sunny-side-up egg.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="06">06</span><span class="allergen-pill" data-code="09">09</span><span class="allergen-pill" data-code="14">14</span>
+            <span class="allergen-pill" data-code="04"><svg class="al-ico" aria-hidden="true"><use href="#al-04"/></svg>04</span><span class="allergen-pill" data-code="07"><svg class="al-ico" aria-hidden="true"><use href="#al-07"/></svg>07</span><span class="allergen-pill" data-code="12"><svg class="al-ico" aria-hidden="true"><use href="#al-12"/></svg>12</span>
           </div>
         </article>
       </div>
@@ -1080,12 +1125,12 @@
             <span class="tbd-pill" style="color: var(--ink-dim); border-color: var(--outline-variant); background: transparent;">None</span>
           </div>
         </article>
-        <article class="item" data-allergens="07">
+        <article class="item" data-allergens="03">
           <h3 class="item-name">Mashed Potatoes</h3>
           <p class="item-desc">Creamy mashed potatoes.</p>
           <div class="item-allergens">
             <span class="label">Allergens</span>
-            <span class="allergen-pill" data-code="07">07</span>
+            <span class="allergen-pill" data-code="03"><svg class="al-ico" aria-hidden="true"><use href="#al-03"/></svg>03</span>
           </div>
         </article>
         <article class="item" data-allergens="">
@@ -1115,26 +1160,27 @@
     <table class="allergen-table">
       <thead>
         <tr>
+          <th class="icon-cell"></th>
           <th class="code-cell">Code</th>
           <th class="name-cell">Allergen</th>
           <th class="desc-cell">Where you'll find it</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td class="code-cell"><span class="code-badge">01</span></td><td class="name-cell">Gluten</td><td class="desc-cell">Bread, pinsa, breading, pasta</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">02</span></td><td class="name-cell">Crustaceans</td><td class="desc-cell">Preparations that may contain crustaceans</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">03</span></td><td class="name-cell">Eggs</td><td class="desc-cell">Mayos, breading, doughs, fresh pasta</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">04</span></td><td class="name-cell">Fish</td><td class="desc-cell">Sauces and fish-based preparations</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">05</span></td><td class="name-cell">Peanuts</td><td class="desc-cell">Sauces, oils and peanut-based items</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">06</span></td><td class="name-cell">Soy</td><td class="desc-cell">Soy sauce, derivatives and some breading</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">07</span></td><td class="name-cell">Milk & dairy</td><td class="desc-cell">Cheeses, butter, cream, mozzarella</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">08</span></td><td class="name-cell">Tree nuts</td><td class="desc-cell">Walnuts, almonds, hazelnuts and derivatives</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">09</span></td><td class="name-cell">Celery</td><td class="desc-cell">Stocks, meat jus, sautés</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">10</span></td><td class="name-cell">Mustard</td><td class="desc-cell">Mayos, BBQ sauces and marinades</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">11</span></td><td class="name-cell">Sesame</td><td class="desc-cell">Breads, breading, seasonings</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">12</span></td><td class="name-cell">Sulphites</td><td class="desc-cell">Wines, vinegars and some cured meats</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">13</span></td><td class="name-cell">Lupin</td><td class="desc-cell">Some cured meats and plant-based preparations</td></tr>
-        <tr><td class="code-cell"><span class="code-badge">14</span></td><td class="name-cell">Molluscs</td><td class="desc-cell">Sauces, seasonings and seafood preparations</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-01"/></svg></td><td class="code-cell"><span class="code-badge">01</span></td><td class="name-cell">Peanuts</td><td class="desc-cell">Sauces, oils and peanut-based preparations</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-02"/></svg></td><td class="code-cell"><span class="code-badge">02</span></td><td class="name-cell">Tree nuts</td><td class="desc-cell">Walnuts, almonds, hazelnuts, pistachios and derivatives</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-03"/></svg></td><td class="code-cell"><span class="code-badge">03</span></td><td class="name-cell">Milk &amp; dairy</td><td class="desc-cell">Cheese, butter, cream, mozzarella</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-04"/></svg></td><td class="code-cell"><span class="code-badge">04</span></td><td class="name-cell">Molluscs</td><td class="desc-cell">Sauces, condiments and seafood preparations</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-05"/></svg></td><td class="code-cell"><span class="code-badge">05</span></td><td class="name-cell">Fish</td><td class="desc-cell">Sauces and fish-based preparations</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-06"/></svg></td><td class="code-cell"><span class="code-badge">06</span></td><td class="name-cell">Sesame</td><td class="desc-cell">Breads, breadings and condiments</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-07"/></svg></td><td class="code-cell"><span class="code-badge">07</span></td><td class="name-cell">Soy</td><td class="desc-cell">Soy sauce, derivatives and some breadings</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-08"/></svg></td><td class="code-cell"><span class="code-badge">08</span></td><td class="name-cell">Crustaceans</td><td class="desc-cell">Preparations that may contain crustaceans</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-09"/></svg></td><td class="code-cell"><span class="code-badge">09</span></td><td class="name-cell">Gluten</td><td class="desc-cell">Bread, pinsa, breading, pasta, flour</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-10"/></svg></td><td class="code-cell"><span class="code-badge">10</span></td><td class="name-cell">Lupin</td><td class="desc-cell">Some cured meats and plant-based preparations</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-11"/></svg></td><td class="code-cell"><span class="code-badge">11</span></td><td class="name-cell">Mustard</td><td class="desc-cell">Mayos, BBQ sauces and marinades</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-12"/></svg></td><td class="code-cell"><span class="code-badge">12</span></td><td class="name-cell">Celery</td><td class="desc-cell">Broths, meat jus and sautés</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-13"/></svg></td><td class="code-cell"><span class="code-badge">13</span></td><td class="name-cell">Sulphur dioxide &amp; sulphites</td><td class="desc-cell">Wines, vinegars and some cured meats</td></tr>
+        <tr><td class="icon-cell"><svg aria-hidden="true"><use href="#al-14"/></svg></td><td class="code-cell"><span class="code-badge">14</span></td><td class="name-cell">Eggs</td><td class="desc-cell">Mayos, breadings, batters, fresh pasta</td></tr>
       </tbody>
     </table>
   </section>
