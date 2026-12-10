@@ -1,0 +1,16 @@
+# Source material — not shipped to the live site
+stitch_design/
+*.zip
+
+# Claude Code local settings
+.claude/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
