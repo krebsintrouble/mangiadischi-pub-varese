@@ -32,10 +32,42 @@
       justify-content: center;
       text-align: center;
       padding: clamp(48px, 10vw, 120px) 24px clamp(48px, 7vw, 80px);
-      background:
-        radial-gradient(1000px 500px at 50% 0%, rgba(244,240,239,0.05), transparent 60%),
-        var(--surface);
+      background: var(--surface);
       overflow: hidden;
+      isolation: isolate;
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      pointer-events: none;
+    }
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(1200px 600px at 50% 0%, rgba(20,19,19,0.35), transparent 65%),
+        linear-gradient(180deg,
+          rgba(14,14,14,0.55) 0%,
+          rgba(14,14,14,0.65) 35%,
+          rgba(14,14,14,0.8)  75%,
+          rgba(14,14,14,0.95) 100%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-video {
+        display: none;
+      }
+      .hero {
+        background:
+          linear-gradient(180deg, rgba(14,14,14,0.6), rgba(14,14,14,0.95)),
+          url('../assets/images/photos/interior-wordmark.jpg') center/cover no-repeat,
+          var(--surface);
+      }
     }
     .hero .hero-wordmark {
       width: clamp(260px, 44vw, 460px);
@@ -289,6 +321,18 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero">
+    <video
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="../assets/images/photos/interior-wordmark.jpg"
+      aria-hidden="true">
+      <source src="../assets/videos/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-veil" aria-hidden="true"></div>
     <img src="../assets/images/logo-wordmark.png" alt="Mangiadischi Pub Varese" class="hero-wordmark" />
     <h1>Sounds Good.</h1>
     <p class="hero-subline">

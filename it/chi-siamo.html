@@ -24,10 +24,24 @@
   <style>
     /* Page hero */
     .page-hero {
-      padding: clamp(72px, 10vw, 128px) 24px clamp(48px, 7vw, 72px);
+      position: relative;
+      padding: clamp(96px, 12vw, 160px) 24px clamp(72px, 9vw, 112px);
+      text-align: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(180deg,
+          rgba(14,14,14,0.72) 0%,
+          rgba(14,14,14,0.78) 50%,
+          rgba(14,14,14,0.96) 100%),
+        url('../assets/images/photos/interior-wordmark.jpg') center/cover no-repeat;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .page-hero-inner {
       max-width: 1280px;
       margin: 0 auto;
-      text-align: center;
+      position: relative;
+      z-index: 2;
     }
     .page-hero h1 {
       font-family: "Playfair Display", Georgia, serif;
@@ -88,11 +102,17 @@
 
     /* Manifesto */
     .manifesto {
+      position: relative;
       padding: clamp(72px, 10vw, 128px) 24px;
       background:
-        radial-gradient(900px 400px at 50% 0%, rgba(244,240,239,0.04), transparent 65%),
-        var(--surface);
+        linear-gradient(180deg,
+          rgba(10,10,10,0.88) 0%,
+          rgba(14,14,14,0.92) 50%,
+          rgba(14,14,14,0.96) 100%),
+        url('../assets/images/photos/guitarist-mural.jpg') center/cover no-repeat;
+      background-attachment: scroll;
       border-top: 1px solid var(--outline-variant);
+      isolation: isolate;
     }
     .manifesto-inner {
       max-width: 820px;
@@ -165,11 +185,21 @@
     }
 
     /* Pull-quote */
-    .pullquote {
-      padding: clamp(56px, 8vw, 96px) 24px;
-      background: var(--surface-dim);
+    .pullquote-wrap {
+      position: relative;
+      background:
+        linear-gradient(180deg,
+          rgba(14,14,14,0.78) 0%,
+          rgba(14,14,14,0.86) 60%,
+          rgba(14,14,14,0.96) 100%),
+        url('../assets/images/photos/guitars-vinyl.jpg') center/cover no-repeat;
       border-top: 1px solid var(--outline-variant);
       border-bottom: 1px solid var(--outline-variant);
+      isolation: isolate;
+    }
+    .pullquote {
+      padding: clamp(56px, 8vw, 96px) 24px;
+      background: transparent;
       text-align: center;
     }
     .pullquote blockquote {
@@ -229,9 +259,11 @@
 
   <!-- ===== PAGE HERO ===== -->
   <section class="page-hero">
-    <p class="eyebrow">Chi siamo</p>
-    <h1>Un pub, un giradischi, una tavola.</h1>
-    <p class="lede">Mangiadischi è nato intorno a una piccola idea: la musica che ami e il cibo che ti fa stare bene, nello stesso posto, alla stessa ora, senza fretta.</p>
+    <div class="page-hero-inner">
+      <p class="eyebrow">Chi siamo</p>
+      <h1>Un pub, un giradischi, una tavola.</h1>
+      <p class="lede">Mangiadischi è nato intorno a una piccola idea: la musica che ami e il cibo che ti fa stare bene, nello stesso posto, alla stessa ora, senza fretta.</p>
+    </div>
   </section>
 
   <!-- ===== STORY GRID ===== -->
@@ -299,12 +331,14 @@
   </section>
 
   <!-- ===== PULL QUOTE ===== -->
-  <section class="pullquote">
-    <blockquote>
-      "Un menù è anche <em>una playlist</em>. Scegli la tua traccia."
-    </blockquote>
-    <p class="attrib">Mangiadischi Pub · Varese</p>
-  </section>
+  <div class="pullquote-wrap">
+    <section class="pullquote">
+      <blockquote>
+        "Un menù è anche <em>una playlist</em>. Scegli la tua traccia."
+      </blockquote>
+      <p class="attrib">Mangiadischi Pub · Varese</p>
+    </section>
+  </div>
 
   <!-- ===== VISIT ===== -->
   <section class="visit" id="visita">
