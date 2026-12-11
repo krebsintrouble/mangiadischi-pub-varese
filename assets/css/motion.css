@@ -1,0 +1,93 @@
+/* =========================================================
+   Mangiadischi Pub Varese — Motion layer
+   View transitions, scroll reveals, shrinking header, tap polish,
+   section-nav scroll-spy. Progressive enhancement over the base styles.
+   ========================================================= */
+
+:root {
+  --ease: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --t-tap: 120ms;
+  --t-state: 300ms;
+  --t-reveal: 600ms;
+}
+
+/* ============ VIEW TRANSITIONS (Chrome 111+, Safari 18+) ============ */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) {
+  animation: vt-fade-out 220ms var(--ease) both;
+}
+::view-transition-new(root) {
+  animation: vt-fade-in 360ms var(--ease) both;
+}
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ============ SMOOTH ANCHOR SCROLL ============ */
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 80px; }
+
+/* ============ TAP POLISH ============ */
+* { -webkit-tap-highlight-color: transparent; }
+.btn, .btn-ghost, .chip, .tracklist li a,
+.section-nav a, .site-nav a, .lang-switch a {
+  touch-action: manipulation;
+}
+.btn:active, .btn-ghost:active, .chip:active,
+.tracklist li a:active, .section-nav a:active,
+.site-nav a:active, .lang-switch a:active {
+  transform: scale(0.97);
+  transition: transform 80ms var(--ease);
+}
+
+/* ============ SHRINKING STICKY HEADER ============ */
+.site-header-inner {
+  transition: padding var(--t-state) var(--ease);
+}
+.brand img {
+  transition: height var(--t-state) var(--ease);
+}
+body.is-scrolled .site-header-inner {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+body.is-scrolled .brand img {
+  height: 32px;
+}
+@media (max-width: 640px) {
+  body.is-scrolled .brand img { height: 28px; }
+}
+
+/* ============ SCROLL REVEALS ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--t-reveal) var(--ease),
+              transform var(--t-reveal) var(--ease);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============ SECTION-NAV SCROLL-SPY ============ */
+.section-nav a.is-current {
+  color: var(--ink);
+  background: var(--surface-container-high);
+  border-color: var(--outline-variant);
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn:active, .btn-ghost:active, .chip:active,
+  .tracklist li a:active, .section-nav a:active,
+  .site-nav a:active, .lang-switch a:active { transform: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
