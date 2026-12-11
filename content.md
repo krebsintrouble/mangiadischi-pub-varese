@@ -9,8 +9,7 @@
 - **Indirizzo / Address:** Via Felice Cavallotti, 4, 21100 Varese VA
 - **Telefono / Phone:** _da definire_ (not yet available)
 - **Email:** mangiadischipub@gmail.com
-- **Orari / Hours:** Tutti i giorni · 18:00 – 02:00
-  _(Da confermare se c'è una chiusura settimanale.)_
+- **Orari / Hours:** Dal martedì alla domenica · 18:00 – 02:00 · Lunedì chiuso (Tue–Sun, closed Monday)
 - **Social:**
   - Instagram: [@mangiadischi_pub_varese](https://instagram.com/mangiadischi_pub_varese)
   - Facebook: _nessuno / TBA_

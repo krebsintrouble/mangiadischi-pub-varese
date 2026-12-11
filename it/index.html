@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mangiadischi Pub Varese — Sounds Good</title>
 
-  <meta name="description" content="Mangiadischi Pub Varese — vinile, cucina e birre in Via Felice Cavallotti 4. Un pub dove la musica è di casa. Aperto tutti i giorni dalle 18:00." />
+  <meta name="description" content="Mangiadischi Pub Varese — vinile, cucina e birre in Via Felice Cavallotti 4. Un pub dove la musica è di casa. Aperto dal martedì alla domenica dalle 18:00." />
   <meta name="theme-color" content="#141313" />
 
   <link rel="icon" type="image/png" href="../assets/images/logo.png" />
@@ -231,7 +231,7 @@
     .tracklist li a {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       flex: 1;
       text-decoration: none;
       color: inherit;
@@ -250,18 +250,24 @@
       font-size: clamp(20px, 2.5vw, 28px);
       color: var(--ink);
       letter-spacing: -0.01em;
-      flex-shrink: 0;
-    }
-    .tracklist .track-sub {
       flex: 1;
-      font-size: 13px;
-      color: var(--ink-muted);
-      font-style: italic;
+      min-width: 0;
     }
     .tracklist .track-arrow {
       font-family: "Red Hat Mono", monospace;
       color: var(--ink-dim);
+      flex-shrink: 0;
       transition: color 150ms ease-out, transform 200ms ease-out;
+    }
+    .tracklist .track-sub {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      flex-shrink: 0;
+      text-align: right;
+      white-space: nowrap;
     }
     .tracklist li:hover .track-arrow {
       color: var(--ink);
@@ -296,10 +302,11 @@
 
     @media (max-width: 640px) {
       .menu-teaser-head { flex-direction: column; align-items: flex-start; }
-      .tracklist li { gap: 14px; padding: 16px 4px; }
-      .tracklist .track-num { width: 24px; font-size: 10px; }
-      .tracklist .track-name { font-size: 18px; }
-      .tracklist .track-sub { display: none; }
+      .tracklist li { gap: 12px; padding: 16px 4px; }
+      .tracklist li a { gap: 12px; }
+      .tracklist .track-num { width: 20px; font-size: 10px; }
+      .tracklist .track-name { font-size: 17px; }
+      .tracklist .track-sub { font-size: 10px; letter-spacing: 0.06em; }
       .pillars-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -393,14 +400,14 @@
       <a href="menu.html" class="btn-ghost">Menù completo</a>
     </header>
     <ol class="tracklist">
-      <li><a href="menu.html#intro"><span class="track-num">01</span><span class="track-name">Intro · Soundcheck</span><span class="track-sub">Antipasti — taglieri, fritti, gnocchi</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#strofa"><span class="track-num">02</span><span class="track-name">Strofa · Lato A</span><span class="track-sub">Primi — gramigna del Toni, gnocchi al ragù</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#ritornello"><span class="track-num">03</span><span class="track-name">Ritornello · Lato B</span><span class="track-sub">Secondi — costine, stinco, galletto, tagliata</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#giri-45"><span class="track-num">04</span><span class="track-name">I 45 Giri</span><span class="track-sub">Panini — Il Frontman, Il Chitarrista, Il Bassista</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#giri-33"><span class="track-num">05</span><span class="track-name">I 33 Giri</span><span class="track-sub">Hamburger — AC/DC, Led Zeppelin, Guns N' Roses</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#unplugged"><span class="track-num">06</span><span class="track-name">Unplugged · Remix</span><span class="track-sub">Pinse — Pop, Rock, Blues, Reggae, Funky</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#assolo"><span class="track-num">07</span><span class="track-name">Assolo · Hit Parade</span><span class="track-sub">Sfiziosità — Mina, Shakira, Red Hot Chili Peppers</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#mixer"><span class="track-num">08</span><span class="track-name">Mixer</span><span class="track-sub">Contorni — patate, verdure grigliate, purè</span><span class="track-arrow">→</span></a></li>
+      <li><a href="menu.html#intro"><span class="track-num">01</span><span class="track-name">Soundcheck</span><span class="track-arrow">→</span><span class="track-sub">Antipasti</span></a></li>
+      <li><a href="menu.html#strofa"><span class="track-num">02</span><span class="track-name">Lato A</span><span class="track-arrow">→</span><span class="track-sub">Primi piatti</span></a></li>
+      <li><a href="menu.html#ritornello"><span class="track-num">03</span><span class="track-name">Lato B</span><span class="track-arrow">→</span><span class="track-sub">Secondi piatti</span></a></li>
+      <li><a href="menu.html#giri-45"><span class="track-num">04</span><span class="track-name">I 45 Giri</span><span class="track-arrow">→</span><span class="track-sub">Panini</span></a></li>
+      <li><a href="menu.html#giri-33"><span class="track-num">05</span><span class="track-name">I 33 Giri</span><span class="track-arrow">→</span><span class="track-sub">Hamburger</span></a></li>
+      <li><a href="menu.html#unplugged"><span class="track-num">06</span><span class="track-name">Remix</span><span class="track-arrow">→</span><span class="track-sub">Pinse</span></a></li>
+      <li><a href="menu.html#assolo"><span class="track-num">07</span><span class="track-name">Hit Parade</span><span class="track-arrow">→</span><span class="track-sub">Stuzzicheria</span></a></li>
+      <li><a href="menu.html#mixer"><span class="track-num">08</span><span class="track-name">Mixer</span><span class="track-arrow">→</span><span class="track-sub">Contorni</span></a></li>
     </ol>
     <div class="menu-teaser-footer">
       <a href="menu.html" class="btn primary">Apri il menù completo</a>
@@ -413,7 +420,7 @@
       <header class="visit-head">
         <p class="eyebrow">Ghost Track · Vieni a trovarci</p>
         <h2>Dove e quando.</h2>
-        <p>Siamo in centro a Varese, aperti ogni sera dalle 18:00 fino a tardi.</p>
+        <p>Siamo in centro a Varese, aperti dal martedì alla domenica dalle 18:00 fino a tardi.</p>
       </header>
       <div class="info-grid">
         <article class="info-card">
@@ -423,8 +430,9 @@
         </article>
         <article class="info-card">
           <h3>Orari</h3>
-          <p>Tutti i giorni</p>
+          <p>Dal martedì alla domenica</p>
           <p class="mono">18:00 — 02:00</p>
+          <p class="todo">Lunedì chiuso</p>
         </article>
         <article class="info-card">
           <h3>Contatti</h3>
@@ -461,9 +469,10 @@
           <h3>Via Felice Cavallotti, 4</h3>
           <p class="mono">21100 Varese VA · Italia</p>
           <div class="hours-row">
-            Aperti tutti i giorni
+            Dal martedì alla domenica
             <span class="mono">18:00 — 02:00</span>
           </div>
+          <p class="mono" style="opacity:.55;font-size:.78rem;letter-spacing:.14em;margin-top:-.4rem;">LUNEDÌ CHIUSO</p>
           <div class="spacer"></div>
           <a
             href="https://www.google.com/maps/dir/?api=1&destination=Via%20Felice%20Cavallotti%2C%204%2C%2021100%20Varese%20VA"
@@ -494,8 +503,9 @@
       </div>
       <div>
         <h3>Orari</h3>
-        <p>Tutti i giorni</p>
+        <p>Dal martedì alla domenica</p>
         <p>18:00 — 02:00</p>
+        <p>Lunedì chiuso</p>
       </div>
       <div>
         <h3>Contatti</h3>

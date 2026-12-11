@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mangiadischi Pub Varese — Sounds Good</title>
 
-  <meta name="description" content="Mangiadischi Pub Varese — vinyl, kitchen and craft beer at Via Felice Cavallotti 4. A pub in Varese where music feels like home. Open every day from 6 PM." />
+  <meta name="description" content="Mangiadischi Pub Varese — vinyl, kitchen and craft beer at Via Felice Cavallotti 4. A pub in Varese where music feels like home. Open Tuesday to Sunday from 6 PM." />
   <meta name="theme-color" content="#141313" />
 
   <link rel="icon" type="image/png" href="../assets/images/logo.png" />
@@ -226,7 +226,7 @@
     .tracklist li a {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       flex: 1;
       text-decoration: none;
       color: inherit;
@@ -245,18 +245,24 @@
       font-size: clamp(20px, 2.5vw, 28px);
       color: var(--ink);
       letter-spacing: -0.01em;
-      flex-shrink: 0;
-    }
-    .tracklist .track-sub {
       flex: 1;
-      font-size: 13px;
-      color: var(--ink-muted);
-      font-style: italic;
+      min-width: 0;
     }
     .tracklist .track-arrow {
       font-family: "Red Hat Mono", monospace;
       color: var(--ink-dim);
+      flex-shrink: 0;
       transition: color 150ms ease-out, transform 200ms ease-out;
+    }
+    .tracklist .track-sub {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      flex-shrink: 0;
+      text-align: right;
+      white-space: nowrap;
     }
     .tracklist li:hover .track-arrow {
       color: var(--ink);
@@ -291,10 +297,11 @@
 
     @media (max-width: 640px) {
       .menu-teaser-head { flex-direction: column; align-items: flex-start; }
-      .tracklist li { gap: 14px; padding: 16px 4px; }
-      .tracklist .track-num { width: 24px; font-size: 10px; }
-      .tracklist .track-name { font-size: 18px; }
-      .tracklist .track-sub { display: none; }
+      .tracklist li { gap: 12px; padding: 16px 4px; }
+      .tracklist li a { gap: 12px; }
+      .tracklist .track-num { width: 20px; font-size: 10px; }
+      .tracklist .track-name { font-size: 17px; }
+      .tracklist .track-sub { font-size: 10px; letter-spacing: 0.06em; }
       .pillars-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -388,14 +395,14 @@
       <a href="menu.html" class="btn-ghost">Full menu</a>
     </header>
     <ol class="tracklist">
-      <li><a href="menu.html#intro"><span class="track-num">01</span><span class="track-name">Intro · Soundcheck</span><span class="track-sub">Starters — cold cuts, fried bites, fried bread</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#verse"><span class="track-num">02</span><span class="track-name">Verse · Side A</span><span class="track-sub">Pasta — Gramigna del Toni, gnocchi with ragù</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#chorus"><span class="track-num">03</span><span class="track-name">Chorus · Side B</span><span class="track-sub">Mains — ribs, pork shank, cornish hen, steak</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#singles"><span class="track-num">04</span><span class="track-name">The 7" Singles</span><span class="track-sub">Sandwiches — The Frontman, The Guitarist, The Bassist</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#lps"><span class="track-num">05</span><span class="track-name">The LPs</span><span class="track-sub">Burgers — AC/DC, Led Zeppelin, Guns N' Roses</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#unplugged"><span class="track-num">06</span><span class="track-name">Unplugged · Remix</span><span class="track-sub">Pinsa — Pop, Rock, Blues, Reggae, Funky</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#solo"><span class="track-num">07</span><span class="track-name">Solo · Hit Parade</span><span class="track-sub">Small plates — Mina, Shakira, Red Hot Chili Peppers</span><span class="track-arrow">→</span></a></li>
-      <li><a href="menu.html#mixer"><span class="track-num">08</span><span class="track-name">Mixer</span><span class="track-sub">Sides — fries, grilled veg, mash</span><span class="track-arrow">→</span></a></li>
+      <li><a href="menu.html#intro"><span class="track-num">01</span><span class="track-name">Soundcheck</span><span class="track-arrow">→</span><span class="track-sub">Starters</span></a></li>
+      <li><a href="menu.html#verse"><span class="track-num">02</span><span class="track-name">Side A</span><span class="track-arrow">→</span><span class="track-sub">Pasta</span></a></li>
+      <li><a href="menu.html#chorus"><span class="track-num">03</span><span class="track-name">Side B</span><span class="track-arrow">→</span><span class="track-sub">Mains</span></a></li>
+      <li><a href="menu.html#singles"><span class="track-num">04</span><span class="track-name">The 7" Singles</span><span class="track-arrow">→</span><span class="track-sub">Sandwiches</span></a></li>
+      <li><a href="menu.html#lps"><span class="track-num">05</span><span class="track-name">The LPs</span><span class="track-arrow">→</span><span class="track-sub">Burgers</span></a></li>
+      <li><a href="menu.html#unplugged"><span class="track-num">06</span><span class="track-name">Remix</span><span class="track-arrow">→</span><span class="track-sub">Pinsa</span></a></li>
+      <li><a href="menu.html#solo"><span class="track-num">07</span><span class="track-name">Hit Parade</span><span class="track-arrow">→</span><span class="track-sub">Small plates</span></a></li>
+      <li><a href="menu.html#mixer"><span class="track-num">08</span><span class="track-name">Mixer</span><span class="track-arrow">→</span><span class="track-sub">Sides</span></a></li>
     </ol>
     <div class="menu-teaser-footer">
       <a href="menu.html" class="btn primary">Open the full menu</a>
@@ -408,7 +415,7 @@
       <header class="visit-head">
         <p class="eyebrow">Ghost Track · Come visit us</p>
         <h2>Where and when.</h2>
-        <p>We're in central Varese, open every evening from 6 PM until late.</p>
+        <p>We're in central Varese, open Tuesday to Sunday from 6 PM until late.</p>
       </header>
       <div class="info-grid">
         <article class="info-card">
@@ -418,8 +425,9 @@
         </article>
         <article class="info-card">
           <h3>Hours</h3>
-          <p>Every day</p>
+          <p>Tuesday to Sunday</p>
           <p class="mono">6:00 PM — 2:00 AM</p>
+          <p class="todo">Closed Monday</p>
         </article>
         <article class="info-card">
           <h3>Contact</h3>
@@ -456,9 +464,10 @@
           <h3>Via Felice Cavallotti, 4</h3>
           <p class="mono">21100 Varese VA · Italy</p>
           <div class="hours-row">
-            Open every day
+            Tuesday to Sunday
             <span class="mono">6:00 PM — 2:00 AM</span>
           </div>
+          <p class="mono" style="opacity:.55;font-size:.78rem;letter-spacing:.14em;margin-top:-.4rem;">CLOSED MONDAY</p>
           <div class="spacer"></div>
           <a
             href="https://www.google.com/maps/dir/?api=1&destination=Via%20Felice%20Cavallotti%2C%204%2C%2021100%20Varese%20VA"
@@ -489,8 +498,9 @@
       </div>
       <div>
         <h3>Hours</h3>
-        <p>Every day</p>
+        <p>Tuesday to Sunday</p>
         <p>6:00 PM — 2:00 AM</p>
+        <p>Closed Monday</p>
       </div>
       <div>
         <h3>Contact</h3>
