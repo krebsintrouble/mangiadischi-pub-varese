@@ -72,6 +72,56 @@
   updateScrolled();
   window.addEventListener('scroll', updateScrolled, { passive: true });
 
+  /* ===== Lazy-load iframes (map) ===== */
+  if (supportsIO) {
+    var lazyFrames = document.querySelectorAll('iframe[data-src]');
+    if (lazyFrames.length) {
+      var frameIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var f = entry.target;
+            f.src = f.getAttribute('data-src');
+            f.removeAttribute('data-src');
+            frameIO.unobserve(f);
+          }
+        });
+      }, { rootMargin: '300px 0px' });
+      Array.prototype.forEach.call(lazyFrames, function (f) { frameIO.observe(f); });
+    }
+  }
+
+  /* ===== Mobile hamburger drawer ===== */
+  var navToggle = document.querySelector('.nav-toggle');
+  var siteNav = document.querySelector('.site-nav');
+  if (navToggle && siteNav) {
+    function closeNav() {
+      body.classList.remove('nav-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+    function openNav() {
+      body.classList.add('nav-open');
+      navToggle.setAttribute('aria-expanded', 'true');
+    }
+    navToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (body.classList.contains('nav-open')) closeNav(); else openNav();
+    });
+    // Close on nav link tap
+    Array.prototype.forEach.call(siteNav.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', closeNav);
+    });
+    // Close on outside click
+    document.addEventListener('click', function (e) {
+      if (!body.classList.contains('nav-open')) return;
+      if (e.target.closest('.site-nav') || e.target.closest('.nav-toggle')) return;
+      closeNav();
+    });
+    // Close on ESC
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && body.classList.contains('nav-open')) closeNav();
+    });
+  }
+
   /* ===== Section-nav scroll-spy ===== */
   var sectionNav = document.querySelector('.section-nav');
   if (sectionNav && supportsIO) {

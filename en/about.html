@@ -252,7 +252,10 @@
       <a href="index.html" class="brand" aria-label="Mangiadischi Pub Varese — home">
         <img src="../assets/images/logo-wordmark.png" alt="Mangiadischi Pub" />
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <button class="nav-toggle" aria-label="Open menu" aria-controls="site-nav-primary" aria-expanded="false" type="button">
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav-primary" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="menu.html">Menu</a>
         <a href="about.html" class="active">About</a>
@@ -276,7 +279,14 @@
   <!-- ===== STORY GRID ===== -->
   <section class="story">
     <div class="story-grid">
-      <article class="story-block">
+      <article class="story-block has-record">
+        <svg class="spin-record" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#1C1B1B" stroke="currentColor" stroke-width="1"/>
+          <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.6"/>
+          <circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.45"/>
+          <circle cx="24" cy="24" r="7" fill="currentColor"/>
+          <circle cx="24" cy="24" r="1.5" fill="#1C1B1B"/>
+        </svg>
         <p class="block-num">01 — Music</p>
         <h2>The name says it all.</h2>
         <p>The <em>mangiadischi</em> was the small portable record player from '60s Italy: you'd pop it open, drop in a 45, and the music started. That's where our pub gets its name — from rock that doesn't age, from soul, from blues, from the records that still make your foot tap.</p>
@@ -392,7 +402,8 @@
       <div class="map-layout">
         <div class="map-frame">
           <iframe
-            src="https://maps.google.com/maps?q=Via%20Felice%20Cavallotti%2C%204%2C%2021100%20Varese%20VA&z=17&output=embed"
+            data-src="https://maps.google.com/maps?q=Via%20Felice%20Cavallotti%2C%204%2C%2021100%20Varese%20VA&z=17&output=embed"
+            src="about:blank"
             title="Map — Mangiadischi Pub Varese, Via Felice Cavallotti 4"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"

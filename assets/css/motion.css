@@ -105,6 +105,231 @@ body.is-scrolled .menu-section { scroll-margin-top: 112px; }
   body.is-scrolled .menu-section { scroll-margin-top: 100px; }
 }
 
+/* ============ FOCUS-VISIBLE OUTLINES ============ */
+:focus { outline: none; }
+.btn:focus-visible,
+.btn-ghost:focus-visible,
+.chip:focus-visible,
+.tracklist li a:focus-visible,
+.section-nav a:focus-visible,
+.site-nav a:focus-visible,
+.lang-switch a:focus-visible,
+.nav-toggle:focus-visible,
+.allergen-pill:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+
+/* ============ VINYL-GROOVE SECTION DIVIDERS ============ */
+/* Replace flat 1px dividers between major sections with a 3px double-line "record groove" */
+.pillars,
+.menu-teaser,
+.visit,
+.map-section,
+.manifesto,
+.pullquote-wrap {
+  border-top: 3px double var(--outline-variant);
+}
+.pillars {
+  border-bottom: 3px double var(--outline-variant);
+}
+/* Keep the hairline tracklist dividers as-is — they read as track separators, not section edges */
+
+/* ============ "NOW PLAYING" HERO BADGE ============ */
+.now-playing {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 9999px;
+  background: rgba(14, 14, 14, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: "Red Hat Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 clamp(28px, 5vw, 44px);
+  white-space: nowrap;
+}
+.now-playing .eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.now-playing .eq > span {
+  width: 2px;
+  background: var(--ink);
+  border-radius: 1px;
+  transform-origin: bottom;
+  animation: np-eq 900ms ease-in-out infinite;
+}
+.now-playing .eq > span:nth-child(1) { height: 7px; animation-delay: 0ms; }
+.now-playing .eq > span:nth-child(2) { height: 12px; animation-delay: 160ms; }
+.now-playing .eq > span:nth-child(3) { height: 5px; animation-delay: 320ms; }
+@keyframes np-eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50%     { transform: scaleY(1); }
+}
+
+/* ============ SPINNING RECORD ON STORY BLOCK ============ */
+.story-block.has-record {
+  position: relative;
+  padding-right: clamp(80px, 12vw, 108px);
+}
+.spin-record {
+  position: absolute;
+  top: clamp(20px, 3vw, 28px);
+  right: clamp(20px, 3vw, 28px);
+  width: clamp(48px, 7vw, 68px);
+  height: clamp(48px, 7vw, 68px);
+  color: var(--ink-dim);
+  animation: spin-record 18s linear infinite;
+  transition: color 300ms var(--ease), animation-duration 300ms var(--ease);
+}
+.story-block.has-record:hover .spin-record,
+.story-block.has-record:focus-within .spin-record {
+  animation-duration: 3.5s;
+  color: var(--ink);
+}
+@keyframes spin-record {
+  to { transform: rotate(360deg); }
+}
+
+/* ============ MOBILE HAMBURGER NAV (<560px) ============ */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--outline-variant);
+  border-radius: 9999px;
+  padding: 0;
+  margin-left: auto;
+  cursor: pointer;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.nav-toggle .burger {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  transition: background 180ms var(--ease);
+}
+.nav-toggle .burger::before,
+.nav-toggle .burger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition: transform 220ms var(--ease), top 220ms var(--ease);
+}
+.nav-toggle .burger::before { top: -6px; }
+.nav-toggle .burger::after  { top:  6px; }
+body.nav-open .nav-toggle .burger { background: transparent; }
+body.nav-open .nav-toggle .burger::before { top: 0; transform: rotate(45deg); }
+body.nav-open .nav-toggle .burger::after  { top: 0; transform: rotate(-45deg); }
+
+@media (max-width: 560px) {
+  .nav-toggle { display: inline-flex; }
+  .site-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(82vw, 320px);
+    background: var(--surface-container-low);
+    border-left: 1px solid var(--outline-variant);
+    padding: 80px 20px 32px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    transform: translateX(100%);
+    transition: transform 320ms var(--ease);
+    z-index: 55;
+    overflow-y: auto;
+    flex-wrap: nowrap;
+  }
+  body.nav-open .site-nav { transform: translateX(0); }
+  .site-nav a {
+    font-size: 14px;
+    padding: 14px 16px;
+    width: 100%;
+    border-radius: 10px;
+    letter-spacing: 0.12em;
+  }
+  .site-nav a.active { background: var(--surface-container-high); color: var(--ink); }
+  .lang-switch {
+    margin-left: 0;
+    margin-top: 24px;
+    align-self: flex-start;
+  }
+  /* Backdrop */
+  body.nav-open::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 48;
+    animation: nav-fade 220ms var(--ease);
+  }
+  @keyframes nav-fade { from { opacity: 0; } to { opacity: 1; } }
+  /* Lock scroll */
+  body.nav-open { overflow: hidden; }
+}
+
+/* ============ ALLERGEN TABLE → CARDS ON MOBILE ============ */
+@media (max-width: 640px) {
+  .allergen-table,
+  .allergen-table thead,
+  .allergen-table tbody,
+  .allergen-table tr,
+  .allergen-table td {
+    display: block;
+    width: 100%;
+  }
+  .allergen-table { border-radius: 10px; border: 1px solid var(--outline-variant); }
+  .allergen-table thead { display: none; }
+  .allergen-table tr {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    grid-template-rows: auto auto;
+    gap: 6px 14px;
+    align-items: center;
+    padding: 14px 14px 16px;
+    border-bottom: 1px solid var(--outline-variant);
+  }
+  .allergen-table tr:last-child { border-bottom: 0; }
+  .allergen-table td {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .allergen-table .icon-cell { grid-row: 1; grid-column: 1; width: auto; }
+  .allergen-table .icon-cell svg { width: 22px; height: 22px; }
+  .allergen-table .code-cell { grid-row: 1; grid-column: 2; width: auto; }
+  .allergen-table .code-cell .code-badge { width: 28px; height: 28px; font-size: 11px; }
+  .allergen-table .name-cell { grid-row: 1; grid-column: 3; width: auto; font-size: 15px; }
+  .allergen-table .desc-cell {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    font-size: 13px;
+    color: var(--ink-muted);
+    padding-top: 2px;
+  }
+  .allergen-table tr:hover td { background: transparent; }
+}
+
 /* ============ REDUCED MOTION ============ */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -113,4 +338,6 @@ body.is-scrolled .menu-section { scroll-margin-top: 112px; }
   .tracklist li a:active, .section-nav a:active,
   .site-nav a:active, .lang-switch a:active { transform: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .now-playing .eq > span { animation: none; transform: scaleY(1); }
+  .spin-record { animation: none; }
 }

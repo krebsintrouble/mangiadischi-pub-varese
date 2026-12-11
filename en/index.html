@@ -316,7 +316,10 @@
       <a href="index.html" class="brand" aria-label="Mangiadischi Pub Varese — home">
         <img src="../assets/images/logo-wordmark.png" alt="Mangiadischi Pub" />
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <button class="nav-toggle" aria-label="Open menu" aria-controls="site-nav-primary" aria-expanded="false" type="button">
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav-primary" aria-label="Primary">
         <a href="index.html" class="active">Home</a>
         <a href="menu.html">Menu</a>
         <a href="about.html">About</a>
@@ -342,6 +345,10 @@
       <source src="../assets/videos/hero.mp4" type="video/mp4" />
     </video>
     <div class="hero-veil" aria-hidden="true"></div>
+    <p class="now-playing" aria-hidden="true">
+      <span class="eq"><span></span><span></span><span></span></span>
+      <span>Side A · Track 01 · Now playing</span>
+    </p>
     <img src="../assets/images/logo-wordmark.png" alt="Mangiadischi Pub Varese" class="hero-wordmark" />
     <h1>Sounds Good.</h1>
     <p class="hero-subline">
@@ -456,7 +463,8 @@
       <div class="map-layout">
         <div class="map-frame">
           <iframe
-            src="https://maps.google.com/maps?q=Via%20Felice%20Cavallotti%2C%204%2C%2021100%20Varese%20VA&z=17&output=embed"
+            data-src="https://maps.google.com/maps?q=Via%20Felice%20Cavallotti%2C%204%2C%2021100%20Varese%20VA&z=17&output=embed"
+            src="about:blank"
             title="Map — Mangiadischi Pub Varese, Via Felice Cavallotti 4"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
