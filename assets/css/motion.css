@@ -82,6 +82,29 @@ body.is-scrolled .brand img {
   border-color: var(--outline-variant);
 }
 
+/* Keep section-nav flush under the header through its shrink state.
+   Header heights: desktop base ~72px → scrolled 44px, mobile base ~54px → scrolled 40px. */
+.section-nav {
+  top: 72px;
+  transition: top var(--t-state) var(--ease);
+}
+body.is-scrolled .section-nav {
+  top: 44px;
+}
+@media (max-width: 640px) {
+  .section-nav { top: 54px; }
+  body.is-scrolled .section-nav { top: 40px; }
+}
+
+/* Match smooth-scroll offset to the actual stuck bars so anchor jumps don't overshoot
+   when the header is shrunk. Base = header + section-nav + breathing; scrolled = tighter. */
+.menu-section { scroll-margin-top: 140px; }
+body.is-scrolled .menu-section { scroll-margin-top: 112px; }
+@media (max-width: 640px) {
+  .menu-section { scroll-margin-top: 118px; }
+  body.is-scrolled .menu-section { scroll-margin-top: 100px; }
+}
+
 /* ============ REDUCED MOTION ============ */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
