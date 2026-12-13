@@ -146,24 +146,60 @@
       gap: 16px;
     }
     .pillar {
-      background: var(--surface-container-low);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background-color: var(--surface-container-low);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       border: 1px solid var(--outline-variant);
       border-radius: 12px;
       padding: 28px 24px;
-      transition: border-color 150ms ease-out, transform 200ms ease-out, background 150ms ease-out;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transition: border-color 150ms ease-out, transform 200ms ease-out;
+    }
+    .pillar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 19, 19, 0.35) 0%,
+        rgba(20, 19, 19, 0.78) 55%,
+        rgba(20, 19, 19, 0.94) 100%
+      );
+      transition: background 220ms ease-out, transform 400ms cubic-bezier(.22,.8,.26,1);
     }
     .pillar:hover {
       border-color: var(--ink-dim);
       transform: translateY(-2px);
-      background: var(--surface-container);
     }
+    .pillar:hover::before {
+      background: linear-gradient(
+        180deg,
+        rgba(20, 19, 19, 0.20) 0%,
+        rgba(20, 19, 19, 0.70) 55%,
+        rgba(20, 19, 19, 0.90) 100%
+      );
+    }
+    .pillar[data-pillar="music"] { background-image: url("../assets/images/home/music.jpg"); }
+    .pillar[data-pillar="relax"] { background-image: url("../assets/images/home/relax.jpg"); }
+    .pillar[data-pillar="food"]  { background-image: url("../assets/images/home/food.jpg"); }
+    .pillar[data-pillar="vibes"] { background-image: url("../assets/images/home/vibes.jpg"); }
+
     .pillar .pillar-num {
       font-family: "Red Hat Mono", monospace;
       font-size: 11px;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--ink-dim);
+      color: var(--ink-soft);
       margin: 0 0 12px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
     .pillar h3 {
       font-family: "Playfair Display", Georgia, serif;
@@ -173,12 +209,14 @@
       letter-spacing: -0.01em;
       margin: 0 0 10px;
       color: var(--ink);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
     }
     .pillar p {
       font-size: 14px;
-      color: var(--ink-muted);
+      color: var(--ink-soft);
       margin: 0;
       line-height: 1.55;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
 
     /* ===== MENU TEASER ===== */
@@ -371,22 +409,22 @@
         <p>Four pillars, one place. A pub built around vinyl and the kind of rock that doesn't age.</p>
       </header>
       <div class="pillars-grid">
-        <article class="pillar">
+        <article class="pillar" data-pillar="music">
           <p class="pillar-num">01 — Music</p>
           <h3>Music.</h3>
           <p>The name says it all: <em>mangiadischi</em>, the little portable record player from the '60s. Built around vinyl, around rock that doesn't age, around the 45s that still make your foot tap.</p>
         </article>
-        <article class="pillar">
+        <article class="pillar" data-pillar="relax">
           <p class="pillar-num">02 — Relax</p>
           <h3>Relax.</h3>
           <p>Low lights, warm sounds, no rush. A place to slow down — and stay as long as you want.</p>
         </article>
-        <article class="pillar">
+        <article class="pillar" data-pillar="food">
           <p class="pillar-num">03 — Food</p>
           <h3>Food.</h3>
           <p>Honest Italian cooking: Roman pinsa, burgers, cold-cut boards, homemade primi. Every dish bears the name of a song or a band you love.</p>
         </article>
-        <article class="pillar">
+        <article class="pillar" data-pillar="vibes">
           <p class="pillar-num">04 — Vibes</p>
           <h3>Vibes.</h3>
           <p>More than a pub: a place to come back to. Because here, simply, <em>sounds good</em>.</p>
