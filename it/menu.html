@@ -773,6 +773,115 @@
     }
     .al-island-backdrop[hidden],
     .al-island-panel[hidden] { display: none !important; }
+
+    /* ----- Pill confirmation popover ----- */
+    .al-pop {
+      position: fixed;
+      z-index: 70;
+      width: min(280px, calc(100vw - 24px));
+      background: var(--surface-container);
+      color: var(--ink-soft);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: al-pop-pill-in 160ms cubic-bezier(.2,.8,.2,1);
+    }
+    .al-pop[hidden] { display: none !important; }
+    @keyframes al-pop-pill-in {
+      from { opacity: 0; transform: scale(0.96); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .al-pop-head {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .al-pop-icon-wrap {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-high);
+      border-radius: 9999px;
+      border: 1px solid var(--outline-variant);
+      color: var(--ink);
+    }
+    .al-pop-icon-wrap svg { width: 20px; height: 20px; }
+    .al-pop-text { flex: 1; min-width: 0; }
+    .al-pop-eyebrow {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin: 0 0 2px;
+    }
+    .al-pop-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 17px;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .al-pop-code {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 12px;
+      color: var(--ink-dim);
+      font-weight: 600;
+    }
+    .al-pop-name { flex: 1; min-width: 0; }
+    .al-pop-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .al-pop-close,
+    .al-pop-action {
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background 150ms ease-out, color 150ms ease-out;
+    }
+    .al-pop-close {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--outline-variant);
+    }
+    .al-pop-close:hover { background: var(--surface-container-high); }
+    .al-pop-action {
+      background: var(--accent-tbd);
+      color: #690005;
+      border: 1px solid var(--accent-tbd);
+      font-weight: 700;
+    }
+    .al-pop-action:hover { filter: brightness(1.06); }
+    .al-pop-action.is-include {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--outline-variant);
+    }
+    .al-pop-action.is-include:hover { background: var(--surface-container-high); }
+    .al-pop-close:focus-visible,
+    .al-pop-action:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .al-pop-arrow { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .al-pop { animation: none; }
+    }
     @keyframes al-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
     .al-island-panel {
@@ -1056,7 +1165,11 @@
             data-tmpl-filtered-singular="{visible} di {total} piatti visibili · 1 allergene escluso"
             data-tmpl-filtered-plural="{visible} di {total} piatti visibili · {n} allergeni esclusi"
             data-label-open="Filtra per allergene"
-            data-label-close="Chiudi filtri">—</span>
+            data-label-close="Chiudi filtri"
+            data-label-exclude="Escludi"
+            data-label-include="Rientra"
+            data-label-dismiss="Chiudi"
+            data-pop-intro="Allergene">—</span>
       <button type="button" id="reset-filters">Azzera filtri</button>
     </div>
   </section>

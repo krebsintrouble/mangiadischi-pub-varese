@@ -25,6 +25,10 @@
   const tmplMany = countEl.dataset.tmplFilteredPlural || '{visible}/{total} · {n} excluded';
   const labelOpen = countEl.dataset.labelOpen || 'Filter by allergen';
   const labelClose = countEl.dataset.labelClose || 'Close filters';
+  const labelExclude = countEl.dataset.labelExclude || 'Exclude';
+  const labelInclude = countEl.dataset.labelInclude || 'Include';
+  const labelDismiss = countEl.dataset.labelDismiss || 'Close';
+  const popIntro = countEl.dataset.popIntro || 'Allergen';
 
   /* ------------ Convert pill <span>s into <button>s ------------ */
   document.querySelectorAll('span.allergen-pill').forEach((span) => {
@@ -136,18 +140,137 @@
   }
 
   chips.forEach((c) => c.addEventListener('click', () => toggleCode(c.dataset.code)));
-  pills.forEach((p) => p.addEventListener('click', () => {
-    toggleCode(p.dataset.code);
-    if (!islandAutoOpened && !island.root.classList.contains('is-stowed')) {
-      islandAutoOpened = true;
-      openIsland();
-    }
+  pills.forEach((p) => p.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openPillPopover(p);
   }));
   island.chips.forEach((c) => c.addEventListener('click', () => toggleCode(c.dataset.code)));
   island.clear.addEventListener('click', clearAll);
 
   if (resetBtn) resetBtn.addEventListener('click', clearAll);
   if (resetBtn2) resetBtn2.addEventListener('click', clearAll);
+
+  /* ------------ Pill confirmation popover ------------ */
+  const pop = buildPillPopover();
+  document.body.appendChild(pop.root);
+  let popAnchor = null;
+  let popLastFocus = null;
+
+  function allergenName(code) {
+    const chip = document.querySelector(`.filters .chip[data-code="${code}"] .chip-label`);
+    return chip ? chip.textContent.trim() : code;
+  }
+
+  function openPillPopover(anchor) {
+    const code = anchor.dataset.code;
+    popAnchor = anchor;
+    popLastFocus = document.activeElement;
+    pop.code.textContent = `[${code}]`;
+    pop.name.textContent = allergenName(code);
+    pop.icon.setAttribute('href', `#al-${code}`);
+    const isExcluded = excluded.has(code);
+    pop.action.textContent = isExcluded ? labelInclude : labelExclude;
+    pop.action.dataset.code = code;
+    pop.action.classList.toggle('is-include', isExcluded);
+    pop.root.hidden = false;
+    positionPopover(anchor);
+    requestAnimationFrame(() => pop.close.focus());
+    document.addEventListener('keydown', onPopKey);
+    document.addEventListener('click', onPopOutside, true);
+    window.addEventListener('scroll', closePillPopover, { passive: true, once: true });
+    window.addEventListener('resize', closePillPopover, { once: true });
+  }
+
+  function closePillPopover() {
+    if (pop.root.hidden) return;
+    pop.root.hidden = true;
+    document.removeEventListener('keydown', onPopKey);
+    document.removeEventListener('click', onPopOutside, true);
+    window.removeEventListener('scroll', closePillPopover);
+    window.removeEventListener('resize', closePillPopover);
+    if (popLastFocus && typeof popLastFocus.focus === 'function') {
+      try { popLastFocus.focus(); } catch (e) {}
+    }
+    popAnchor = null;
+  }
+
+  function onPopKey(e) {
+    if (e.key === 'Escape') { e.stopPropagation(); closePillPopover(); }
+  }
+
+  function onPopOutside(e) {
+    if (pop.root.contains(e.target)) return;
+    if (popAnchor && popAnchor.contains(e.target)) return;
+    closePillPopover();
+  }
+
+  function positionPopover(anchor) {
+    const rect = anchor.getBoundingClientRect();
+    pop.root.style.visibility = 'hidden';
+    pop.root.style.left = '0px';
+    pop.root.style.top = '0px';
+    const popRect = pop.root.getBoundingClientRect();
+    const popW = popRect.width;
+    const popH = popRect.height;
+    const vw = document.documentElement.clientWidth;
+    const vh = document.documentElement.clientHeight;
+    const gap = 8;
+    let left = rect.left + rect.width / 2 - popW / 2;
+    let top = rect.bottom + gap;
+    let placement = 'below';
+    if (top + popH > vh - 8) {
+      top = rect.top - popH - gap;
+      placement = 'above';
+    }
+    if (left < 8) left = 8;
+    if (left + popW > vw - 8) left = vw - popW - 8;
+    pop.root.dataset.placement = placement;
+    pop.root.style.left = `${Math.round(left)}px`;
+    pop.root.style.top = `${Math.round(top)}px`;
+    pop.root.style.visibility = '';
+  }
+
+  pop.close.addEventListener('click', closePillPopover);
+  pop.action.addEventListener('click', () => {
+    const code = pop.action.dataset.code;
+    if (code) toggleCode(code);
+    closePillPopover();
+  });
+
+  function buildPillPopover() {
+    const root = document.createElement('div');
+    root.className = 'al-pop';
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-labelledby', 'al-pop-title');
+    root.hidden = true;
+    root.innerHTML = `
+      <div class="al-pop-arrow" aria-hidden="true"></div>
+      <div class="al-pop-head">
+        <span class="al-pop-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><use class="al-pop-icon"/></svg>
+        </span>
+        <div class="al-pop-text">
+          <p class="al-pop-eyebrow">${escapeHtml(popIntro)}</p>
+          <p class="al-pop-title" id="al-pop-title">
+            <span class="al-pop-code"></span>
+            <span class="al-pop-name"></span>
+          </p>
+        </div>
+      </div>
+      <div class="al-pop-actions">
+        <button class="al-pop-close" type="button">${escapeHtml(labelDismiss)}</button>
+        <button class="al-pop-action" type="button"></button>
+      </div>
+    `;
+    return {
+      root,
+      icon: root.querySelector('.al-pop-icon'),
+      code: root.querySelector('.al-pop-code'),
+      name: root.querySelector('.al-pop-name'),
+      close: root.querySelector('.al-pop-close'),
+      action: root.querySelector('.al-pop-action'),
+    };
+  }
 
   /* ------------ Open/close ------------ */
   function isMobile() {
