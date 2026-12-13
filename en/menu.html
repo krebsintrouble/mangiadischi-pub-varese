@@ -652,6 +652,288 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* ============ ALLERGEN FILTER ISLAND ============ */
+    button.allergen-pill {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      margin: 0;
+      transition: background 150ms ease-out, transform 100ms ease-out;
+    }
+    button.allergen-pill:hover { background: var(--surface-container-low); }
+    button.allergen-pill:active { transform: scale(0.94); }
+    button.allergen-pill:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+    button.allergen-pill[aria-pressed="true"] {
+      background: var(--accent-tbd);
+      color: #690005;
+    }
+
+    .item { transition: opacity 180ms ease-out, transform 180ms ease-out; }
+    .item.is-filter-hiding {
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+    }
+
+    .al-island {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+    .al-island > * { pointer-events: auto; }
+
+    .al-island-fab {
+      position: fixed;
+      right: max(20px, env(safe-area-inset-right));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-high);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: transform 260ms cubic-bezier(.2,.8,.2,1), opacity 220ms ease-out, background 150ms ease-out;
+    }
+    .al-island-fab:hover { background: var(--surface-container); }
+    .al-island-fab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .al-island-fab-icon { width: 24px; height: 24px; display: block; }
+
+    .al-island.is-stowed .al-island-fab,
+    .al-island.is-open .al-island-fab {
+      transform: translateY(140%) scale(0.85);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .al-island-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 9999px;
+      background: var(--accent-tbd);
+      color: #3a0004;
+      font-family: "Red Hat Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .al-island:not(.has-filters) .al-island-badge { display: none; }
+
+    @keyframes al-pulse {
+      0%, 100% { box-shadow: 0 10px 28px rgba(0,0,0,0.5), 0 0 0 0 rgba(255,180,171,0.45); }
+      50%      { box-shadow: 0 10px 28px rgba(0,0,0,0.5), 0 0 0 14px rgba(255,180,171,0); }
+    }
+    .al-island.has-filters:not(.is-open):not(.is-stowed) .al-island-fab {
+      animation: al-pulse 2.6s ease-in-out infinite;
+    }
+
+    .al-island-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 54;
+      animation: al-fade-in 180ms ease-out;
+    }
+    @keyframes al-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+    .al-island-panel {
+      position: fixed;
+      right: max(20px, env(safe-area-inset-right));
+      bottom: calc(max(20px, env(safe-area-inset-bottom)) + 76px);
+      width: min(360px, calc(100vw - 32px));
+      max-height: min(72vh, 580px);
+      overflow-y: auto;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      z-index: 56;
+      display: flex;
+      flex-direction: column;
+      animation: al-pop-in 180ms cubic-bezier(.2,.8,.2,1);
+    }
+    @keyframes al-pop-in {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .al-island-grip { display: none; }
+
+    .al-island-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px 18px 14px;
+      border-bottom: 3px double var(--outline-variant);
+    }
+    .al-island-heading { flex: 1; min-width: 0; }
+    .al-island-eyebrow {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin: 0 0 4px;
+    }
+    .al-island-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 20px;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--ink);
+    }
+    .al-island-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1px solid var(--outline-variant);
+      background: transparent;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 150ms ease-out;
+    }
+    .al-island-close:hover { background: var(--surface-container-high); }
+    .al-island-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .al-island-close svg { width: 18px; height: 18px; }
+
+    .al-island-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 14px;
+    }
+    .al-island-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 12px;
+      background: var(--surface-container-high);
+      color: var(--ink-soft);
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+    }
+    .al-island-chip:hover { background: var(--surface-container-low); border-color: var(--outline-variant); }
+    .al-island-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .al-island-chip.active {
+      background: var(--accent-tbd);
+      color: #690005;
+      border-color: var(--accent-tbd);
+    }
+    .al-island-chip .al-ico { width: 16px; height: 16px; flex-shrink: 0; }
+    .al-island-chip-code {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 11px;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+    .al-island-chip.active .al-island-chip-code { opacity: 0.9; color: #690005; }
+    .al-island-chip-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .al-island-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .al-island-count {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+    .al-island-clear {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--outline-variant);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      transition: background 150ms ease-out;
+    }
+    .al-island-clear:hover { background: var(--surface-container-high); }
+    .al-island-clear:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    @media (max-width: 640px) {
+      .al-island-panel {
+        right: 0;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 85vh;
+        border-radius: 20px 20px 0 0;
+        border: 0;
+        border-top: 1px solid var(--outline-variant);
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+        animation: al-sheet-up 240ms cubic-bezier(.2,.8,.2,1);
+      }
+      @keyframes al-sheet-up {
+        from { transform: translateY(100%); }
+        to   { transform: translateY(0); }
+      }
+      .al-island-grip {
+        display: block;
+        width: 44px;
+        height: 4px;
+        background: var(--outline-variant);
+        border-radius: 9999px;
+        margin: 10px auto 2px;
+      }
+      .al-island-fab { width: 52px; height: 52px; }
+      .al-island-chips { grid-template-columns: 1fr; padding: 12px 14px; }
+      .al-island-head { padding: 14px 18px 12px; }
+    }
+
+    body.al-island-lock { overflow: hidden; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .al-island-panel, .al-island-backdrop { animation: none; }
+      .al-island.has-filters:not(.is-open):not(.is-stowed) .al-island-fab { animation: none; }
+      .item { transition: none; }
+    }
   </style>
 
   <link rel="stylesheet" href="../assets/css/motion.css" />
@@ -750,7 +1032,12 @@
       <button class="chip" data-code="14" type="button"><svg class="al-ico" aria-hidden="true"><use href="#al-14"/></svg><span class="chip-code">[14]</span><span class="chip-label">Eggs</span></button>
     </div>
     <div class="filter-reset-row">
-      <span class="count" id="result-count">—</span>
+      <span class="count" id="result-count"
+            data-tmpl-all="{total} dishes on the menu"
+            data-tmpl-filtered-singular="{visible} of {total} dishes visible · 1 allergen excluded"
+            data-tmpl-filtered-plural="{visible} of {total} dishes visible · {n} allergens excluded"
+            data-label-open="Filter by allergen"
+            data-label-close="Close filters">—</span>
       <button type="button" id="reset-filters">Clear filters</button>
     </div>
   </section>
@@ -1377,82 +1664,6 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const excluded = new Set();
-      const chips = document.querySelectorAll('.chip');
-      const items = document.querySelectorAll('.item');
-      const resultCount = document.getElementById('result-count');
-      const noResults = document.getElementById('no-results');
-      const resetBtn = document.getElementById('reset-filters');
-      const resetBtn2 = document.getElementById('reset-filters-2');
-
-      function applyFilters() {
-        let visibleTotal = 0;
-        let totalCount = 0;
-
-        items.forEach((item) => {
-          totalCount += 1;
-          const dataAllergens = (item.dataset.allergens || '').trim();
-          const codes = dataAllergens ? dataAllergens.split(',') : [];
-          const hit = codes.some((c) => excluded.has(c));
-
-          if (hit) {
-            item.hidden = true;
-          } else {
-            item.hidden = false;
-            visibleTotal += 1;
-          }
-
-          item.querySelectorAll('.allergen-pill').forEach((pill) => {
-            if (excluded.has(pill.dataset.code)) {
-              pill.classList.add('hit');
-            } else {
-              pill.classList.remove('hit');
-            }
-          });
-        });
-
-        if (excluded.size === 0) {
-          resultCount.textContent = `${totalCount} dishes on the menu`;
-          noResults.classList.remove('visible');
-        } else {
-          resultCount.textContent = `${visibleTotal} of ${totalCount} dishes visible · ${excluded.size} allergen${excluded.size === 1 ? '' : 's'} excluded`;
-          noResults.classList.toggle('visible', visibleTotal === 0);
-        }
-      }
-
-      chips.forEach((chip) => {
-        chip.addEventListener('click', () => {
-          const code = chip.dataset.code;
-          if (excluded.has(code)) {
-            excluded.delete(code);
-            chip.classList.remove('active');
-            chip.setAttribute('aria-pressed', 'false');
-          } else {
-            excluded.add(code);
-            chip.classList.add('active');
-            chip.setAttribute('aria-pressed', 'true');
-          }
-          applyFilters();
-        });
-        chip.setAttribute('aria-pressed', 'false');
-      });
-
-      function resetAll() {
-        excluded.clear();
-        chips.forEach((c) => {
-          c.classList.remove('active');
-          c.setAttribute('aria-pressed', 'false');
-        });
-        applyFilters();
-      }
-
-      resetBtn.addEventListener('click', resetAll);
-      if (resetBtn2) resetBtn2.addEventListener('click', resetAll);
-
-      applyFilters();
-    })();
-  </script>
+  <script src="../assets/js/allergen-island.js" defer></script>
 </body>
 </html>
