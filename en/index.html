@@ -227,6 +227,37 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
 
+    /* ===== INTERLUDE (artwork border between Side A / Side B) ===== */
+    .interlude {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--surface-dim);
+      background-image: url("../assets/images/home/border.png");
+      background-size: cover;
+      background-position: center 35%;
+      background-repeat: no-repeat;
+      height: clamp(200px, 26vw, 360px);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .interlude::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(14, 14, 14, 0.75) 0%,
+        rgba(14, 14, 14, 0.25) 22%,
+        rgba(14, 14, 14, 0.15) 60%,
+        rgba(14, 14, 14, 0.8) 100%
+      );
+    }
+    @media (max-width: 640px) {
+      .interlude { height: clamp(160px, 42vw, 240px); background-position: center 40%; }
+    }
+
     /* ===== MENU TEASER ===== */
     .menu-teaser {
       padding: clamp(56px, 8vw, 96px) 24px;
@@ -440,6 +471,9 @@
       </div>
     </div>
   </section>
+
+  <!-- ===== INTERLUDE (Hendrix artwork border) ===== -->
+  <div class="interlude" role="presentation" aria-hidden="true"></div>
 
   <!-- ===== MENU TEASER ===== -->
   <section class="menu-teaser" id="menu-teaser">
