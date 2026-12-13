@@ -980,6 +980,26 @@
       white-space: nowrap;
     }
 
+    .al-island-seeall {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 18px 10px;
+      padding: 8px 2px;
+      font-family: "Red Hat Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--outline-variant);
+      align-self: flex-start;
+      transition: color 150ms ease-out, border-color 150ms ease-out, gap 150ms ease-out;
+    }
+    .al-island-seeall:hover { color: var(--ink); border-color: var(--ink); gap: 10px; }
+    .al-island-seeall:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+    .al-island-seeall svg { width: 14px; height: 14px; }
+
     .al-island-foot {
       display: flex;
       align-items: center;
@@ -1171,7 +1191,8 @@
             data-label-exclude="Exclude"
             data-label-include="Include"
             data-label-dismiss="Close"
-            data-pop-intro="Allergen">—</span>
+            data-pop-intro="Allergen"
+            data-label-see-all="See the full list">—</span>
       <button type="button" id="reset-filters">Clear filters</button>
     </div>
   </section>

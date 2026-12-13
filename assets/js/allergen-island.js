@@ -29,6 +29,7 @@
   const labelInclude = countEl.dataset.labelInclude || 'Include';
   const labelDismiss = countEl.dataset.labelDismiss || 'Close';
   const popIntro = countEl.dataset.popIntro || 'Allergen';
+  const labelSeeAll = countEl.dataset.labelSeeAll || 'See the full list';
 
   /* ------------ Convert pill <span>s into <button>s ------------ */
   document.querySelectorAll('span.allergen-pill').forEach((span) => {
@@ -146,6 +147,17 @@
   }));
   island.chips.forEach((c) => c.addEventListener('click', () => toggleCode(c.dataset.code)));
   island.clear.addEventListener('click', clearAll);
+  if (island.seeAll) {
+    island.seeAll.addEventListener('click', (e) => {
+      const target = document.getElementById('allergen-index');
+      if (!target) return;
+      e.preventDefault();
+      closeIsland();
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
 
   if (resetBtn) resetBtn.addEventListener('click', clearAll);
   if (resetBtn2) resetBtn2.addEventListener('click', clearAll);
@@ -419,6 +431,10 @@
           </button>
         </header>
         <div class="al-island-chips" role="group" aria-label="${escapeHtml(headerText)}">${chipsHtml}</div>
+        <a class="al-island-seeall" href="#allergen-index">
+          <span>${escapeHtml(labelSeeAll)}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
         <footer class="al-island-foot">
           <span class="al-island-count" aria-live="polite"></span>
           <button class="al-island-clear" type="button">${escapeHtml(clearText)}</button>
@@ -436,6 +452,7 @@
       clear: root.querySelector('.al-island-clear'),
       count: root.querySelector('.al-island-count'),
       chips: Array.from(root.querySelectorAll('.al-island-chip')),
+      seeAll: root.querySelector('.al-island-seeall'),
     };
   }
 
