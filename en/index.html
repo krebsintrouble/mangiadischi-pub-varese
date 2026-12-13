@@ -188,10 +188,14 @@
       );
     }
     .pillar[data-pillar="music"] { background-image: url("../assets/images/home/music.jpg"); }
-    .pillar[data-pillar="relax"] {
-      background-image: url("../assets/images/home/relax.jpg");
-      background-size: 260%;
-      background-position: 10% 98%;
+    .pillar[data-pillar="relax"] { background-image: none; }
+    .pillar[data-pillar="relax"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: url("../assets/images/home/relax.jpg") center/cover no-repeat;
+      filter: grayscale(1);
     }
     .pillar[data-pillar="food"]  { background-image: url("../assets/images/home/food.jpg"); }
     .pillar[data-pillar="vibes"] { background-image: url("../assets/images/home/vibes.jpg"); }
