@@ -216,14 +216,33 @@
   island.close.addEventListener('click', closeIsland);
 
   /* ------------ Scroll-based visibility ------------ */
+  function stickyOffset() {
+    const header = document.querySelector('.site-header');
+    const nav = document.querySelector('.section-nav');
+    return (header ? header.offsetHeight : 0) + (nav ? nav.offsetHeight : 0);
+  }
+
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      const e = entries[0];
-      const stow = e.isIntersecting;
-      island.root.classList.toggle('is-stowed', stow);
-      if (stow && island.root.classList.contains('is-open')) closeIsland();
-    }, { threshold: 0, rootMargin: '-40px 0px 0px 0px' });
+    const buildObserver = () => {
+      const top = Math.max(60, stickyOffset() + 8);
+      return new IntersectionObserver((entries) => {
+        const e = entries[0];
+        const stow = e.isIntersecting;
+        island.root.classList.toggle('is-stowed', stow);
+        if (stow && island.root.classList.contains('is-open')) closeIsland();
+      }, { threshold: 0, rootMargin: `-${top}px 0px 0px 0px` });
+    };
+    let io = buildObserver();
     io.observe(filterSection);
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        io.disconnect();
+        io = buildObserver();
+        io.observe(filterSection);
+      }, 180);
+    });
   } else {
     island.root.classList.remove('is-stowed');
   }

@@ -448,12 +448,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 26px;
-      height: 22px;
-      padding: 0 6px;
+      min-width: 32px;
+      height: 24px;
+      padding: 0 10px;
       font-family: "Red Hat Mono", monospace;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 600;
+      line-height: 1;
       background: var(--surface-container-high);
       color: var(--ink-soft);
       border-radius: 9999px;
@@ -643,11 +644,11 @@
     }
     .chip .al-ico { width: 15px; height: 15px; margin-right: 2px; }
     .allergen-pill {
-      gap: 4px;
-      padding: 0 8px;
-      min-width: 32px;
+      gap: 5px;
+      padding: 0 10px;
+      min-width: 36px;
     }
-    .allergen-pill .al-ico { width: 12px; height: 12px; opacity: 0.85; }
+    .allergen-pill .al-ico { width: 14px; height: 14px; opacity: 0.9; }
     .allergen-table .icon-cell {
       width: 52px;
       text-align: center;
@@ -670,7 +671,10 @@
     button.allergen-pill {
       border: 0;
       cursor: pointer;
-      font: inherit;
+      font-family: "Red Hat Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
       color: inherit;
       margin: 0;
       transition: background 150ms ease-out, transform 100ms ease-out;
