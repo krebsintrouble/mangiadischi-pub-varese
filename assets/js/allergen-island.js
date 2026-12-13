@@ -45,6 +45,8 @@
   const pills = Array.from(document.querySelectorAll('button.allergen-pill'));
   const items = Array.from(document.querySelectorAll('.item'));
   const totalItems = items.length;
+  const resetBtn = document.getElementById('reset-filters');
+  const resetBtn2 = document.getElementById('reset-filters-2');
 
   /* ------------ Build island markup ------------ */
   const island = buildIsland();
@@ -144,9 +146,7 @@
   island.chips.forEach((c) => c.addEventListener('click', () => toggleCode(c.dataset.code)));
   island.clear.addEventListener('click', clearAll);
 
-  const resetBtn = document.getElementById('reset-filters');
   if (resetBtn) resetBtn.addEventListener('click', clearAll);
-  const resetBtn2 = document.getElementById('reset-filters-2');
   if (resetBtn2) resetBtn2.addEventListener('click', clearAll);
 
   /* ------------ Open/close ------------ */
