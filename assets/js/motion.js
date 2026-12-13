@@ -151,4 +151,37 @@
       sections.forEach(function (s) { spy.observe(s); });
     }
   }
+
+  /* ===== Hero tagline rotator ===== */
+  if (!reduceMotion) {
+    var rotator = document.querySelector('.hero-rotator');
+    if (rotator) {
+      var phrases = null;
+      try { phrases = JSON.parse(rotator.getAttribute('data-phrases') || '[]'); }
+      catch (e) { phrases = null; }
+      if (Array.isArray(phrases) && phrases.length > 1) {
+        var phraseEl = rotator.querySelector('.phrase') || rotator;
+        var idx = 0;
+        var swapping = false;
+        var swap = function () {
+          if (swapping) return;
+          swapping = true;
+          phraseEl.classList.add('is-leaving');
+          setTimeout(function () {
+            idx = (idx + 1) % phrases.length;
+            phraseEl.textContent = phrases[idx];
+            phraseEl.classList.remove('is-leaving');
+            phraseEl.classList.add('is-entering');
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                phraseEl.classList.remove('is-entering');
+                swapping = false;
+              });
+            });
+          }, 420);
+        };
+        setInterval(swap, 4200);
+      }
+    }
+  }
 })();

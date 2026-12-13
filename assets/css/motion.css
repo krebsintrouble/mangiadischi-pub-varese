@@ -363,4 +363,32 @@ body.nav-open .nav-toggle .burger::after  { top: 0; transform: rotate(-45deg); }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   .now-playing .eq > span { animation: none; transform: scaleY(1); }
   .spin-record { animation: none; }
+  .hero-rotator .phrase { transition: none !important; }
+}
+
+/* ===== Hero tagline rotator ===== */
+.hero-rotator {
+  display: block;
+  min-height: 1.9em;
+}
+.hero-rotator .phrase {
+  display: inline-block;
+  will-change: opacity, transform;
+  transition:
+    opacity 420ms var(--ease, cubic-bezier(.22,.8,.26,1)),
+    transform 420ms var(--ease, cubic-bezier(.22,.8,.26,1)),
+    filter 420ms var(--ease, cubic-bezier(.22,.8,.26,1));
+}
+.hero-rotator .phrase.is-leaving {
+  opacity: 0;
+  transform: translateY(-10px);
+  filter: blur(2px);
+}
+.hero-rotator .phrase.is-entering {
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(2px);
+}
+@media (max-width: 640px) {
+  .hero-rotator { min-height: 2.9em; }
 }
