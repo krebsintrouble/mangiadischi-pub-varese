@@ -276,3 +276,50 @@
     }
   }
 })();
+
+/* ===== Open-now status pill (header) =====
+   Hours: Tue–Sun 18:00–02:00, closed Monday. Computed in Europe/Rome time. */
+(function () {
+  var brand = document.querySelector('.site-header-inner > .brand');
+  if (!brand || !window.Intl) return;
+  var en = (document.documentElement.lang || 'it').slice(0, 2) === 'en';
+  var T = en
+    ? { open: 'Open', closed: 'Closed', until: 'until 2 AM', soon: 'closes in {n} min',
+        today: 'opens 6 PM', tue: 'opens Tue 6 PM' }
+    : { open: 'Aperto', closed: 'Chiuso', until: 'fino alle 02:00', soon: 'chiude tra {n} min',
+        today: 'apre alle 18:00', tue: 'apre mar 18:00' };
+  var fmt;
+  try {
+    fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  } catch (e) { return; }
+  var DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  var el = document.createElement('span');
+  el.className = 'open-status';
+  el.innerHTML = '<span class="os-dot" aria-hidden="true"></span><span class="os-main"></span>' +
+    '<span class="os-sep" aria-hidden="true">·</span><span class="os-sub"></span>';
+  var mainEl = el.querySelector('.os-main'), subEl = el.querySelector('.os-sub');
+  function openDay(d) { return d !== 1; }
+  function update() {
+    var p = {};
+    fmt.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    var d = DAYS[p.weekday], mins = (+p.hour) * 60 + (+p.minute);
+    if (d === undefined || isNaN(mins)) { el.hidden = true; return; }
+    var open = (openDay(d) && mins >= 1080) || (openDay((d + 6) % 7) && mins < 120);
+    var sub;
+    if (open) {
+      var left = mins < 120 ? 120 - mins : 1560 - mins;
+      sub = left <= 45 ? T.soon.replace('{n}', left) : T.until;
+    } else {
+      sub = (openDay(d) && mins < 1080) ? T.today : T.tue;
+    }
+    el.classList.toggle('is-open', open);
+    el.classList.toggle('is-closed', !open);
+    mainEl.textContent = open ? T.open : T.closed;
+    subEl.textContent = sub;
+    el.title = mainEl.textContent + ' · ' + sub;
+  }
+  update();
+  brand.insertAdjacentElement('afterend', el);
+  setInterval(update, 30000);
+})();

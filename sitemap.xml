@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mangiadischi.party/it/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mangiadischi.party/it/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mangiadischi.party/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mangiadischi.party/it/" />
+  </url>
+  <url>
+    <loc>https://mangiadischi.party/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mangiadischi.party/it/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mangiadischi.party/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mangiadischi.party/it/" />
+  </url>
+  <url>
+    <loc>https://mangiadischi.party/it/menu</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mangiadischi.party/it/menu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mangiadischi.party/en/menu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mangiadischi.party/it/menu" />
+  </url>
+  <url>
+    <loc>https://mangiadischi.party/en/menu</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mangiadischi.party/it/menu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mangiadischi.party/en/menu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mangiadischi.party/it/menu" />
+  </url>
+  <url>
+    <loc>https://mangiadischi.party/it/bevande</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mangiadischi.party/it/bevande" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mangiadischi.party/en/drinks" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mangiadischi.party/it/bevande" />
+  </url>
+  <url>
+    <loc>https://mangiadischi.party/en/drinks</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mangiadischi.party/it/bevande" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mangiadischi.party/en/drinks" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mangiadischi.party/it/bevande" />
+  </url>
+  <url>
+    <loc>https://mangiadischi.party/it/chi-siamo</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mangiadischi.party/it/chi-siamo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mangiadischi.party/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mangiadischi.party/it/chi-siamo" />
+  </url>
+  <url>
+    <loc>https://mangiadischi.party/en/about</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mangiadischi.party/it/chi-siamo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mangiadischi.party/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mangiadischi.party/it/chi-siamo" />
+  </url>
+</urlset>

@@ -396,3 +396,95 @@ body.nav-open .nav-toggle .burger::after  { top: 0; transform: rotate(-45deg); }
 /* Hero eyebrow: page CSS sets margin: 0 0 16px, which pins it left of centre
    once it has a max-width (menu/drinks heroes). Centre it. */
 .hero .eyebrow { margin-left: auto; margin-right: auto; }
+
+/* ============ OPEN-NOW STATUS (header pill, injected by motion.js) ============ */
+.open-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 9999px;
+  font-family: "Red Hat Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+.open-status .os-main { color: var(--ink); }
+.open-status .os-sep { opacity: .6; }
+.open-status .os-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--ink-dim);
+}
+.open-status.is-open .os-dot {
+  background: #5DD39E;
+  animation: os-pulse 2.4s var(--ease) infinite;
+}
+:root[data-theme="light"] .open-status.is-open .os-dot { background: #1F8A55; }
+@keyframes os-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(93, 211, 158, .45); }
+  70%  { box-shadow: 0 0 0 7px rgba(93, 211, 158, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(93, 211, 158, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .open-status.is-open .os-dot { animation: none; }
+}
+@media (max-width: 560px) {
+  .open-status { font-size: 10px; letter-spacing: 0.08em; padding: 5px 10px; gap: 6px; }
+}
+@media (max-width: 380px), (min-width: 561px) and (max-width: 1024px) {
+  .open-status .os-sep, .open-status .os-sub { display: none; }
+}
+
+/* ============ MOBILE QUICK BAR (≤560px) ============ */
+.mbar { display: none; }
+@media (max-width: 560px) {
+  :root { --mbar-h: 62px; }
+  .mbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 45; /* under the drawer backdrop (48) and allergen sheet (54+) */
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--outline-variant);
+  }
+  .mbar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 50px;
+    border-radius: 12px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-family: "Red Hat Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    -webkit-tap-highlight-color: transparent;
+    transition: background var(--t-state, 200ms) var(--ease), color var(--t-state, 200ms) var(--ease);
+  }
+  .mbar-item svg { width: 22px; height: 22px; display: block; }
+  .mbar-item[aria-current="page"] { color: var(--ink); background: var(--surface-container-high); }
+  .mbar-item:active { transform: scale(0.96); background: var(--surface-container); }
+  .mbar-item:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  /* keep the footer's last line clear of the bar */
+  .site-footer::after {
+    content: "";
+    display: block;
+    height: calc(var(--mbar-h) + env(safe-area-inset-bottom, 0px));
+  }
+  /* lift the allergen filter button above the bar */
+  .al-island-fab { bottom: calc(var(--mbar-h) + env(safe-area-inset-bottom, 0px) + 14px); }
+}
