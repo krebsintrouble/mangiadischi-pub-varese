@@ -323,3 +323,22 @@
   brand.insertAdjacentElement('afterend', el);
   setInterval(update, 30000);
 })();
+
+/* ===== Land on #anchor after full load =====
+   Arriving from another page with a hash (e.g. the mobile bar's map button:
+   index.html#mappa), the browser's early jump can fall short once images/fonts
+   above it finish loading. Re-align instantly once everything is laid out. */
+(function () {
+  if (location.hash.length < 2) return;
+  window.addEventListener('load', function () {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var t = document.getElementById(id);
+    if (!t) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    var margin = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+    window.scrollTo(0, t.getBoundingClientRect().top + window.pageYOffset - margin);
+    root.style.scrollBehavior = prev;
+  });
+})();
