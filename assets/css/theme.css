@@ -1,0 +1,159 @@
+/* =====================================================================
+   THEME — light / dark
+   Dark is the brand default (tokens defined inline on every page + site.css).
+   Light is opt-in via <html data-theme="light">, set before first paint by
+   the inline head snippet and toggled by motion.js. Choice persists in
+   localStorage ("mangiadischi.theme").
+
+   Light palette mirrors the dark contrast ladder (checked against WCAG AA):
+     ink 16.5:1 · soft 13.7:1 · muted 8.1:1 · dim 5.5:1 on --surface,
+     every text token ≥ 4.5:1 on every surface token.
+
+   "Dark islands": sections that sit on photos / video keep dark tokens in
+   both themes so their light text + dark veils stay legible.
+   ===================================================================== */
+
+:root { color-scheme: dark; }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface: #F5F1EC;
+  --surface-dim: #EAE4DD;
+  --surface-container-low: #FBF8F4;
+  --surface-container: #EFE9E3;
+  --surface-container-high: #E3DCD4;
+  --ink: #141313;
+  --ink-soft: #262424;
+  --ink-muted: #47494A;
+  --ink-dim: #5F6263;
+  --outline: #5F6263;
+  --outline-variant: #CFC7BF;
+  /* --accent-tbd stays salmon: it is used as a BACKGROUND under #690005 text
+     (7.7:1). Text uses of the accent get --accent-ink instead. */
+  --accent-ink: #B3261E;
+}
+
+/* ---------- Dark islands (photo / video backed) ---------- */
+:root[data-theme="light"] [data-surface="dark"],
+:root[data-theme="light"] .pillar,
+:root[data-theme="light"] .interlude,
+:root[data-theme="light"] .page-hero,
+:root[data-theme="light"] .manifesto,
+:root[data-theme="light"] .pullquote-wrap {
+  color-scheme: dark;
+  --surface: #141313;
+  --surface-dim: #0E0E0E;
+  --surface-container-low: #1C1B1B;
+  --surface-container: #201F1F;
+  --surface-container-high: #2B2A2A;
+  --ink: #F4F0EF;
+  --ink-soft: #E5E2E1;
+  --ink-muted: #C4C7C7;
+  --ink-dim: #8E9192;
+  --outline: #8E9192;
+  --outline-variant: #444748;
+  color: var(--ink-soft);
+}
+
+/* ---------- Hard-coded translucent bars ---------- */
+:root[data-theme="light"] .site-header {
+  background: rgba(245, 241, 236, 0.92);
+}
+:root[data-theme="light"] .section-nav {
+  background: rgba(234, 228, 221, 0.94);
+}
+@media (max-width: 560px) {
+  /* Mobile drawer panel sits on the page: give it the light surface too. */
+  :root[data-theme="light"] .site-header { background: rgba(245, 241, 236, 0.98); }
+}
+
+/* ---------- Accent used as text ---------- */
+:root[data-theme="light"] .tbd-pill {
+  color: var(--accent-ink);
+  background: rgba(179, 38, 30, 0.06);
+  border-color: rgba(179, 38, 30, 0.35);
+}
+
+/* ---------- Softer shadows on paper ---------- */
+:root[data-theme="light"] .al-island-fab,
+:root[data-theme="light"] .al-island-panel,
+:root[data-theme="light"] .al-pop,
+:root[data-theme="light"] .map-frame {
+  box-shadow: 0 10px 30px rgba(20, 19, 19, 0.16), 0 2px 6px rgba(20, 19, 19, 0.08);
+}
+
+/* ---------- Theme toggle button ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 6px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid var(--outline-variant);
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 150ms ease-out, border-color 150ms ease-out, background 150ms ease-out;
+}
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--ink-dim);
+  background: var(--surface-container);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  transition: transform 400ms cubic-bezier(.22,.8,.26,1);
+}
+/* Show the icon of the theme you'd switch TO. */
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+.theme-toggle:active svg { transform: rotate(-30deg) scale(0.9); }
+
+/* ---------- Smooth cross-fade while switching (only during the switch) ---------- */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color 350ms ease, color 350ms ease,
+              border-color 350ms ease, fill 350ms ease, stroke 350ms ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after { transition: none !important; }
+}
+
+/* Label only shows inside the mobile drawer. */
+.theme-toggle-label { display: none; }
+@media (max-width: 560px) {
+  .theme-toggle {
+    align-self: flex-start;
+    width: auto;
+    height: auto;
+    margin: 12px 0 0;
+    padding: 10px 16px;
+    gap: 10px;
+    font: inherit;
+    font-family: "Red Hat Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .theme-toggle-label { display: inline; }
+}
+@media (max-width: 560px) {
+  /* Align IT/EN with the theme button inside the drawer (page CSS adds 8px). */
+  .site-nav .lang-switch { margin-left: 0; }
+}

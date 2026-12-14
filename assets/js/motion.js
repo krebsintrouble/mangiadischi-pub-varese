@@ -206,6 +206,43 @@
     }
   }
 
+  /* ===== Light / dark theme toggle =====
+     Dark is the default. The inline head snippet applies a saved "light"
+     choice before first paint; this wires the button(s) and persists. */
+  var root = document.documentElement;
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll('.theme-toggle'));
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var syncThemeUI = function () {
+    var light = root.getAttribute('data-theme') === 'light';
+    themeBtns.forEach(function (b) {
+      var label = light ? b.getAttribute('data-label-dark') : b.getAttribute('data-label-light');
+      b.setAttribute('aria-pressed', light ? 'true' : 'false');
+      b.setAttribute('aria-label', label);
+      b.setAttribute('title', label);
+      var t = b.querySelector('.theme-toggle-label');
+      if (t) t.textContent = label;
+    });
+    if (themeMeta) themeMeta.setAttribute('content', light ? '#F5F1EC' : '#141313');
+  };
+  var switchTimer = null;
+  var applyTheme = function (light) {
+    if (!reduceMotion) {
+      root.classList.add('theme-switching');
+      clearTimeout(switchTimer);
+      switchTimer = setTimeout(function () { root.classList.remove('theme-switching'); }, 400);
+    }
+    if (light) root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    try { localStorage.setItem('mangiadischi.theme', light ? 'light' : 'dark'); } catch (e) {}
+    syncThemeUI();
+  };
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(root.getAttribute('data-theme') !== 'light');
+    });
+  });
+  syncThemeUI();
+
   /* ===== Hero tagline rotator ===== */
   if (!reduceMotion) {
     var rotator = document.querySelector('.hero-rotator');

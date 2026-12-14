@@ -404,6 +404,16 @@
 
   <link rel="stylesheet" href="../assets/css/motion.css" />
   <script src="../assets/js/motion.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <script>
+    try {
+      if (localStorage.getItem('mangiadischi.theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', '#F5F1EC');
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <!-- ===== HEADER ===== -->
@@ -424,12 +434,13 @@
           <span class="active">IT</span>
           <a href="../en/index.html">EN</a>
         </span>
+        <button class="theme-toggle" type="button" aria-pressed="false" data-label-light="Tema chiaro" data-label-dark="Tema scuro" aria-label="Tema chiaro" title="Tema chiaro"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="theme-toggle-label">Tema chiaro</span></button>
       </nav>
     </div>
   </header>
 
   <!-- ===== HERO ===== -->
-  <section class="hero">
+  <section class="hero" data-surface="dark">
     <video
       class="hero-video"
       autoplay
@@ -582,7 +593,7 @@
             Dal martedì alla domenica
             <span class="mono">18:00 — 02:00</span>
           </div>
-          <p class="mono" style="opacity:.55;font-size:.78rem;letter-spacing:.14em;margin-top:-.4rem;">LUNEDÌ CHIUSO</p>
+          <p class="mono" style="color:var(--ink-dim);font-size:.78rem;letter-spacing:.14em;margin-top:-.4rem;">LUNEDÌ CHIUSO</p>
           <div class="spacer"></div>
           <a
             href="https://www.google.com/maps/dir/?api=1&destination=Via%20Felice%20Cavallotti%2C%204%2C%2021100%20Varese%20VA"
