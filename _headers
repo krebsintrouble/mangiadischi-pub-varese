@@ -1,0 +1,7 @@
+# Cloudflare Pages response headers.
+# CSS/JS: always revalidate (cheap 304 via ETag) so a deploy is picked up on the
+# next visit instead of after the 4-hour default browser cache.
+/assets/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/js/*
+  Cache-Control: public, max-age=0, must-revalidate
