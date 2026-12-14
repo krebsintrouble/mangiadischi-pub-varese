@@ -432,6 +432,32 @@
       color: var(--ink-dim);
       margin-top: 4px;
     }
+    /* Song behind the dish: one quiet caption under song-named dishes. */
+    .item-song {
+      margin: -8px 0 0;
+      font-family: "Red Hat Mono", monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+    .item-song a {
+      display: inline-block;
+      padding: 6px 8px 6px 0;   /* bigger tap target, no visual change */
+      margin: -6px 0;
+      color: var(--ink-dim);
+      text-decoration: none;
+      transition: color 150ms ease-out;
+    }
+    .item-song a::after {
+      content: " \2197";
+      opacity: 0;
+      transition: opacity 150ms ease-out;
+    }
+    .item-song a:hover, .item-song a:focus-visible { color: var(--ink); }
+    .item-song a:hover::after, .item-song a:focus-visible::after { opacity: 1; }
+    .item-song .note { margin-right: 6px; letter-spacing: 0; }
     .item-desc {
       font-size: 14px;
       color: var(--ink-muted);
@@ -1245,6 +1271,7 @@
 
         <article class="item" data-allergens="03,06,09,10,11,13">
           <h3 class="item-name">Sultan of Swing</h3>
+          <p class="item-song"><a href="https://open.spotify.com/search/Sultans%20of%20Swing%20Dire%20Straits" target="_blank" rel="noopener" aria-label="Ascolta «Sultans of Swing» di Dire Straits su Spotify (nuova scheda)" title="Ascolta su Spotify"><span class="note" aria-hidden="true">♪</span>Dire Straits · 1978</a></p>
           <p class="item-desc">Tagliere di salumi, formaggi, miele e pinsa al rosmarino.</p>
           <div class="item-allergens">
             <span class="label">Allergeni</span>
@@ -1259,6 +1286,7 @@
 
         <article class="item" data-allergens="03,06,09,10,11,14">
           <h3 class="item-name">Disco Inferno</h3>
+          <p class="item-song"><a href="https://open.spotify.com/search/Disco%20Inferno%20The%20Trammps" target="_blank" rel="noopener" aria-label="Ascolta «Disco Inferno» di The Trammps su Spotify (nuova scheda)" title="Ascolta su Spotify"><span class="note" aria-hidden="true">♪</span>The Trammps · 1976</a></p>
           <p class="item-desc">Gran fritto: anelli di cipolla, roasti, mozzarelle stick, jalapeño, alette di pollo, patatine fritte con salse.</p>
           <div class="item-allergens">
             <span class="label">Allergeni</span>
@@ -1288,6 +1316,7 @@
 
         <article class="item" data-allergens="03,06,09,10">
           <h3 class="item-name">C'è Chi Dice No</h3>
+          <p class="item-song"><a href="https://open.spotify.com/search/C%27%C3%A8%20chi%20dice%20no%20Vasco%20Rossi" target="_blank" rel="noopener" aria-label="Ascolta «C&#x27;è chi dice no» di Vasco Rossi su Spotify (nuova scheda)" title="Ascolta su Spotify"><span class="note" aria-hidden="true">♪</span>Vasco Rossi · 1987</a></p>
           <p class="item-desc">Gnocco fritto, prosciutto crudo di alta qualità e stracciatella.</p>
           <div class="item-allergens">
             <span class="label">Allergeni</span>
@@ -1356,6 +1385,7 @@
 
         <article class="item" data-allergens="07,09,11">
           <h3 class="item-name">We Are the Champions</h3>
+          <p class="item-song"><a href="https://open.spotify.com/search/We%20Are%20the%20Champions%20Queen" target="_blank" rel="noopener" aria-label="Ascolta «We Are the Champions» di Queen su Spotify (nuova scheda)" title="Ascolta su Spotify"><span class="note" aria-hidden="true">♪</span>Queen · 1977</a></p>
           <p class="item-desc">Deliziose costine cotte a bassa temperatura con salsa BBQ, servite con patate fritte. Disponibili in mezza baffa o baffa intera.</p>
           <div class="item-allergens">
             <span class="label">Allergeni</span>
@@ -1367,6 +1397,7 @@
 
         <article class="item" data-allergens="03,06,09,10">
           <h3 class="item-name">Bohemian Rhapsody</h3>
+          <p class="item-song"><a href="https://open.spotify.com/search/Bohemian%20Rhapsody%20Queen" target="_blank" rel="noopener" aria-label="Ascolta «Bohemian Rhapsody» di Queen su Spotify (nuova scheda)" title="Ascolta su Spotify"><span class="note" aria-hidden="true">♪</span>Queen · 1975</a></p>
           <p class="item-desc">Stinco di maiale cotto a bassa temperatura, laccato alla Guinness, servito con patate fritte.</p>
           <div class="item-allergens">
             <span class="label">Allergeni</span>
@@ -1379,6 +1410,7 @@
 
         <article class="item" data-allergens="09,11,12">
           <h3 class="item-name">Little Red Rooster</h3>
+          <p class="item-song"><a href="https://open.spotify.com/search/Little%20Red%20Rooster%20Howlin%27%20Wolf" target="_blank" rel="noopener" aria-label="Ascolta «Little Red Rooster» di Howlin&#x27; Wolf su Spotify (nuova scheda)" title="Ascolta su Spotify"><span class="note" aria-hidden="true">♪</span>Howlin&#x27; Wolf · 1961</a></p>
           <p class="item-desc">Galletto marinato e speziato cotto alla piastra, servito con patate fritte.</p>
           <div class="item-allergens">
             <span class="label">Allergeni</span>
@@ -1389,7 +1421,8 @@
         </article>
 
         <article class="item" data-allergens="03,09">
-          <h3 class="item-name">Evergreen · L'Italiano<small>Toto Cutugno</small></h3>
+          <h3 class="item-name">Evergreen · L'Italiano</h3>
+          <p class="item-song"><a href="https://open.spotify.com/search/L%27italiano%20Toto%20Cutugno" target="_blank" rel="noopener" aria-label="Ascolta «L&#x27;italiano» di Toto Cutugno su Spotify (nuova scheda)" title="Ascolta su Spotify"><span class="note" aria-hidden="true">♪</span>Toto Cutugno · 1983</a></p>
           <p class="item-desc">Tagliata di manzo con rucola, pomodorini e scaglie di grana, servita con patate fritte.</p>
           <div class="item-allergens">
             <span class="label">Allergeni</span>
@@ -1400,6 +1433,7 @@
 
         <article class="item" data-allergens="03,09,14">
           <h3 class="item-name">Tutto il Resto è Noia</h3>
+          <p class="item-song"><a href="https://open.spotify.com/search/Tutto%20il%20resto%20%C3%A8%20noia%20Franco%20Califano" target="_blank" rel="noopener" aria-label="Ascolta «Tutto il resto è noia» di Franco Califano su Spotify (nuova scheda)" title="Ascolta su Spotify"><span class="note" aria-hidden="true">♪</span>Franco Califano · 1977</a></p>
           <p class="item-desc">Cotoletta di pollo con fontina e prosciutto cotto, servita con patate fritte.</p>
           <div class="item-allergens">
             <span class="label">Allergeni</span>
@@ -1411,6 +1445,7 @@
 
         <article class="item" data-allergens="09,11,12">
           <h3 class="item-name">Ring of Fire</h3>
+          <p class="item-song"><a href="https://open.spotify.com/search/Ring%20of%20Fire%20Johnny%20Cash" target="_blank" rel="noopener" aria-label="Ascolta «Ring of Fire» di Johnny Cash su Spotify (nuova scheda)" title="Ascolta su Spotify"><span class="note" aria-hidden="true">♪</span>Johnny Cash · 1963</a></p>
           <p class="item-desc">Spiedini di carne (maiale e pollo) e verdure selezionate, serviti con patate fritte.</p>
           <div class="item-allergens">
             <span class="label">Allergeni</span>
@@ -1680,6 +1715,7 @@
 
         <article class="item" data-allergens="03,05,07,11,14">
           <h3 class="item-name">Vita Spericolata</h3>
+          <p class="item-song"><a href="https://open.spotify.com/search/Vita%20spericolata%20Vasco%20Rossi" target="_blank" rel="noopener" aria-label="Ascolta «Vita spericolata» di Vasco Rossi su Spotify (nuova scheda)" title="Ascolta su Spotify"><span class="note" aria-hidden="true">♪</span>Vasco Rossi · 1983</a></p>
           <p class="item-desc">Alette di pollo servite con salsa BBQ.</p>
           <div class="item-allergens">
             <span class="label">Allergeni</span>
