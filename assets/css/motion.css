@@ -392,3 +392,7 @@ body.nav-open .nav-toggle .burger::after  { top: 0; transform: rotate(-45deg); }
 @media (max-width: 640px) {
   .hero-rotator { min-height: 2.9em; }
 }
+
+/* Hero eyebrow: page CSS sets margin: 0 0 16px, which pins it left of centre
+   once it has a max-width (menu/drinks heroes). Centre it. */
+.hero .eyebrow { margin-left: auto; margin-right: auto; }
