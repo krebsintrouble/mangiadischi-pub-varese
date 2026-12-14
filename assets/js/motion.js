@@ -122,33 +122,87 @@
     });
   }
 
-  /* ===== Section-nav scroll-spy ===== */
+  /* ===== Section-nav scroll-spy =====
+     Active = the last section whose top has passed just under the sticky bars.
+     Recomputed on scroll (rAF-throttled) so the pill never goes stale; cleared
+     above the first section. A tapped link stays pinned while its smooth scroll
+     runs. The active pill is scrolled into view inside the horizontally
+     scrolling bar (mobile) without moving the page. */
   var sectionNav = document.querySelector('.section-nav');
-  if (sectionNav && supportsIO) {
-    var links = Array.prototype.slice.call(sectionNav.querySelectorAll('a[href^="#"]'));
-    var linkMap = {};
+  if (sectionNav) {
+    var links = [];
     var sections = [];
-    links.forEach(function (a) {
-      var id = a.getAttribute('href').slice(1);
-      var el = document.getElementById(id);
-      if (el) {
-        linkMap[id] = a;
-        sections.push(el);
-      }
+    Array.prototype.forEach.call(sectionNav.querySelectorAll('a[href^="#"]'), function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) { links.push(a); sections.push(el); }
     });
 
     if (sections.length) {
-      var spy = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            links.forEach(function (l) { l.classList.remove('is-current'); });
-            var link = linkMap[entry.target.id];
-            if (link) link.classList.add('is-current');
-          }
-        });
-      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      var current = -1;
+      var pinnedUntil = 0;
+      var ticking = false;
 
-      sections.forEach(function (s) { spy.observe(s); });
+      var revealPill = function (a) {
+        var navBox = sectionNav.getBoundingClientRect();
+        var box = a.getBoundingClientRect();
+        var pad = 24;
+        var delta = 0;
+        if (box.left < navBox.left + pad) delta = box.left - navBox.left - pad;
+        else if (box.right > navBox.right - pad) delta = box.right - navBox.right + pad;
+        if (delta) {
+          sectionNav.scrollTo({ left: sectionNav.scrollLeft + delta, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+      };
+
+      var setCurrent = function (i) {
+        if (i === current) return;
+        if (current >= 0) {
+          links[current].classList.remove('is-current');
+          links[current].removeAttribute('aria-current');
+        }
+        current = i;
+        if (i >= 0) {
+          links[i].classList.add('is-current');
+          links[i].setAttribute('aria-current', 'location');
+          revealPill(links[i]);
+        }
+      };
+
+      var compute = function () {
+        ticking = false;
+        if (Date.now() < pinnedUntil) return;
+        var line = sectionNav.getBoundingClientRect().bottom + 40;
+        var idx = -1;
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= line) idx = i;
+          else break;
+        }
+        setCurrent(idx);
+      };
+
+      var onScroll = function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(compute); }
+      };
+
+      links.forEach(function (a, i) {
+        a.addEventListener('click', function () {
+          setCurrent(i);
+          pinnedUntil = Date.now() + 1200;
+        });
+      });
+
+      // Any real user scroll input releases the pin early.
+      ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, function (e) {
+          if (ev === 'keydown' && ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].indexOf(e.key) < 0) return;
+          pinnedUntil = 0;
+        }, { passive: true });
+      });
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      window.addEventListener('load', onScroll);
+      compute();
     }
   }
 
