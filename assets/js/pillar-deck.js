@@ -3,7 +3,8 @@
    Mobile only (<=640px). Desktop/tablet keep the grid.
    Front card upright, neighbours tilted and tucked behind;
    swipe, tap a side card or use the dots; auto-advances
-   while on screen. Cards "stack up" then fan out on entry.
+   while on screen (instant swaps under reduced motion).
+   Cards "stack up" then fan out on entry.
    ========================================================= */
 (function () {
   'use strict';
@@ -16,7 +17,7 @@
 
   var mq = window.matchMedia('(max-width: 640px)');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var AUTO_MS = 3600, RESUME_MS = 7000, SWIPE_PX = 40;
+  var AUTO_MS = 3200, RESUME_MS = 6000, SWIPE_PX = 40;
   var STEP_X = 40, STEP_R = 8, STEP_S = 0.1, STEP_Y = 14; // per slot: % of card width, degrees, scale
   var STACK_R = [-5, 4, -3, 6, -2, 3];
 
@@ -88,7 +89,7 @@
   function stopAuto() { clearInterval(autoTimer); autoTimer = null; }
   function startAuto() {
     stopAuto();
-    if (reduce || !on || !inView || document.hidden) return;
+    if (!on || !inView || document.hidden) return; // cycles even with reduced motion (CSS makes the swap instant)
     autoTimer = setInterval(function () { go(active + 1); }, AUTO_MS);
   }
   function userAction() {
