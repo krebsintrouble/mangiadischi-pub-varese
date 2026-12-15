@@ -40,24 +40,33 @@
   }
   function mod(i) { return ((i % n) + n) % n; }
 
-  /* ---- render every card from the continuous position ---- */
+  /* ---- render every card from the continuous position ----
+     Only writes values that changed: every write invalidates style, and on
+     WebKit needless invalidation of the photo layers shows up as flicker. */
+  var cache = [];
+  function put(i, prop, val) {
+    var c = cache[i] || (cache[i] = {});
+    if (c[prop] === val) return;
+    c[prop] = val;
+    if (prop === 'z') cards[i].style.zIndex = val;
+    else cards[i].style.setProperty(prop, val);
+  }
   function render() {
     var front = mod(Math.round(pos));
     for (var i = 0; i < n; i++) {
       var c = cards[i];
       var d = wrapD(i - pos);
       var a = Math.abs(d);
-      var st = c.style;
-      st.setProperty('--x', (d * STEP_X).toFixed(3) + '%');
-      st.setProperty('--r', (d * STEP_R).toFixed(3) + 'deg');
-      st.setProperty('--y', (a * STEP_Y).toFixed(2) + 'px');
-      st.setProperty('--s', Math.max(0.7, 1 - a * STEP_S).toFixed(4));
-      st.setProperty('--b', (1 - Math.min(a, 1) * 0.22).toFixed(3));
-      st.setProperty('--o', a <= 2 ? '1' : Math.max(0, 1 - (a - 2) / 0.6).toFixed(3));
-      st.setProperty('--co', Math.max(0, 1 - a * 1.7).toFixed(3));
-      st.setProperty('--px', (-d * PARALLAX_PX).toFixed(2) + 'px');
-      c.style.zIndex = String(100 - Math.round(a * 10));
-      c.classList.toggle('is-front', i === front);
+      put(i, '--x', (d * STEP_X).toFixed(2) + '%');
+      put(i, '--r', (d * STEP_R).toFixed(2) + 'deg');
+      put(i, '--y', (a * STEP_Y).toFixed(1) + 'px');
+      put(i, '--s', Math.max(0.7, 1 - a * STEP_S).toFixed(3));
+      put(i, '--dim', (Math.min(a, 1) * 0.22).toFixed(2));
+      put(i, '--o', a <= 2 ? '1' : Math.max(0, 1 - (a - 2) / 0.6).toFixed(2));
+      put(i, '--co', Math.max(0, 1 - a * 1.7).toFixed(2));
+      put(i, '--px', (-d * PARALLAX_PX).toFixed(1) + 'px');
+      put(i, 'z', String(100 - Math.round(a * 10)));
+      if (c.classList.contains('is-front') !== (i === front)) c.classList.toggle('is-front', i === front);
     }
     if (dots) {
       var cur = mod(Math.round(target));
@@ -230,9 +239,31 @@
   }
 
   /* ---- entrance: stacked pile fans out once on screen (CSS-driven) ---- */
+  /* Decode the six photos before the deck first moves: on a refresh Safari
+     restores the scroll position, so the deck can start animating while the
+     images are still loading — that is when the flicker was worst. */
+  var ready = null;
+  function photosReady() {
+    if (ready) return ready;
+    var urls = cards.map(function (c) {
+      var m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(c, '::after').backgroundImage || '');
+      return m ? m[1] : null;
+    }).filter(Boolean);
+    ready = Promise.all(urls.map(function (u) {
+      var img = new Image();
+      img.src = u;
+      return (img.decode ? img.decode() : Promise.resolve()).catch(function () {});
+    }));
+    // never hold the deck back for more than 1.5s on a slow connection
+    return (ready = Promise.race([ready, new Promise(function (r) { setTimeout(r, 1500); })]));
+  }
+
   function fanOut() {
     if (entered) return;
     entered = true;
+    photosReady().then(doFanOut);
+  }
+  function doFanOut() {
     if (reduce) { grid.classList.remove('is-stacked'); return; }
     grid.classList.add('is-settling');
     cards.forEach(function (c, i) {
@@ -261,6 +292,7 @@
     if (!dots) buildDots();
     dots.hidden = false;
     pos = target = Math.round(target); vel = 0;
+    cache = [];
     render();
     measure();
 
@@ -292,7 +324,7 @@
     grid.removeAttribute('aria-roledescription');
     grid.style.removeProperty('--card-h');
     cards.forEach(function (c) {
-      ['--x', '--y', '--r', '--s', '--sr', '--b', '--o', '--co', '--px'].forEach(function (p) { c.style.removeProperty(p); });
+      ['--x', '--y', '--r', '--s', '--sr', '--dim', '--o', '--co', '--px'].forEach(function (p) { c.style.removeProperty(p); });
       c.style.zIndex = ''; c.style.transitionDelay = '';
       c.classList.remove('is-front');
     });

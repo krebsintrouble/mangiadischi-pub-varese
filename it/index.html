@@ -34,8 +34,8 @@
 
   <link rel="preload" href="../assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/fonts/mulish-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261215f" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=20261215f" />
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261215g" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261215g" />
 
   <style>
     /* ===== HERO ===== */
@@ -161,8 +161,6 @@
       gap: 16px;
     }
     .pillar {
-      --img: none;
-      --img-pos: center;
       position: relative;
       isolation: isolate;
       overflow: hidden;
@@ -183,7 +181,10 @@
       position: absolute;
       inset: 0;
       z-index: -2;
-      background: var(--img) var(--img-pos) / cover no-repeat;
+      background-color: transparent;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       transform: scale(1.001);
       transition: transform 900ms var(--ease, ease-out);
     }
@@ -216,13 +217,14 @@
         rgba(20, 19, 19, 0.90) 100%
       );
     }
-    .pillar[data-pillar="music"]  { --img: url("../assets/images/home/music.jpg"); }
-    .pillar[data-pillar="relax"]  { --img: url("../assets/images/home/relax.jpg"); }
-    .pillar[data-pillar="relax"]::after { filter: grayscale(1); }
-    .pillar[data-pillar="food"]   { --img: url("../assets/images/home/food.jpg"); }
-    .pillar[data-pillar="vibes"]  { --img: url("../assets/images/home/vibes.jpg"); }
-    .pillar[data-pillar="beer"]   { --img: url("../assets/images/home/beer.jpg"); --img-pos: center 35%; }
-    .pillar[data-pillar="drinks"] { --img: url("../assets/images/home/drinks.jpg"); --img-pos: center 60%; }
+    /* photos are plain background-images (no CSS variables): WebKit re-resolves
+       url()s held in custom properties on every style change → flicker while swiping */
+    .pillar[data-pillar="music"]::after  { background-image: url("../assets/images/home/music.jpg"); }
+    .pillar[data-pillar="relax"]::after  { background-image: url("../assets/images/home/relax-bw.jpg"); }
+    .pillar[data-pillar="food"]::after   { background-image: url("../assets/images/home/food.jpg"); }
+    .pillar[data-pillar="vibes"]::after  { background-image: url("../assets/images/home/vibes.jpg"); }
+    .pillar[data-pillar="beer"]::after   { background-image: url("../assets/images/home/beer.jpg"); background-position: center 35%; }
+    .pillar[data-pillar="drinks"]::after { background-image: url("../assets/images/home/drinks.jpg"); background-position: center 60%; }
 
     .pillar .pillar-num {
       font-family: "Red Hat Mono", monospace;
@@ -293,7 +295,8 @@
         /* driven every frame by pillar-deck.js (spring), so no transitions here */
         transform: translateX(var(--x, 0%)) translateY(var(--y, 0px)) rotate(var(--r, 0deg)) scale(var(--s, 1));
         opacity: var(--o, 1);
-        filter: brightness(var(--b, 1));
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
         transition: border-color 300ms ease;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18), 0 16px 30px -14px rgba(0, 0, 0, 0.55);
         cursor: grab;
@@ -303,20 +306,31 @@
       .pillars-grid.is-deck .pillar > * { opacity: var(--co, 1); }
       /* photo drifts against the swipe for depth */
       .pillars-grid.is-deck .pillar::after {
-        transform: translateX(var(--px, 0px)) scale(1.16);
+        transform: translate3d(var(--px, 0px), 0, 0) scale(1.16);
         transition: none;
+        will-change: transform;   /* photo on its own GPU layer */
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
       }
       .pillars-grid.is-deck.is-dragging .pillar { cursor: grabbing; }
       .pillars-grid.is-deck:focus-visible .pillar.is-front { outline: 2px solid var(--ink); outline-offset: 3px; }
       /* entrance: a loose pile that springs out into the fan */
       .pillars-grid.is-deck.is-settling .pillar {
-        transition: transform 900ms var(--spring, var(--ease, ease)), filter 500ms ease, border-color 300ms ease;
+        transition: transform 900ms var(--spring, var(--ease, ease)), border-color 300ms ease;
       }
       .pillars-grid.is-deck.is-stacked .pillar {
         transform: translateY(36px) rotate(var(--sr, 0deg)) scale(0.9);
         opacity: 1;
       }
-      .pillars-grid.is-deck.is-stacked .pillar:not(.is-front) { filter: brightness(0.45); }
+      .pillars-grid.is-deck.is-stacked .pillar:not(.is-front) { --dim-stack: 0.55; }
+      /* side cards are darkened by a flat layer, not filter: brightness() (a per-frame
+         filter makes WebKit repaint the photo every frame) */
+      .pillars-grid.is-deck .pillar::before {
+        background:
+          linear-gradient(rgba(0, 0, 0, var(--dim-stack, var(--dim, 0))), rgba(0, 0, 0, var(--dim-stack, var(--dim, 0)))),
+          linear-gradient(180deg, rgba(20, 19, 19, 0.35) 0%, rgba(20, 19, 19, 0.78) 55%, rgba(20, 19, 19, 0.94) 100%);
+        transition: none;
+      }
 
       .pillar-dots {
         display: flex;
@@ -516,10 +530,10 @@
     }
   </style>
 
-  <link rel="stylesheet" href="../assets/css/motion.css?v=20261215f" />
-  <script src="../assets/js/motion.js?v=20261215f" defer></script>
-  <script src="../assets/js/pillar-deck.js?v=20261215f" defer></script>
-  <link rel="stylesheet" href="../assets/css/theme.css?v=20261215f" />
+  <link rel="stylesheet" href="../assets/css/motion.css?v=20261215g" />
+  <script src="../assets/js/motion.js?v=20261215g" defer></script>
+  <script src="../assets/js/pillar-deck.js?v=20261215g" defer></script>
+  <link rel="stylesheet" href="../assets/css/theme.css?v=20261215g" />
   <script>
     try {
       if (localStorage.getItem('mangiadischi.theme') === 'light') {
