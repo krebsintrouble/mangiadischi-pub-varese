@@ -152,7 +152,7 @@
     }
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
     .pillar {
@@ -209,6 +209,8 @@
     }
     .pillar[data-pillar="food"]  { background-image: url("../assets/images/home/food.jpg"); }
     .pillar[data-pillar="vibes"] { background-image: url("../assets/images/home/vibes.jpg"); }
+    .pillar[data-pillar="beer"]   { background-image: url("../assets/images/home/beer.jpg"); background-position: center 35%; }
+    .pillar[data-pillar="drinks"] { background-image: url("../assets/images/home/drinks.jpg"); background-position: center 60%; }
 
     .pillar .pillar-num {
       font-family: "Red Hat Mono", monospace;
@@ -267,6 +269,9 @@
         rgba(14, 14, 14, 0.15) 60%,
         rgba(14, 14, 14, 0.8) 100%
       );
+    }
+    @media (max-width: 960px) {
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
       .interlude { height: clamp(170px, 46vw, 260px); }
@@ -516,25 +521,33 @@
     <div class="pillars-inner">
       <header class="pillars-head">
         <p class="eyebrow">Side A · The concept</p>
-        <h2>Music, relax, food, vibes.</h2>
-        <p>Four pillars, one place. A pub built around vinyl and the kind of rock that doesn't age.</p>
+        <h2>Music, relax, food, beer, drinks, vibes.</h2>
+        <p>Six pillars, one place. A pub built around vinyl and the kind of rock that doesn’t age.</p>
       </header>
       <div class="pillars-grid">
         <article class="pillar" data-pillar="music">
           <h3>Music.</h3>
-          <p>The name says it all: <em>mangiadischi</em>, the little portable record player from the '60s. Built around vinyl, around rock that doesn't age, around the 45s that still make your foot tap.</p>
+          <p>The name says it all: <em>mangiadischi</em>, the little portable record player from the ’60s. Built around vinyl, around rock that doesn’t age and the 45s that still make your foot tap. Here music isn’t background noise. It’s part of the soul.</p>
         </article>
         <article class="pillar" data-pillar="relax">
           <h3>Relax.</h3>
-          <p>Low lights, warm sounds, no rush. A place to slow down — and stay as long as you want.</p>
+          <p>Low lights, warm sounds, no rush. A place to slow down, unplug and enjoy the moment. Because some nights don’t need a clock.</p>
         </article>
         <article class="pillar" data-pillar="food">
           <h3>Food.</h3>
-          <p>Honest Italian cooking: Roman pinsa, burgers, cold-cut boards, homemade primi. Every dish bears the name of a song or a band you love.</p>
+          <p>Honest Italian cooking: boards, homemade pasta, burgers, Roman pinsa and sharing plates for the whole table. Real flavours, chosen ingredients and dishes that sound like your favourite songs.</p>
+        </article>
+        <article class="pillar" data-pillar="beer">
+          <h3>Beer.</h3>
+          <p>Beer on tap, poured the way it should be. Every pint has its rhythm, every sip its character. From the first toast to the last round, the tune stays the same: feeling good.</p>
+        </article>
+        <article class="pillar" data-pillar="drinks">
+          <h3>Drinks.</h3>
+          <p>Cocktails, great classics and new temptations. Taste meets atmosphere, ice meets glass and the night finds its soundtrack. <em>Cheers to good times.</em></p>
         </article>
         <article class="pillar" data-pillar="vibes">
           <h3>Vibes.</h3>
-          <p>More than a pub: a place to come back to. Because here, simply, <em>sounds good</em>.</p>
+          <p>More than a pub: a place to come back to. Music, friends, flavours and moments worth remembering. Because here, simply, <em>sounds good</em>.</p>
         </article>
       </div>
     </div>

@@ -155,7 +155,7 @@
     }
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
     .pillar {
@@ -212,6 +212,8 @@
     }
     .pillar[data-pillar="food"]  { background-image: url("../assets/images/home/food.jpg"); }
     .pillar[data-pillar="vibes"] { background-image: url("../assets/images/home/vibes.jpg"); }
+    .pillar[data-pillar="beer"]   { background-image: url("../assets/images/home/beer.jpg"); background-position: center 35%; }
+    .pillar[data-pillar="drinks"] { background-image: url("../assets/images/home/drinks.jpg"); background-position: center 60%; }
 
     .pillar .pillar-num {
       font-family: "Red Hat Mono", monospace;
@@ -270,6 +272,9 @@
         rgba(14, 14, 14, 0.15) 60%,
         rgba(14, 14, 14, 0.8) 100%
       );
+    }
+    @media (max-width: 960px) {
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
       .interlude { height: clamp(170px, 46vw, 260px); }
@@ -521,25 +526,33 @@
     <div class="pillars-inner">
       <header class="pillars-head">
         <p class="eyebrow">Side A · Il concept</p>
-        <h2>Musica, relax, food, vibes.</h2>
-        <p>Quattro pilastri, un solo posto. Un pub costruito attorno al vinile e al rock che non invecchia.</p>
+        <h2>Musica, relax, food, beer, drinks, vibes.</h2>
+        <p>Sei pilastri, un solo posto. Un pub costruito attorno al vinile e al rock che non invecchia.</p>
       </header>
       <div class="pillars-grid">
         <article class="pillar" data-pillar="music">
           <h3>Musica.</h3>
-          <p>Il nome parla da sé: <em>mangiadischi</em>. Costruito attorno al vinile, al rock che non invecchia, ai 45 giri che fanno ancora battere il piede.</p>
+          <p>Il nome parla da sé: <em>mangiadischi</em>. Costruito attorno al vinile, al rock che non invecchia e ai 45 giri che fanno ancora battere il piede. Qui la musica non è un sottofondo. È parte dell’anima.</p>
         </article>
         <article class="pillar" data-pillar="relax">
           <h3>Relax.</h3>
-          <p>Luci basse, suoni caldi, nessuna fretta. Un posto dove rallentare — e restare quanto vuoi.</p>
+          <p>Luci basse, suoni caldi, nessuna fretta. Un posto dove rallentare, staccare la spina e godersi il momento. Perché certe serate non hanno bisogno di un orologio.</p>
         </article>
         <article class="pillar" data-pillar="food">
           <h3>Food.</h3>
-          <p>Cucina italiana onesta: pinsa romana, hamburger, taglieri, primi di casa. Ogni piatto porta il nome di una canzone o di una band che ami.</p>
+          <p>Cucina italiana onesta: taglieri, primi di casa, hamburger, pinse romane e piatti unici da condividere in compagnia. Sapori autentici, ingredienti scelti e piatti che suonano come le tue canzoni preferite.</p>
+        </article>
+        <article class="pillar" data-pillar="beer">
+          <h3>Beer.</h3>
+          <p>Birre alla spina, spillate come si deve. Ogni pinta ha il suo ritmo, ogni sorso il suo carattere. Dal primo brindisi all’ultimo giro, la musica è sempre la stessa: stare bene.</p>
+        </article>
+        <article class="pillar" data-pillar="drinks">
+          <h3>Drinks.</h3>
+          <p>Cocktail, grandi classici e nuove tentazioni. Il gusto incontra l’atmosfera, il ghiaccio incontra il bicchiere e la serata trova la sua colonna sonora. <em>Cheers to good times.</em></p>
         </article>
         <article class="pillar" data-pillar="vibes">
           <h3>Vibes.</h3>
-          <p>Più che un pub: un posto dove tornare. Perché qui, semplicemente, <em>sounds good</em>.</p>
+          <p>Più che un pub: un posto dove tornare. Tra musica, amici, sapori e momenti da ricordare. Perché qui, semplicemente, <em>sounds good</em>.</p>
         </article>
       </div>
     </div>
