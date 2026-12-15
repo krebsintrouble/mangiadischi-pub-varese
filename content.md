@@ -78,22 +78,22 @@
 
 ### 4.4 I 45 Giri (Panini)
 
-- **Il Frontman · Il Rocchettaro** — Pane croccante con pulled pork, bacon, salsa BBQ e maionese alla birra. · Allergeni: 03, 06*, 07, 09, 10, 11, 12, 14  *(06 dipende dal pane)*
-- **Il Chitarrista · Il Metallaro** — Pane croccante con pollo, insalata, cetrioli, pomodoro e maionese all'erba cipollina. · Allergeni: 03*, 06, 09, 10, 11, 12, 14  *(03 dipende se il pollo è impanato)*
-- **Il Bassista · Il Jazzista** — Pane croccante, porchetta, provola affumicata, patate al forno speziate e fondo di carne. · Allergeni: 03, 06, 09, 10, 12, 14
-- **Il Batterista · Il Produttore · Il Punk** — Pane croccante con salsiccia, peperoni, cipolla, insalata, formaggio e salsa rosa. · Allergeni: TBD *(da confermare)*
-- **Il Tastierista · Il Fonico · L'Hippie** — Club sandwich a tre strati con prosciutto cotto, uovo, bacon, lattuga gentile, pomodoro ramato, cetrioli e maionese. · Allergeni: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14
+- **Il Frontman** — Pane croccante con pulled pork, bacon, salsa BBQ e maionese alla birra. · Allergeni: 03, 06*, 07, 09, 10, 11, 12, 14  *(06 dipende dal pane)*
+- **Il Metallaro** — Pane croccante con pollo, insalata, cetrioli, pomodoro e maionese all'erba cipollina. · Allergeni: 03*, 06, 09, 10, 11, 12, 14  *(03 dipende se il pollo è impanato)*
+- **Il Bassista** — Pane croccante, porchetta, provola affumicata, patate al forno speziate e fondo di carne. · Allergeni: 03, 06, 09, 10, 12, 14
+- **Il Batterista** — Pane croccante con salsiccia, peperoni, cipolla, insalata, formaggio e salsa rosa. · Allergeni: TBD *(da confermare)*
+- **L'Hippie** — Club sandwich a tre strati con prosciutto cotto, uovo, bacon, lattuga gentile, pomodoro ramato, cetrioli e maionese. · Allergeni: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14
 
 ### 4.5 I 33 Giri (Hamburger)
 
 > Note: per tema, tutti gli hamburger portano nomi femminili / di band — il nome "sensibilità" della sezione.
 > Allergeni di tutta la categoria: **TBD** — in attesa di conferma dalla cucina.
 
-- **AC/DC · Rolling Stones** — Hamburger di manzo, scamorza affumicata, funghi trifolati e maionese al tartufo, serviti con patate fritte. · Allergeni: TBD
-- **Led Zeppelin · Metallica** — Singola carne di manzo, crema di zola, bacon, rucola, cipolla croccante e maionese al pepe nero. · Allergeni: TBD
-- **Guns N' Roses · Pink Floyd** — Doppia carne di manzo, cheddar, bacon, cipolla caramellata e salsa BBQ, serviti con patate fritte. · Allergeni: TBD
-- **Litfiba · PFM** — Hamburger di pollo fritto croccante, insalata gentile, cetrioli e salsa piccante, serviti con patate fritte. · Allergeni: TBD
-- **Nirvana · The Beatles** — Hamburger di verdure, pomodoro ramato, songino e salsa guacamole, serviti con patate fritte. · Allergeni: TBD
+- **AC/DC** — Hamburger di manzo, scamorza affumicata, funghi trifolati e maionese al tartufo, serviti con patate fritte. · Allergeni: TBD
+- **Led Zeppelin** — Singola carne di manzo, crema di zola, bacon, rucola, cipolla croccante e maionese al pepe nero. · Allergeni: TBD
+- **Guns N' Roses** — Doppia carne di manzo, cheddar, bacon, cipolla caramellata e salsa BBQ, serviti con patate fritte. · Allergeni: TBD
+- **Nirvana** — Hamburger di pollo fritto croccante, insalata gentile, cetrioli e salsa piccante, serviti con patate fritte. · Allergeni: TBD
+- **The Beatles** — Hamburger di verdure, pomodoro ramato, songino e salsa guacamole, serviti con patate fritte. · Allergeni: TBD
 
 ### 4.6 Unplugged · Remix (Pinse)
 
