@@ -116,20 +116,6 @@ body.is-scrolled .menu-section { scroll-margin-top: 116px; }
   body.is-scrolled .menu-section { scroll-margin-top: 100px; }
 }
 
-/* Shrink the hamburger in step with the logo so neither bumps the header taller
-   than the other during the scroll-shrink transition. */
-.nav-toggle {
-  transition: width var(--t-state) var(--ease),
-              height var(--t-state) var(--ease);
-}
-body.is-scrolled .nav-toggle {
-  width: 36px;
-  height: 36px;
-}
-@media (max-width: 640px) {
-  body.is-scrolled .nav-toggle { width: 32px; height: 32px; }
-}
-
 /* ============ FOCUS-VISIBLE OUTLINES ============ */
 :focus { outline: none; }
 .btn:focus-visible,
@@ -223,101 +209,6 @@ body.is-scrolled .nav-toggle {
 }
 @keyframes spin-record {
   to { transform: rotate(360deg); }
-}
-
-/* ============ MOBILE HAMBURGER NAV (<560px) ============ */
-.nav-toggle {
-  display: none;
-  background: transparent;
-  border: 1px solid var(--outline-variant);
-  border-radius: 9999px;
-  padding: 0;
-  margin-left: auto;
-  cursor: pointer;
-  width: 42px;
-  height: 42px;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink);
-  flex-shrink: 0;
-}
-.nav-toggle .burger {
-  position: relative;
-  display: block;
-  width: 18px;
-  height: 2px;
-  background: currentColor;
-  transition: background 180ms var(--ease);
-}
-.nav-toggle .burger::before,
-.nav-toggle .burger::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: currentColor;
-  transition: transform 220ms var(--ease), top 220ms var(--ease);
-}
-.nav-toggle .burger::before { top: -6px; }
-.nav-toggle .burger::after  { top:  6px; }
-body.nav-open .nav-toggle .burger { background: transparent; }
-body.nav-open .nav-toggle .burger::before { top: 0; transform: rotate(45deg); }
-body.nav-open .nav-toggle .burger::after  { top: 0; transform: rotate(-45deg); }
-
-@media (max-width: 560px) {
-  /* Drop header backdrop-filter at drawer breakpoint. backdrop-filter creates
-     a containing block for position: fixed descendants, which would trap the
-     drawer inside the header's ~60px height. The rgba bg stays opaque enough. */
-  .site-header {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .nav-toggle { display: inline-flex; }
-  .site-nav {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(82vw, 320px);
-    background: var(--surface-container-low);
-    border-left: 1px solid var(--outline-variant);
-    padding: 80px 20px 32px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    transform: translateX(100%);
-    transition: transform 320ms var(--ease);
-    z-index: 55;
-    overflow-y: auto;
-    flex-wrap: nowrap;
-  }
-  body.nav-open .site-nav { transform: translateX(0); }
-  .site-nav a {
-    font-size: 14px;
-    padding: 14px 16px;
-    width: 100%;
-    border-radius: 10px;
-    letter-spacing: 0.12em;
-  }
-  .site-nav a.active { background: var(--surface-container-high); color: var(--ink); }
-  .lang-switch {
-    margin-left: 0;
-    margin-top: 24px;
-    align-self: flex-start;
-  }
-  /* Backdrop */
-  body.nav-open::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: 48;
-    animation: nav-fade 220ms var(--ease);
-  }
-  @keyframes nav-fade { from { opacity: 0; } to { opacity: 1; } }
-  /* Lock scroll */
-  body.nav-open { overflow: hidden; }
 }
 
 /* ============ ALLERGEN TABLE → CARDS ON MOBILE ============ */
@@ -624,32 +515,6 @@ body.nav-open .nav-toggle .burger::after  { top: 0; transform: rotate(-45deg); }
   transition-duration: 450ms;
 }
 
-/* ---- Mobile drawer: longer glide, links cascade in ---- */
-@media (max-width: 560px) {
-  .site-nav { transition: transform 520ms var(--ease-fluid); }
-  .site-nav > * {
-    opacity: 0;
-    transform: translateX(28px);
-    transition: opacity 260ms ease-out, transform 260ms var(--ease);
-  }
-  body.nav-open .site-nav > * {
-    opacity: 1;
-    transform: none;
-    transition: opacity 420ms ease-out, transform 620ms var(--spring-soft);
-  }
-  body.nav-open .site-nav > *:nth-child(1) { transition-delay: 80ms; }
-  body.nav-open .site-nav > *:nth-child(2) { transition-delay: 125ms; }
-  body.nav-open .site-nav > *:nth-child(3) { transition-delay: 170ms; }
-  body.nav-open .site-nav > *:nth-child(4) { transition-delay: 215ms; }
-  body.nav-open .site-nav > *:nth-child(5) { transition-delay: 260ms; }
-  body.nav-open .site-nav > *:nth-child(6) { transition-delay: 305ms; }
-  body.nav-open .site-nav > *:nth-child(7) { transition-delay: 350ms; }
-  body.nav-open .site-nav > *:nth-child(n+8) { transition-delay: 395ms; }
-  .nav-toggle .burger::before, .nav-toggle .burger::after {
-    transition: transform 480ms var(--spring), top 220ms var(--ease);
-  }
-}
-
 /* ---- Back-to-top + allergen FAB pop in on a spring ---- */
 .to-top { transition: opacity 240ms ease, transform 560ms var(--spring); }
 
@@ -692,17 +557,87 @@ html.theme-vt::view-transition-new(root) {
   .reveal { transform: none; }
 }
 
-/* Drawer: the big `.site-nav a` link style was also hitting the IT/EN switch,
-   stretching it into a tall pill with the label stuck at the top. Keep it compact. */
+/* =========================================================
+   MOBILE HEADER WITHOUT HAMBURGER (≤560px)
+   Top bar: logo · open status · theme toggle · IT|EN.
+   Page links live in the bottom bar (.mbar), so they are hidden here.
+   The logo folds away once the page is scrolled (Home is in the bar).
+   The theme toggle takes the old hamburger's 42 → 32px sizes so the
+   header height (62 / 40px) and the sticky section-nav offsets stay put.
+   ========================================================= */
 @media (max-width: 560px) {
-  .site-nav .lang-switch { align-items: center; }
-  .site-nav .lang-switch a,
-  .site-nav .lang-switch span {
-    width: auto;
-    padding: 7px 14px;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    border-radius: 9999px;
-    line-height: 1;
+  .site-header-inner { gap: 8px; }
+  .site-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    flex-wrap: nowrap;
   }
+  .site-nav > a { display: none; }
+  .site-nav .lang-switch { margin: 0; }
+  .site-nav .lang-switch a,
+  .site-nav .lang-switch span { padding: 6px 9px; line-height: 1; }
+  .site-nav .theme-toggle {
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    align-self: center;
+    transition: transform 520ms var(--spring), width 450ms var(--ease-fluid), height 450ms var(--ease-fluid),
+                color 200ms ease-out, border-color 200ms ease-out, background-color 200ms ease-out;
+  }
+  .site-nav .theme-toggle-label { display: none; }
+  .site-nav .theme-toggle svg { width: 18px; height: 18px; }
+  body.is-scrolled .site-nav .theme-toggle { width: 32px; height: 32px; }
+  body.is-scrolled .site-nav .theme-toggle svg { width: 15px; height: 15px; }
+
+  .site-header-inner > .brand {
+    flex-shrink: 0;
+    max-width: 180px;
+    overflow: hidden;
+    transition: max-width 480ms var(--ease-fluid), opacity 260ms ease, margin 480ms var(--ease-fluid);
+  }
+  body.is-scrolled .site-header-inner > .brand {
+    max-width: 0;
+    opacity: 0;
+    margin-right: -8px; /* swallow the flex gap */
+    pointer-events: none;
+  }
+
+  /* bottom bar: five items, Home first with the vinyl logo */
+  .mbar { grid-template-columns: repeat(5, 1fr); gap: 2px; padding-left: 4px; padding-right: 4px; }
+  .mbar-item { letter-spacing: 0.04em; font-size: 9.5px; min-width: 0; }
+  .mbar-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mbar-home img {
+    width: 24px;
+    height: 24px;
+    display: block;
+    border-radius: 50%;
+    transition: transform 700ms var(--spring);
+  }
+  .mbar-home:active img { transform: rotate(-40deg) scale(1.08); transition-duration: 120ms; }
+  .mbar-home[aria-current="page"] img { animation: mbar-spin 6s linear infinite; }
+  @keyframes mbar-spin { to { transform: rotate(360deg); } }
+}
+@media (max-width: 560px) and (prefers-reduced-motion: reduce) {
+  .mbar-home[aria-current="page"] img { animation: none; }
+  .site-header-inner > .brand { transition: none; }
+}
+
+/* Status pill: short pre-open label on narrow phones, dot only on the tiniest */
+.open-status .os-short { display: none; }
+@media (max-width: 400px) {
+  .open-status .os-long { display: none; }
+  .open-status .os-short { display: inline; }
+  .site-nav .lang-switch a,
+  .site-nav .lang-switch span { padding: 6px 7px; }
+}
+@media (max-width: 350px) {
+  .open-status { padding: 6px; gap: 0; }
+  .open-status .os-main { display: none; }
+}
+@media (max-width: 340px) {
+  .mbar-item { font-size: 8.5px; letter-spacing: 0; }
 }

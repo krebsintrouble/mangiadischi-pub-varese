@@ -311,10 +311,10 @@
   var en = (document.documentElement.lang || 'it').slice(0, 2) === 'en';
   var T = en
     ? { open: 'Open', closed: 'Closed', until: 'until 2 AM', soon: 'closes in {n} min',
-        today: 'opens 6 PM', tue: 'opens Tue 6 PM', preopen: 'Opening soon',
+        today: 'opens 6 PM', tue: 'opens Tue 6 PM', preopen: 'Opening soon', preopenShort: 'Opening soon',
         openNow: 'Open now', todayTag: 'Today' }
     : { open: 'Aperto', closed: 'Chiuso', until: 'fino alle 02:00', soon: 'chiude tra {n} min',
-        today: 'apre alle 18:00', tue: 'apre mar 18:00', preopen: 'Apertura a breve',
+        today: 'apre alle 18:00', tue: 'apre mar 18:00', preopen: 'Apertura a breve', preopenShort: 'Apre a breve',
         openNow: 'Aperto ora', todayTag: 'Oggi' };
   var fmt;
   try {
@@ -365,7 +365,10 @@
       el.classList.toggle('is-open', !PREOPEN && st.open);
       el.classList.toggle('is-closed', !PREOPEN && !st.open);
       if (PREOPEN) {
-        mainEl.textContent = T.preopen;
+        // long label on roomy screens, short one on narrow phones (CSS picks)
+        mainEl.innerHTML = '<span class="os-long"></span><span class="os-short"></span>';
+        mainEl.firstChild.textContent = T.preopen;
+        mainEl.lastChild.textContent = T.preopenShort;
         subEl.textContent = '';
         el.title = T.preopen;
       } else {

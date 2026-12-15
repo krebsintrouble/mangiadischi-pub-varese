@@ -135,25 +135,5 @@ html.theme-switching *::after {
   html.theme-switching *::after { transition: none !important; }
 }
 
-/* Label only shows inside the mobile drawer. */
+/* Text label is never shown: the toggle is icon-only everywhere. */
 .theme-toggle-label { display: none; }
-@media (max-width: 560px) {
-  .theme-toggle {
-    align-self: flex-start;
-    width: auto;
-    height: auto;
-    margin: 12px 0 0;
-    padding: 10px 16px;
-    gap: 10px;
-    font: inherit;
-    font-family: "Red Hat Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-  .theme-toggle-label { display: inline; }
-}
-@media (max-width: 560px) {
-  /* Align IT/EN with the theme button inside the drawer (page CSS adds 8px). */
-  .site-nav .lang-switch { margin-left: 0; }
-}
