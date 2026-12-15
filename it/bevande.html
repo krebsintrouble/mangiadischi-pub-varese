@@ -33,7 +33,7 @@
 
   <link rel="preload" href="../assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/fonts/mulish-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261215h" />
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261216a" />
 
   <style>
     :root {
@@ -678,9 +678,24 @@
 
   </style>
 
-  <link rel="stylesheet" href="../assets/css/motion.css?v=20261215h" />
-  <script src="../assets/js/motion.js?v=20261215h" defer></script>
-  <link rel="stylesheet" href="../assets/css/theme.css?v=20261215h" />
+  <link rel="stylesheet" href="../assets/css/motion.css?v=20261216a" />
+  <script src="../assets/js/intro.js?v=20261216a" defer></script>
+  <script src="../assets/js/motion.js?v=20261216a" defer></script>
+  <script>
+    /* loader / page transition, set before first paint (see assets/js/intro.js) */
+    try {
+      (function (r, ss) {
+        var nav = +ss.getItem('mangiadischi.nav') || 0;
+        ss.removeItem('mangiadischi.nav');
+        if (Date.now() - nav < 8000) r.classList.add('intro-on', 'intro-arrive');
+        else if (/\/(it|en)\/(index(\.html)?)?$/.test(location.pathname) && !ss.getItem('mangiadischi.intro') && !navigator.webdriver) r.classList.add('intro-on');
+        if (r.classList.contains('intro-on')) setTimeout(function () { /* fail-safe */
+          r.classList.remove('intro-on', 'intro-play', 'intro-arrive', 'intro-nohole');
+        }, 8000);
+      })(document.documentElement, sessionStorage);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/theme.css?v=20261216a" />
   <script>
     try {
       if (localStorage.getItem('mangiadischi.theme') === 'light') {
@@ -692,6 +707,11 @@
   </script>
 </head>
 <body>
+  <div class="md-loader" aria-hidden="true">
+    <img class="intro-logo" src="../assets/images/logo-wordmark.png" alt="" width="1000" height="424" decoding="async" />
+    <div class="intro-disc"><img src="../assets/images/vinyl-320.webp" alt="" width="160" height="160" decoding="async" /></div>
+    <div class="intro-meta"><div class="intro-line"></div><div class="intro-caption"><span>Sounds Good.</span><span class="intro-pct">000</span></div></div>
+  </div>
   <!-- ===== HEADER ===== -->
   <header class="site-header">
     <div class="site-header-inner">

@@ -12,7 +12,8 @@
 }
 
 /* ============ VIEW TRANSITIONS (Chrome 111+, Safari 18+) ============ */
-@view-transition { navigation: auto; }
+/* Cross-document view transitions are off: page changes use the
+   loader transition instead (intro.js + "INTRO LOADER" below). */
 
 /* Header + mobile bar persist across pages; only the content moves. */
 .site-header { view-transition-name: site-header; }
@@ -642,23 +643,27 @@ html.theme-vt::view-transition-new(root) {
   .mbar-item { font-size: 8.5px; letter-spacing: 0; }
 }
 
+
 /* =========================================================
-   INTRO LOADER (homepages, first visit of the session)
-   Markup: .intro right after <body> in it/index + en/index.
-   html.intro-on is set by the inline head script; assets/js/intro.js
-   drives the progress, then adds .intro-play (the reveal) and finally
-   removes both classes. Head script has an 8s fail-safe.
-   Reveal: a soft-edged hole opens from the record's spindle and the
-   homepage rises in behind it.
+   INTRO LOADER + PAGE TRANSITIONS (driven by assets/js/intro.js)
+   .md-loader markup sits right after <body> on every page.
+   html classes:
+     intro-on      overlay shown (set pre-paint by the inline head script)
+       (alone)     first homepage visit of the session: full loader + progress
+       intro-arrive arrived from an in-site link: logo already up, quick reveal
+     intro-leave   a link was tapped: a circle of the loader grows from the
+                   tap point, logo + record pop in, then the browser navigates
+     intro-play    the reveal: a soft hole opens from the record's spindle
    ========================================================= */
 @property --intro-hole {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
-.intro { display: none; }
-html.intro-on { overflow: hidden; }
-html.intro-on .intro {
+.md-loader { display: none; }
+html.intro-on, html.intro-leave { overflow: hidden; }
+html.intro-on .md-loader,
+html.intro-leave .md-loader {
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -669,6 +674,19 @@ html.intro-on .intro {
   -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--intro-hole) - 60px), #000 var(--intro-hole));
           mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--intro-hole) - 60px), #000 var(--intro-hole));
 }
+.intro-logo {
+  --w: clamp(170px, 44vw, 240px);
+  position: absolute;
+  left: 50%;
+  top: calc(50% - clamp(96px, 22vmin, 132px) / 2 - 26px - var(--w) * 0.424);
+  width: var(--w);
+  height: auto;
+  margin-left: calc(var(--w) / -2);
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35));
+  opacity: 0;
+  animation: intro-logo-in 900ms var(--spring-soft, ease-out) 150ms forwards;
+}
+@media (max-height: 520px) { .intro-logo { --w: 150px; } }
 .intro-disc {
   position: absolute;
   left: 50%;
@@ -702,25 +720,6 @@ html.intro-on .intro {
   animation: intro-fade-in 600ms ease-out 250ms forwards;
   transition: opacity 260ms ease, transform 420ms var(--ease-fluid, ease-out);
 }
-.intro-logo {
-  --w: clamp(170px, 44vw, 240px);
-  position: absolute;
-  left: 50%;
-  top: calc(50% - clamp(96px, 22vmin, 132px) / 2 - 26px - var(--w) * 0.424);
-  width: var(--w);
-  height: auto;
-  margin-left: calc(var(--w) / -2);
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35));
-  opacity: 0;
-  animation: intro-logo-in 900ms var(--spring-soft, ease-out) 150ms forwards;
-}
-@keyframes intro-logo-in {
-  from { opacity: 0; transform: translateY(14px) scale(0.96); }
-  to   { opacity: 1; transform: none; }
-}
-@media (max-height: 520px) {
-  .intro-logo { --w: 150px; }
-}
 .intro-line {
   position: relative;
   height: 1px;
@@ -738,75 +737,100 @@ html.intro-on .intro {
 }
 .intro-caption { display: flex; justify-content: space-between; gap: 12px; }
 .intro-pct { font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+:root[data-theme="light"] .intro-logo { filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12)); }
+:root[data-theme="light"] .intro-disc img { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18); }
 
 @keyframes intro-spin { to { transform: rotate(360deg); } }
 @keyframes intro-disc-in {
   from { opacity: 0; transform: scale(0.82) rotate(-30deg); }
   to   { opacity: 1; transform: none; }
 }
+@keyframes intro-logo-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
 @keyframes intro-fade-in { to { opacity: 1; } }
 
+/* ---- leaving: the loader spreads from the tap point, logo pops up ---- */
+html.intro-leave .md-loader {
+  animation: intro-cover 620ms var(--ease-fluid) both;
+}
+@keyframes intro-cover {
+  from { clip-path: circle(0 at var(--lx, 50%) var(--ly, 50%)); }
+  to   { clip-path: circle(var(--lr, 150vmax) at var(--lx, 50%) var(--ly, 50%)); }
+}
+html.intro-leave .intro-logo { animation: intro-pop 760ms var(--spring) 260ms both; }
+html.intro-leave .intro-disc { animation: intro-pop-disc 760ms var(--spring) 330ms both; }
+html.intro-leave .intro-meta { animation: intro-fade-in 400ms ease-out 420ms both; }
+html.intro-leave .intro-line::after { transform: scaleX(0); animation: intro-fill 560ms var(--ease-fluid) 460ms forwards; }
+html.intro-leave .intro-pct,
+html.intro-arrive .intro-pct { visibility: hidden; }
+@keyframes intro-pop {
+  from { opacity: 0; transform: translateY(18px) scale(0.85); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes intro-pop-disc {
+  from { opacity: 0; transform: scale(0.6) rotate(-60deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes intro-fill { to { transform: scaleX(1); } }
+
+/* ---- arriving: logo already up (continues the leave), quick reveal ---- */
+html.intro-arrive .intro-logo,
+html.intro-arrive .intro-disc,
+html.intro-arrive .intro-meta { animation: none; opacity: 1; }
+html.intro-arrive .intro-meta { --p: 1; }
+
 /* ---- the reveal ---- */
-html.intro-play .intro {
+html.intro-play .md-loader {
   pointer-events: none;
   animation: intro-hole 1400ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
+html.intro-arrive.intro-play .md-loader { animation-duration: 1150ms; }
 @keyframes intro-hole { to { --intro-hole: calc(110vmax + 60px); } }
-html.intro-play .intro-meta { opacity: 0; transform: translateY(8px); }
+html.intro-play .intro-meta { opacity: 0; transform: translateY(8px); animation: none; }
 html.intro-play .intro-logo {
   opacity: 1;
   animation: intro-logo-out 700ms cubic-bezier(0.55, 0, 0.3, 1) forwards;
 }
-@keyframes intro-logo-out {
-  to { opacity: 0; transform: translateY(-18px) scale(1.04); }
-}
+@keyframes intro-logo-out { to { opacity: 0; transform: translateY(-18px) scale(1.04); } }
 html.intro-play .intro-disc {
   opacity: 1;
   animation: intro-disc-out 900ms cubic-bezier(0.55, 0, 0.3, 1) forwards;
 }
 html.intro-play .intro-disc img { animation-duration: 0.45s; }
-@keyframes intro-disc-out {
-  to { transform: scale(3.2); opacity: 0; }
-}
+@keyframes intro-disc-out { to { transform: scale(3.2); opacity: 0; } }
 /* no @property (older browsers, flagged by intro.js): plain fade */
-html.intro-nohole.intro-play .intro { animation: intro-fade-out 800ms var(--ease-fluid) 150ms forwards; }
+html.intro-nohole.intro-play .md-loader { animation: intro-fade-out 800ms var(--ease-fluid) 150ms forwards; }
+@keyframes intro-fade-out { to { opacity: 0; } }
 
-/* homepage pieces wait behind the loader, then rise in */
-html.intro-on:not(.intro-play) .hero > :not(.hero-video):not(.hero-veil),
-html.intro-on:not(.intro-play) .site-header,
-html.intro-on:not(.intro-play) .mbar { opacity: 0; }
+/* page content rises in behind the opening hole (.intro-rise + --i set by intro.js) */
 html.intro-play .hero-video { animation: intro-video 1800ms var(--ease-fluid) both; }
 @keyframes intro-video { from { transform: scale(1.16); } }
-html.intro-play .hero > :not(.hero-video):not(.hero-veil) {
+html.intro-play .intro-rise {
   animation: intro-rise 1100ms var(--spring-soft) both;
-  animation-delay: calc(320ms + var(--i, 0) * 85ms);
+  animation-delay: calc(300ms + var(--i, 0) * 85ms);
 }
-html.intro-play .hero > .now-playing  { --i: 0; }
-html.intro-play .hero > .hero-wordmark { --i: 1; }
-html.intro-play .hero > .hero-rotator { --i: 2; }
-html.intro-play .hero > .hero-subline { --i: 3; }
-html.intro-play .hero > .cta-row      { --i: 4; }
-html.intro-play .hero > .scroll-hint  { --i: 5; }
 @keyframes intro-rise {
   from { opacity: 0; transform: translateY(34px) scale(0.96); }
   to   { opacity: 1; transform: none; }
 }
-html.intro-play .site-header { animation: intro-drop 900ms var(--spring-soft) 560ms both; }
+html.intro-play .site-header { animation: intro-drop 900ms var(--spring-soft) 520ms both; }
 @keyframes intro-drop { from { opacity: 0; transform: translateY(-100%); } }
-html.intro-play .mbar { animation: intro-lift 900ms var(--spring-soft) 640ms both; }
+html.intro-play .mbar { animation: intro-lift 900ms var(--spring-soft) 600ms both; }
 @keyframes intro-lift { from { opacity: 0; transform: translateY(100%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-disc, .intro-meta, .intro-logo { animation: none; opacity: 1; }
-  html.intro-play .intro-logo { animation: none; }
+  .intro-disc, .intro-meta, .intro-logo,
+  html.intro-leave .intro-logo, html.intro-leave .intro-disc, html.intro-leave .intro-meta { animation: none; opacity: 1; }
   .intro-disc img { animation: none; }
-  html.intro-play .intro { animation: intro-fade-out 300ms ease forwards; }
-  html.intro-play .intro-disc { animation: none; }
+  html.intro-leave .md-loader { animation: intro-fade-in-o 200ms ease both; }
+  html.intro-leave .intro-line::after { animation: none; transform: scaleX(1); }
+  html.intro-play .md-loader { animation: intro-fade-out 300ms ease forwards; }
+  html.intro-play .intro-disc, html.intro-play .intro-logo { animation: none; }
   html.intro-play .hero-video,
-  html.intro-play .hero > *,
+  html.intro-play .intro-rise,
   html.intro-play .site-header,
   html.intro-play .mbar { animation: none; }
 }
-@keyframes intro-fade-out { to { opacity: 0; } }
-:root[data-theme="light"] .intro-logo { filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12)); }
-:root[data-theme="light"] .intro-disc img { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18); }
+@keyframes intro-fade-in-o { from { opacity: 0; } }

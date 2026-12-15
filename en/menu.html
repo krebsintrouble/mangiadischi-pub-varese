@@ -33,7 +33,7 @@
 
   <link rel="preload" href="../assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/fonts/mulish-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261215h" />
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261216a" />
 
   <style>
     :root {
@@ -1097,9 +1097,24 @@
     }
   </style>
 
-  <link rel="stylesheet" href="../assets/css/motion.css?v=20261215h" />
-  <script src="../assets/js/motion.js?v=20261215h" defer></script>
-  <link rel="stylesheet" href="../assets/css/theme.css?v=20261215h" />
+  <link rel="stylesheet" href="../assets/css/motion.css?v=20261216a" />
+  <script src="../assets/js/intro.js?v=20261216a" defer></script>
+  <script src="../assets/js/motion.js?v=20261216a" defer></script>
+  <script>
+    /* loader / page transition, set before first paint (see assets/js/intro.js) */
+    try {
+      (function (r, ss) {
+        var nav = +ss.getItem('mangiadischi.nav') || 0;
+        ss.removeItem('mangiadischi.nav');
+        if (Date.now() - nav < 8000) r.classList.add('intro-on', 'intro-arrive');
+        else if (/\/(it|en)\/(index(\.html)?)?$/.test(location.pathname) && !ss.getItem('mangiadischi.intro') && !navigator.webdriver) r.classList.add('intro-on');
+        if (r.classList.contains('intro-on')) setTimeout(function () { /* fail-safe */
+          r.classList.remove('intro-on', 'intro-play', 'intro-arrive', 'intro-nohole');
+        }, 8000);
+      })(document.documentElement, sessionStorage);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/theme.css?v=20261216a" />
   <script>
     try {
       if (localStorage.getItem('mangiadischi.theme') === 'light') {
@@ -1111,6 +1126,11 @@
   </script>
 </head>
 <body>
+  <div class="md-loader" aria-hidden="true">
+    <img class="intro-logo" src="../assets/images/logo-wordmark.png" alt="" width="1000" height="424" decoding="async" />
+    <div class="intro-disc"><img src="../assets/images/vinyl-320.webp" alt="" width="160" height="160" decoding="async" /></div>
+    <div class="intro-meta"><div class="intro-line"></div><div class="intro-caption"><span>Sounds Good.</span><span class="intro-pct">000</span></div></div>
+  </div>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <defs>
 <symbol id="al-01" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7.5" rx="4.2" ry="4.8"/><ellipse cx="12" cy="16.5" rx="4.2" ry="4.8"/><path d="M8.2 11.8c1.3 1 6.3 1 7.6 0"/></g></symbol>
@@ -1839,7 +1859,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/allergen-island.js?v=20261215h" defer></script>
+  <script src="../assets/js/allergen-island.js?v=20261216a" defer></script>
   <!-- ===== MOBILE QUICK BAR ===== -->
   <nav class="mbar" aria-label="Shortcuts">
     <a class="mbar-item mbar-home" href="index.html"><img src="../assets/images/icon-192.png" alt="" width="24" height="24" /><span>Home</span></a>
