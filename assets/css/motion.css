@@ -691,3 +691,18 @@ html.theme-vt::view-transition-new(root) {
   .site-nav > * { opacity: 1 !important; transform: none !important; transition: none !important; }
   .reveal { transform: none; }
 }
+
+/* Drawer: the big `.site-nav a` link style was also hitting the IT/EN switch,
+   stretching it into a tall pill with the label stuck at the top. Keep it compact. */
+@media (max-width: 560px) {
+  .site-nav .lang-switch { align-items: center; }
+  .site-nav .lang-switch a,
+  .site-nav .lang-switch span {
+    width: auto;
+    padding: 7px 14px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    border-radius: 9999px;
+    line-height: 1;
+  }
+}
