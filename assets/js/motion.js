@@ -238,7 +238,27 @@
   };
   themeBtns.forEach(function (b) {
     b.addEventListener('click', function () {
-      applyTheme(root.getAttribute('data-theme') !== 'light');
+      var light = root.getAttribute('data-theme') !== 'light';
+      // Circle reveal from the button (same-document View Transition), else cross-fade.
+      if (!reduceMotion && document.startViewTransition) {
+        var r = b.getBoundingClientRect();
+        var x = r.left + r.width / 2, y = r.top + r.height / 2;
+        var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        root.style.setProperty('--tx', x + 'px');
+        root.style.setProperty('--ty', y + 'px');
+        root.style.setProperty('--tr', Math.ceil(far) + 'px');
+        root.classList.add('theme-vt');
+        var vt = document.startViewTransition(function () {
+          if (light) root.setAttribute('data-theme', 'light');
+          else root.removeAttribute('data-theme');
+          try { localStorage.setItem('mangiadischi.theme', light ? 'light' : 'dark'); } catch (e) {}
+          syncThemeUI();
+        });
+        vt.finished.then(function () { root.classList.remove('theme-vt'); },
+                         function () { root.classList.remove('theme-vt'); });
+        return;
+      }
+      applyTheme(light);
     });
   });
   syncThemeUI();

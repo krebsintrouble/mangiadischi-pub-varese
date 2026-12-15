@@ -34,8 +34,8 @@
 
   <link rel="preload" href="../assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/fonts/mulish-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261215c" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=20261215c" />
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261215d" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261215d" />
 
   <style>
     /* ===== HERO ===== */
@@ -289,23 +289,31 @@
         margin-left: -36%;
         height: var(--card-h, 400px);
         min-height: 0;
-        transform: translateX(calc(var(--x, 0%) + var(--dx, 0px))) translateY(var(--y, 0px)) rotate(var(--r, 0deg)) scale(var(--s, 1));
-        transition: transform 560ms var(--ease, cubic-bezier(.22,.8,.26,1)), opacity 320ms ease, filter 320ms ease;
+        /* driven every frame by pillar-deck.js (spring), so no transitions here */
+        transform: translateX(var(--x, 0%)) translateY(var(--y, 0px)) rotate(var(--r, 0deg)) scale(var(--s, 1));
+        opacity: var(--o, 1);
+        filter: brightness(var(--b, 1));
+        transition: border-color 300ms ease;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18), 0 16px 30px -14px rgba(0, 0, 0, 0.55);
-        filter: brightness(0.8);
         cursor: grab;
         will-change: transform;
       }
-      .pillars-grid.is-deck .pillar.is-front { filter: none; border-color: rgba(255, 255, 255, 0.2); }
-      .pillars-grid.is-deck .pillar > * { transition: opacity 260ms ease; }
-      .pillars-grid.is-deck .pillar:not(.is-front) > * { opacity: 0; }
-      .pillars-grid.is-deck.is-dragging .pillar { transition: none; cursor: grabbing; }
-      .pillars-grid.is-deck .pillar.no-anim { transition: none; }
+      .pillars-grid.is-deck .pillar.is-front { border-color: rgba(255, 255, 255, 0.2); }
+      .pillars-grid.is-deck .pillar > * { opacity: var(--co, 1); }
+      /* photo drifts against the swipe for depth */
+      .pillars-grid.is-deck .pillar::after {
+        transform: translateX(var(--px, 0px)) scale(1.16);
+        transition: none;
+      }
+      .pillars-grid.is-deck.is-dragging .pillar { cursor: grabbing; }
       .pillars-grid.is-deck:focus-visible .pillar.is-front { outline: 2px solid var(--ink); outline-offset: 3px; }
-      /* entrance: a loose pile before it fans out */
+      /* entrance: a loose pile that springs out into the fan */
+      .pillars-grid.is-deck.is-settling .pillar {
+        transition: transform 900ms var(--spring, var(--ease, ease)), filter 500ms ease, border-color 300ms ease;
+      }
       .pillars-grid.is-deck.is-stacked .pillar {
         transform: translateY(36px) rotate(var(--sr, 0deg)) scale(0.9);
-        opacity: 1 !important;
+        opacity: 1;
       }
       .pillars-grid.is-deck.is-stacked .pillar:not(.is-front) { filter: brightness(0.45); }
 
@@ -332,12 +340,13 @@
         height: 7px;
         border-radius: 99px;
         background: var(--outline-variant);
-        transition: width 300ms var(--ease, ease), background 300ms ease;
+        transition: width 420ms var(--spring, var(--ease, ease)), background 300ms ease;
       }
       .pillar-dots button[aria-current="true"]::after { width: 20px; background: var(--ink); }
     }
     @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
       .pillars-grid.is-deck .pillar, .pillar-dots button::after { transition: none; }
+      .pillars-grid.is-deck .pillar::after { transform: scale(1.001); }
     }
 
     /* ===== INTERLUDE (artwork borders between sections) ===== */
@@ -506,10 +515,10 @@
     }
   </style>
 
-  <link rel="stylesheet" href="../assets/css/motion.css?v=20261215c" />
-  <script src="../assets/js/motion.js?v=20261215c" defer></script>
-  <script src="../assets/js/pillar-deck.js?v=20261215c" defer></script>
-  <link rel="stylesheet" href="../assets/css/theme.css?v=20261215c" />
+  <link rel="stylesheet" href="../assets/css/motion.css?v=20261215d" />
+  <script src="../assets/js/motion.js?v=20261215d" defer></script>
+  <script src="../assets/js/pillar-deck.js?v=20261215d" defer></script>
+  <link rel="stylesheet" href="../assets/css/theme.css?v=20261215d" />
   <script>
     try {
       if (localStorage.getItem('mangiadischi.theme') === 'light') {
