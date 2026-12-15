@@ -30,10 +30,10 @@
   <link rel="alternate" hreflang="en" href="https://mangiadischi.party/en/" />
   <link rel="alternate" hreflang="x-default" href="https://mangiadischi.party/it/" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@400;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=20261214g" />
+  <link rel="preload" href="../assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/mulish-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261215c" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261215c" />
 
   <style>
     /* ===== HERO ===== */
@@ -476,10 +476,10 @@
     }
   </style>
 
-  <link rel="stylesheet" href="../assets/css/motion.css?v=20261214g" />
-  <script src="../assets/js/motion.js?v=20261214g" defer></script>
-  <script src="../assets/js/pillar-deck.js?v=20261215b" defer></script>
-  <link rel="stylesheet" href="../assets/css/theme.css?v=20261214g" />
+  <link rel="stylesheet" href="../assets/css/motion.css?v=20261215c" />
+  <script src="../assets/js/motion.js?v=20261215c" defer></script>
+  <script src="../assets/js/pillar-deck.js?v=20261215c" defer></script>
+  <link rel="stylesheet" href="../assets/css/theme.css?v=20261215c" />
   <script>
     try {
       if (localStorage.getItem('mangiadischi.theme') === 'light') {
@@ -664,7 +664,7 @@
       <header class="visit-head">
         <p class="eyebrow">Ghost Track · Come visit us</p>
         <h2>Where and when.</h2>
-        <p>We're in central Varese, open Tuesday to Sunday from 6 PM until late.</p>
+        <p>Opening soon in central Varese: we'll be pouring Tuesday to Sunday, from 6 PM until late.</p>
       </header>
       <div class="info-grid">
         <article class="info-card">
@@ -713,11 +713,18 @@
           <p class="eyebrow">Address</p>
           <h3>Via Felice Cavallotti, 4</h3>
           <p class="mono">21100 Varese VA · Italy</p>
-          <div class="hours-row">
-            Tuesday to Sunday
-            <span class="mono">6:00 PM — 2:00 AM</span>
+          <div class="hours-week">
+            <div class="hw-head"><span class="hw-title">Hours</span><span class="hw-status"></span></div>
+            <ul>
+              <li data-day="1" class="is-closed-day"><span>Monday</span><span>Closed</span></li>
+              <li data-day="2"><span>Tuesday</span><span>6 PM — 2 AM</span></li>
+              <li data-day="3"><span>Wednesday</span><span>6 PM — 2 AM</span></li>
+              <li data-day="4"><span>Thursday</span><span>6 PM — 2 AM</span></li>
+              <li data-day="5"><span>Friday</span><span>6 PM — 2 AM</span></li>
+              <li data-day="6"><span>Saturday</span><span>6 PM — 2 AM</span></li>
+              <li data-day="0"><span>Sunday</span><span>6 PM — 2 AM</span></li>
+            </ul>
           </div>
-          <p class="mono" style="color:var(--ink-dim);font-size:.78rem;letter-spacing:.14em;margin-top:-.4rem;">CLOSED MONDAY</p>
           <div class="spacer"></div>
           <a
             href="https://www.google.com/maps/dir/?api=1&destination=Via%20Felice%20Cavallotti%2C%204%2C%2021100%20Varese%20VA"

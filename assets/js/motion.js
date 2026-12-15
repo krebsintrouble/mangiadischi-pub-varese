@@ -277,34 +277,39 @@
   }
 })();
 
-/* ===== Open-now status pill (header) =====
-   Hours: Tue–Sun 18:00–02:00, closed Monday. Computed in Europe/Rome time. */
+/* ===== Opening status: header pill + weekly hours card =====
+   PREOPEN: the pub hasn't opened its doors yet. While true, the header pill
+   and the hours card say "Opening soon" instead of live open/closed.
+   >>> On opening day set PREOPEN = false (and bump ?v= on every page). <<<
+   Hours: Tue–Sun 18:00–02:00, closed Monday. Computed in Europe/Rome time.
+   If the hours change, update openDay()/the minute maths here AND the
+   .hours-week lists in index/about pages. */
 (function () {
-  var brand = document.querySelector('.site-header-inner > .brand');
-  if (!brand || !window.Intl) return;
+  var PREOPEN = true;
+
+  if (!window.Intl) return;
   var en = (document.documentElement.lang || 'it').slice(0, 2) === 'en';
   var T = en
     ? { open: 'Open', closed: 'Closed', until: 'until 2 AM', soon: 'closes in {n} min',
-        today: 'opens 6 PM', tue: 'opens Tue 6 PM' }
+        today: 'opens 6 PM', tue: 'opens Tue 6 PM', preopen: 'Opening soon',
+        openNow: 'Open now', todayTag: 'Today' }
     : { open: 'Aperto', closed: 'Chiuso', until: 'fino alle 02:00', soon: 'chiude tra {n} min',
-        today: 'apre alle 18:00', tue: 'apre mar 18:00' };
+        today: 'apre alle 18:00', tue: 'apre mar 18:00', preopen: 'Apertura a breve',
+        openNow: 'Aperto ora', todayTag: 'Oggi' };
   var fmt;
   try {
     fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short',
       hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   } catch (e) { return; }
   var DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-  var el = document.createElement('span');
-  el.className = 'open-status';
-  el.innerHTML = '<span class="os-dot" aria-hidden="true"></span><span class="os-main"></span>' +
-    '<span class="os-sep" aria-hidden="true">·</span><span class="os-sub"></span>';
-  var mainEl = el.querySelector('.os-main'), subEl = el.querySelector('.os-sub');
   function openDay(d) { return d !== 1; }
-  function update() {
+
+  /* Current state: {day, open, sub}. "day" is the calendar day in Rome. */
+  function state() {
     var p = {};
     fmt.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
     var d = DAYS[p.weekday], mins = (+p.hour) * 60 + (+p.minute);
-    if (d === undefined || isNaN(mins)) { el.hidden = true; return; }
+    if (d === undefined || isNaN(mins)) return null;
     var open = (openDay(d) && mins >= 1080) || (openDay((d + 6) % 7) && mins < 120);
     var sub;
     if (open) {
@@ -313,15 +318,97 @@
     } else {
       sub = (openDay(d) && mins < 1080) ? T.today : T.tue;
     }
-    el.classList.toggle('is-open', open);
-    el.classList.toggle('is-closed', !open);
-    mainEl.textContent = open ? T.open : T.closed;
-    subEl.textContent = sub;
-    el.title = mainEl.textContent + ' · ' + sub;
+    return { day: d, open: open, sub: sub };
+  }
+
+  /* -- header pill -- */
+  var brand = document.querySelector('.site-header-inner > .brand');
+  var el = null, mainEl, subEl;
+  if (brand) {
+    el = document.createElement('span');
+    el.className = 'open-status';
+    el.innerHTML = '<span class="os-dot" aria-hidden="true"></span><span class="os-main"></span>' +
+      '<span class="os-sep" aria-hidden="true">·</span><span class="os-sub"></span>';
+    mainEl = el.querySelector('.os-main'); subEl = el.querySelector('.os-sub');
+    brand.insertAdjacentElement('afterend', el);
+  }
+
+  /* -- weekly hours cards (map sidebar) -- */
+  var weeks = document.querySelectorAll('.hours-week');
+
+  function update() {
+    var st = state();
+    if (!st) { if (el) el.hidden = true; return; }
+
+    if (el) {
+      el.classList.toggle('is-soon', PREOPEN);
+      el.classList.toggle('is-open', !PREOPEN && st.open);
+      el.classList.toggle('is-closed', !PREOPEN && !st.open);
+      if (PREOPEN) {
+        mainEl.textContent = T.preopen;
+        subEl.textContent = '';
+        el.title = T.preopen;
+      } else {
+        mainEl.textContent = st.open ? T.open : T.closed;
+        subEl.textContent = st.sub;
+        el.title = mainEl.textContent + ' · ' + st.sub;
+      }
+    }
+
+    Array.prototype.forEach.call(weeks, function (w) {
+      var badge = w.querySelector('.hw-status');
+      if (badge) {
+        badge.className = 'hw-status ' + (PREOPEN ? 'is-soon' : st.open ? 'is-open' : 'is-closed');
+        badge.textContent = PREOPEN ? T.preopen : (st.open ? T.openNow + ' · ' + st.sub : T.closed + ' · ' + st.sub);
+      }
+      Array.prototype.forEach.call(w.querySelectorAll('li[data-day]'), function (li) {
+        var isToday = +li.getAttribute('data-day') === st.day;
+        li.classList.toggle('is-today', isToday);
+        var tag = li.querySelector('.hw-today');
+        if (isToday && !tag) {
+          tag = document.createElement('span');
+          tag.className = 'hw-today';
+          tag.textContent = T.todayTag;
+          li.firstElementChild.appendChild(tag);
+        } else if (!isToday && tag) {
+          tag.remove();
+        }
+        if (isToday) li.setAttribute('aria-current', 'date'); else li.removeAttribute('aria-current');
+      });
+    });
   }
   update();
-  brand.insertAdjacentElement('afterend', el);
   setInterval(update, 30000);
+})();
+
+/* ===== Back-to-top (long menu + drinks pages) ===== */
+(function () {
+  if (!/(menu|bevande|drinks)(\.html)?$/.test(location.pathname)) return;
+  var en = (document.documentElement.lang || 'it').slice(0, 2) === 'en';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'to-top';
+  btn.setAttribute('aria-label', en ? 'Back to top' : 'Torna su');
+  btn.title = btn.getAttribute('aria-label');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">' +
+    '<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" ' +
+    'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(btn);
+  var shown = false, ticking = false;
+  function check() {
+    ticking = false;
+    var want = window.scrollY > window.innerHeight * 1.5;
+    if (want !== shown) { shown = want; btn.classList.toggle('is-shown', want); }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(check); }
+  }, { passive: true });
+  check();
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    btn.blur();
+  });
 })();
 
 /* ===== Land on #anchor after full load =====

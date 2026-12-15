@@ -449,6 +449,69 @@ body.nav-open .nav-toggle .burger::after  { top: 0; transform: rotate(-45deg); }
   .open-status .os-sep, .open-status .os-sub { display: none; }
 }
 
+/* Pre-opening: amber dot, gentle pulse */
+.open-status.is-soon .os-dot {
+  background: #F2B84B;
+  animation: os-pulse-soon 2.4s var(--ease) infinite;
+}
+:root[data-theme="light"] .open-status.is-soon .os-dot { background: #B7791F; }
+.open-status.is-soon .os-sep, .open-status.is-soon .os-sub { display: none; }
+@keyframes os-pulse-soon {
+  0%   { box-shadow: 0 0 0 0 rgba(242, 184, 75, .45); }
+  70%  { box-shadow: 0 0 0 7px rgba(242, 184, 75, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(242, 184, 75, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .open-status.is-soon .os-dot { animation: none; }
+}
+
+/* ============ BACK-TO-TOP (menu + drinks) ============
+   A little 45: black grooves, cream label with the arrow.
+   Bottom-left so it never collides with the allergen filter FAB (right). */
+.to-top {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 44;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--outline-variant);
+  background:
+    radial-gradient(circle, transparent 0 13px, rgba(255,255,255,.07) 13.5px 14px, transparent 14.5px 16px,
+                    rgba(255,255,255,.06) 16.5px 17px, transparent 17.5px 19px, rgba(255,255,255,.05) 19.5px 20px, transparent 20.5px),
+    #0d0d0d;
+  color: #141313;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+  opacity: 0;
+  transform: translateY(12px) scale(.9);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 320ms var(--ease);
+}
+.to-top::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #EAE3DA;
+}
+.to-top svg { position: relative; width: 14px; height: 14px; }
+.to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { transform: rotate(-30deg); }
+.to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 560px) {
+  .to-top { bottom: calc(var(--mbar-h) + env(safe-area-inset-bottom, 0px) + 14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: opacity 150ms ease; transform: none; }
+  .to-top:hover { transform: none; }
+}
+
 /* ============ MOBILE QUICK BAR (≤560px) ============ */
 .mbar { display: none; }
 @media (max-width: 560px) {

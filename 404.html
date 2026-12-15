@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Traccia non trovata — Mangiadischi Pub Varese</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#141313" />
+  <link rel="icon" type="image/png" href="/assets/images/logo.png?v=2" />
+  <link rel="apple-touch-icon" href="/assets/images/logo.png?v=2" />
+  <link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=20261215c" />
+  <style>
+    :root {
+      --surface: #141313;
+      --surface-dim: #0E0E0E;
+      --surface-container-low: #1C1B1B;
+      --surface-container: #201F1F;
+      --surface-container-high: #2B2A2A;
+      --ink: #F4F0EF;
+      --ink-soft: #E5E2E1;
+      --ink-muted: #C4C7C7;
+      --ink-dim: #8E9192;
+      --outline-variant: #444748;
+      --ease: cubic-bezier(.22,.8,.26,1);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 38%, var(--surface-container-low), transparent 70%),
+        var(--surface);
+      color: var(--ink-soft);
+      font-family: "Mulish", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px clamp(16px, 4vw, 40px);
+    }
+    .top img { height: 40px; width: auto; display: block; }
+    .lang {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      background: none;
+      border: 1px solid var(--outline-variant);
+      border-radius: 9999px;
+      padding: 7px 14px;
+      cursor: pointer;
+    }
+    .lang:hover { color: var(--ink); border-color: var(--ink-dim); }
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 12px 20px 56px;
+      text-align: center;
+    }
+    .deck {
+      position: relative;
+      width: min(260px, 62vw);
+      aspect-ratio: 1;
+      margin: 0 auto 28px;
+    }
+    .record {
+      width: 100%;
+      height: 100%;
+      display: block;
+      animation: spin 3.2s linear infinite, skip 3.2s steps(1) infinite;
+    }
+    .arm {
+      position: absolute;
+      top: -6%;
+      right: -8%;
+      width: 46%;
+      transform-origin: 82% 10%;
+      animation: wobble 3.2s var(--ease) infinite;
+    }
+    @keyframes spin { to { rotate: 360deg; } }
+    /* the "skip": a tiny jump every loop, like a scratched groove */
+    @keyframes skip {
+      0%, 61% { translate: 0 0; }
+      62% { translate: -3px 2px; }
+      64% { translate: 2px -2px; }
+      66%, 100% { translate: 0 0; }
+    }
+    @keyframes wobble {
+      0%, 60% { rotate: 0deg; }
+      62% { rotate: -4deg; }
+      65% { rotate: 2deg; }
+      70%, 100% { rotate: 0deg; }
+    }
+    .eyebrow {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(38px, 8vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+    .lead { max-width: 44ch; margin: 0 auto 30px; color: var(--ink-muted); font-size: 16px; line-height: 1.55; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .actions a {
+      font-family: "Mulish", sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 9999px;
+      border: 1px solid var(--outline-variant);
+      color: var(--ink);
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+    .actions a:hover { background: var(--surface-container); border-color: var(--ink); }
+    .actions a.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    .actions a.primary:hover { background: var(--ink-soft); }
+    .actions a:focus-visible, .lang:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    [data-lang][hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .record, .arm { animation: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/theme.css?v=20261215c" />
+  <script>
+    try {
+      if (localStorage.getItem('mangiadischi.theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F5F1EC');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a href="/it/" data-home><img src="/assets/images/logo-wordmark.png" alt="Mangiadischi Pub" width="120" height="40" /></a>
+    <button class="lang" type="button" data-switch>English</button>
+  </header>
+
+  <main>
+    <div>
+      <div class="deck" aria-hidden="true">
+        <svg class="record" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="98" fill="#0b0b0b" stroke="#2b2a2a" stroke-width="1.5"/>
+          <g fill="none" stroke="#ffffff" stroke-opacity=".07">
+            <circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="80"/>
+            <circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="64"/>
+            <circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="48"/>
+          </g>
+          <path d="M100 6 A94 94 0 0 1 182 52" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="5" stroke-linecap="round"/>
+          <!-- the scratch -->
+          <path d="M40 132 L58 118 L52 136 L70 124" fill="none" stroke="#EAE3DA" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="100" cy="100" r="34" fill="#EAE3DA"/>
+          <text x="100" y="96" text-anchor="middle" font-family="Red Hat Mono, monospace" font-size="17" font-weight="600" fill="#141313" letter-spacing="1">404</text>
+          <text x="100" y="112" text-anchor="middle" font-family="Red Hat Mono, monospace" font-size="6" fill="#141313" letter-spacing="1.5">SIDE C</text>
+          <circle cx="100" cy="100" r="3" fill="#0b0b0b"/>
+        </svg>
+        <svg class="arm" viewBox="0 0 120 120">
+          <circle cx="98" cy="12" r="10" fill="#2b2a2a" stroke="#8E9192" stroke-width="1.5"/>
+          <path d="M98 12 L62 78 L48 98" fill="none" stroke="#C4C7C7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="36" y="94" width="18" height="11" rx="2" transform="rotate(-35 45 99)" fill="#8E9192"/>
+        </svg>
+      </div>
+
+      <div data-lang="it">
+        <p class="eyebrow">Lato C · Traccia 404</p>
+        <h1>Traccia non trovata.</h1>
+        <p class="lead">Il disco ha saltato: questa pagina non è nella nostra collezione. Rimetti la puntina da un’altra parte.</p>
+        <nav class="actions" aria-label="Pagine principali">
+          <a class="primary" href="/it/">Home</a>
+          <a href="/it/menu">Menù</a>
+          <a href="/it/bevande">Bevande</a>
+        </nav>
+      </div>
+
+      <div data-lang="en" hidden>
+        <p class="eyebrow">Side C · Track 404</p>
+        <h1>Track not found.</h1>
+        <p class="lead">The record skipped: this page isn’t in our collection. Drop the needle somewhere else.</p>
+        <nav class="actions" aria-label="Main pages">
+          <a class="primary" href="/en/">Home</a>
+          <a href="/en/menu">Menu</a>
+          <a href="/en/drinks">Drinks</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var path = location.pathname;
+      var lang = /^\/en(\/|$)/.test(path) ? 'en'
+        : /^\/it(\/|$)/.test(path) ? 'it'
+        : ((navigator.language || 'it').slice(0, 2) === 'it' ? 'it' : 'en');
+      var T = {
+        it: { title: 'Traccia non trovata — Mangiadischi Pub Varese', sw: 'English', home: '/it/' },
+        en: { title: 'Track not found — Mangiadischi Pub Varese', sw: 'Italiano', home: '/en/' }
+      };
+      function set(l) {
+        lang = l;
+        document.documentElement.lang = l;
+        document.title = T[l].title;
+        document.querySelector('[data-switch]').textContent = T[l].sw;
+        document.querySelector('[data-home]').href = T[l].home;
+        document.querySelectorAll('[data-lang]').forEach(function (el) {
+          el.hidden = el.getAttribute('data-lang') !== l;
+        });
+      }
+      set(lang);
+      document.querySelector('[data-switch]').addEventListener('click', function () {
+        set(lang === 'it' ? 'en' : 'it');
+      });
+    })();
+  </script>
+</body>
+</html>

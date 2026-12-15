@@ -30,10 +30,10 @@
   <meta property="og:image:alt" content="Mangiadischi Pub Varese — Sounds Good." />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@400;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=20261214g" />
+  <link rel="preload" href="../assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/mulish-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261215c" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261215c" />
 
   <style>
     /* Page hero */
@@ -252,9 +252,9 @@
     .visit-head p { color: var(--ink-muted); margin: 0; max-width: 52ch; margin-inline: auto; }
   </style>
 
-  <link rel="stylesheet" href="../assets/css/motion.css?v=20261214g" />
-  <script src="../assets/js/motion.js?v=20261214g" defer></script>
-  <link rel="stylesheet" href="../assets/css/theme.css?v=20261214g" />
+  <link rel="stylesheet" href="../assets/css/motion.css?v=20261215c" />
+  <script src="../assets/js/motion.js?v=20261215c" defer></script>
+  <link rel="stylesheet" href="../assets/css/theme.css?v=20261215c" />
   <script>
     try {
       if (localStorage.getItem('mangiadischi.theme') === 'light') {
@@ -384,7 +384,7 @@
     <div class="visit-head">
       <p class="eyebrow">Ghost Track · Dove siamo</p>
       <h2>Vieni a trovarci.</h2>
-      <p>In centro a Varese, aperti dal martedì alla domenica dalle 18:00 fino a tardi.</p>
+      <p>Apriamo a breve in centro a Varese: ti aspettiamo dal martedì alla domenica, dalle 18:00 fino a tardi.</p>
     </div>
     <div class="info-grid">
       <article class="info-card">
@@ -435,11 +435,18 @@
           <p class="eyebrow">Indirizzo</p>
           <h3>Via Felice Cavallotti, 4</h3>
           <p class="mono">21100 Varese VA · Italia</p>
-          <div class="hours-row">
-            Dal martedì alla domenica
-            <span class="mono">18:00 — 02:00</span>
+          <div class="hours-week">
+            <div class="hw-head"><span class="hw-title">Orari</span><span class="hw-status"></span></div>
+            <ul>
+              <li data-day="1" class="is-closed-day"><span>Lunedì</span><span>Chiuso</span></li>
+              <li data-day="2"><span>Martedì</span><span>18:00 — 02:00</span></li>
+              <li data-day="3"><span>Mercoledì</span><span>18:00 — 02:00</span></li>
+              <li data-day="4"><span>Giovedì</span><span>18:00 — 02:00</span></li>
+              <li data-day="5"><span>Venerdì</span><span>18:00 — 02:00</span></li>
+              <li data-day="6"><span>Sabato</span><span>18:00 — 02:00</span></li>
+              <li data-day="0"><span>Domenica</span><span>18:00 — 02:00</span></li>
+            </ul>
           </div>
-          <p class="mono" style="color:var(--ink-dim);font-size:.78rem;letter-spacing:.14em;margin-top:-.4rem;">LUNEDÌ CHIUSO</p>
           <div class="spacer"></div>
           <a
             href="https://www.google.com/maps/dir/?api=1&destination=Via%20Felice%20Cavallotti%2C%204%2C%2021100%20Varese%20VA"
