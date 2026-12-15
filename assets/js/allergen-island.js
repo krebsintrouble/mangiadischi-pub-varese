@@ -49,7 +49,8 @@
   const chips = Array.from(document.querySelectorAll('.filters .chip'));
   const pills = Array.from(document.querySelectorAll('button.allergen-pill'));
   const items = Array.from(document.querySelectorAll('.item'));
-  const totalItems = items.length;
+  // the "coming soon" placeholder card is not a dish: keep it out of the counts
+  const totalItems = items.filter((i) => !i.classList.contains('placeholder')).length;
   const resetBtn = document.getElementById('reset-filters');
   const resetBtn2 = document.getElementById('reset-filters-2');
 
@@ -69,21 +70,24 @@
       const hit = list.some((c) => excluded.has(c));
 
       if (hit) {
-        if (!item.classList.contains('is-filter-hiding')) {
-          item.classList.add('is-filter-hiding');
-          item.setAttribute('aria-hidden', 'true');
+        item.classList.add('is-filter-hiding');
+        item.setAttribute('aria-hidden', 'true');
+        // schedule the collapse unless it is already hidden or about to be
+        if (!item.hidden && !hideTimers.has(item)) {
           const t = setTimeout(() => {
+            hideTimers.delete(item);
             if (item.classList.contains('is-filter-hiding')) item.hidden = true;
           }, FADE_MS + 20);
           hideTimers.set(item, t);
         }
       } else {
-        visible += 1;
+        if (!item.classList.contains('placeholder')) visible += 1;
         const t = hideTimers.get(item);
         if (t) { clearTimeout(t); hideTimers.delete(item); }
         if (item.hidden) item.hidden = false;
         item.removeAttribute('aria-hidden');
-        requestAnimationFrame(() => item.classList.remove('is-filter-hiding'));
+        // re-check on the next frame: a quick second tap may have hidden it again
+        requestAnimationFrame(() => { if (item.getAttribute('aria-hidden') !== 'true') item.classList.remove('is-filter-hiding'); });
       }
 
       item.querySelectorAll('.allergen-pill').forEach((p) => {

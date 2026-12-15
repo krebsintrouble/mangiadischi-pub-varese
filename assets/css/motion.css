@@ -579,7 +579,7 @@ html.theme-vt::view-transition-new(root) {
   .site-nav > a { display: none; }
   .site-nav .lang-switch { margin: 0; }
   .site-nav .lang-switch a,
-  .site-nav .lang-switch span { padding: 6px 9px; line-height: 1; }
+  .site-nav .lang-switch span { padding: 9px 9px; line-height: 1; } /* ~30px tall tap target */
   .site-nav .theme-toggle {
     width: 42px;
     height: 42px;
@@ -633,7 +633,7 @@ html.theme-vt::view-transition-new(root) {
   .open-status .os-long { display: none; }
   .open-status .os-short { display: inline; }
   .site-nav .lang-switch a,
-  .site-nav .lang-switch span { padding: 6px 7px; }
+  .site-nav .lang-switch span { padding: 9px 7px; }
 }
 @media (max-width: 350px) {
   .open-status { padding: 6px; gap: 0; }
@@ -834,3 +834,37 @@ html.intro-play .mbar { animation: intro-lift 900ms var(--spring-soft) 600ms bot
   html.intro-play .mbar { animation: none; }
 }
 @keyframes intro-fade-in-o { from { opacity: 0; } }
+
+/* QA pass (16 Dec): the menu's "clear filters" text button was 15px tall;
+   grow its tap area without moving the layout */
+.filter-reset-row button { padding: 10px 6px; margin: -10px -6px; }
+
+/* Footer Instagram link with logo (all pages; menu/drinks pages do not load site.css) */
+.site-footer a.footer-ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+.footer-ig svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  padding: 6px;
+  box-sizing: content-box;
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  transition: border-color 200ms ease-out, transform 520ms var(--spring, ease-out);
+}
+.site-footer a.footer-ig:hover { text-decoration: none; }
+.site-footer a.footer-ig:hover svg { border-color: var(--ink); transform: rotate(-6deg) scale(1.06); }
+.site-footer a.footer-ig:hover span { text-decoration: underline; }
+
+
+/* Phones: on pages with the floating back-to-top / filter buttons, leave room
+   under the footer so they never sit on its last line */
+@media (max-width: 560px) {
+  body:has(.to-top) .site-footer::after {
+    height: calc(var(--mbar-h) + 64px + env(safe-area-inset-bottom, 0px));
+  }
+}

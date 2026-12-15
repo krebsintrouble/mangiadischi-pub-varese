@@ -500,3 +500,44 @@ img { max-width: 100%; display: block; }
   .lang-switch { margin-left: 4px; }
   .container, .section { padding-left: 16px; padding-right: 16px; }
 }
+
+/* ============ INSTAGRAM BAND (about pages; footer link styles live in motion.css) ============ */
+.ig-band {
+  border-top: 3px double var(--outline-variant);
+  padding: clamp(56px, 8vw, 96px) 24px;
+  text-align: center;
+}
+.ig-band-inner { max-width: 620px; margin: 0 auto; }
+.ig-band-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+  color: var(--ink);
+}
+.ig-band-icon svg { width: 34px; height: 34px; }
+.ig-band h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+.ig-band p { color: var(--ink-muted); margin: 0 auto 28px; max-width: 46ch; }
+.ig-band .btn { display: inline-flex; align-items: center; gap: 10px; }
+.ig-band .btn svg { width: 18px; height: 18px; }
+.ig-band-handle {
+  display: block;
+  margin-top: 16px;
+  font-family: "Red Hat Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
