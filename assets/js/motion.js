@@ -136,23 +136,7 @@
     hdrResizeT = setTimeout(measureHeaderGap, 150);
   });
 
-  /* ===== Lazy-load iframes (map) ===== */
-  if (supportsIO) {
-    var lazyFrames = document.querySelectorAll('iframe[data-src]');
-    if (lazyFrames.length) {
-      var frameIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            var f = entry.target;
-            f.src = f.getAttribute('data-src');
-            f.removeAttribute('data-src');
-            frameIO.unobserve(f);
-          }
-        });
-      }, { rootMargin: '300px 0px' });
-      Array.prototype.forEach.call(lazyFrames, function (f) { frameIO.observe(f); });
-    }
-  }
+  /* ===== Map iframes: loaded by consent.js, only after cookie consent ===== */
 
   /* ===== Mobile hamburger drawer ===== */
   var navToggle = document.querySelector('.nav-toggle');

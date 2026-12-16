@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy e cookie — Mangiadischi Pub Varese</title>
+
+  <meta name="description" content="Informativa privacy e cookie di Mangiadischi Pub Varese: quali dati trattiamo, quali strumenti tecnici usiamo e come gestire il consenso a Google Maps." />
+  <meta name="theme-color" content="#141313" />
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/icon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+  <link rel="canonical" href="https://mangiadischi.party/it/privacy" />
+  <link rel="alternate" hreflang="it" href="https://mangiadischi.party/it/privacy" />
+  <link rel="alternate" hreflang="en" href="https://mangiadischi.party/en/privacy" />
+  <link rel="alternate" hreflang="x-default" href="https://mangiadischi.party/it/privacy" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Privacy e cookie — Mangiadischi Pub Varese" />
+  <meta property="og:description" content="Informativa privacy e cookie di Mangiadischi Pub Varese: quali dati trattiamo, quali strumenti tecnici usiamo e come gestire il consenso a Google Maps." />
+  <meta property="og:url" content="https://mangiadischi.party/it/privacy" />
+  <meta property="og:site_name" content="Mangiadischi Pub Varese" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:image" content="https://mangiadischi.party/assets/images/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mangiadischi Pub Varese — Sounds Good." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preload" href="../assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/mulish-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261216h" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261216h" />
+
+  <style>
+    .page-hero {
+      position: relative;
+      padding: clamp(80px, 10vw, 128px) 24px clamp(56px, 7vw, 88px);
+      text-align: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(180deg, rgba(14,14,14,0.78) 0%, rgba(14,14,14,0.84) 50%, rgba(14,14,14,0.97) 100%),
+        url('../assets/images/photos/interior-wordmark.jpg') center/cover no-repeat;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .page-hero-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+    .page-hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(40px, 7vw, 72px);
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    .page-hero .lede { max-width: 60ch; margin: 0 auto; font-size: clamp(15px, 1.8vw, 18px); color: var(--ink-muted); }
+
+    .legal { max-width: 760px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) 24px clamp(56px, 8vw, 96px); }
+    .legal h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(24px, 3vw, 30px);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin: clamp(36px, 5vw, 52px) 0 12px;
+      color: var(--ink);
+    }
+    .legal h2:first-child { margin-top: 0; }
+    .legal p, .legal li { font-size: 15.5px; line-height: 1.7; color: var(--ink-muted); }
+    .legal p { margin: 0 0 14px; }
+    .legal ul { margin: 0 0 14px; padding-left: 20px; }
+    .legal li { margin-bottom: 6px; }
+    .legal strong { color: var(--ink); font-weight: 700; }
+    .legal a { color: var(--ink); text-underline-offset: 3px; }
+    .legal .todo { color: var(--accent-tbd, #E8A39B); }
+    .legal-table { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-size: 14px; }
+    .legal-table th, .legal-table td {
+      text-align: left; vertical-align: top;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .legal-table th {
+      font-family: "Red Hat Mono", monospace;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-dim, var(--ink-muted));
+    }
+    .legal-table code { font-family: "Red Hat Mono", monospace; font-size: 12.5px; color: var(--ink); word-break: break-all; }
+    .legal-actions { margin: 8px 0 22px; }
+    .legal-updated {
+      margin-top: clamp(40px, 6vw, 56px) !important;
+      padding-top: 18px; border-top: 1px solid var(--outline-variant);
+      font-family: "Red Hat Mono", monospace; font-size: 11px !important; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    @media (max-width: 640px) {
+      .legal-table thead { display: none; }
+      .legal-table, .legal-table tbody, .legal-table tr, .legal-table td { display: block; width: 100%; }
+      .legal-table tr { padding: 12px 0; border-bottom: 1px solid var(--outline-variant); }
+      .legal-table td { border: 0; padding: 3px 0; }
+      .legal-table td:first-child { padding-bottom: 6px; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="../assets/css/motion.css?v=20261216h" />
+  <script src="../assets/js/intro.js?v=20261216h" defer></script>
+  <script src="../assets/js/motion.js?v=20261216h" defer></script>
+  <script src="../assets/js/consent.js?v=20261216h" defer></script>
+  <script>
+    /* loader / page transition, set before first paint (see assets/js/intro.js) */
+    try {
+      (function (r, ss) {
+        var nav = +ss.getItem('mangiadischi.nav') || 0;
+        ss.removeItem('mangiadischi.nav');
+        if (Date.now() - nav < 8000) r.classList.add('intro-on', 'intro-arrive');
+        else if (/\/(it|en)\/(index(\.html)?)?$/.test(location.pathname) && !ss.getItem('mangiadischi.intro') && !navigator.webdriver) r.classList.add('intro-on');
+        if (r.classList.contains('intro-on')) setTimeout(function () { /* fail-safe */
+          r.classList.remove('intro-on', 'intro-play', 'intro-arrive', 'intro-nohole');
+        }, 8000);
+      })(document.documentElement, sessionStorage);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/theme.css?v=20261216h" />
+  <script>
+    try {
+      if (localStorage.getItem('mangiadischi.theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', '#F5F1EC');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="md-loader" aria-hidden="true">
+    <img class="intro-logo" src="../assets/images/logo-wordmark.png" alt="" width="1000" height="424" decoding="async" />
+    <div class="intro-disc"><img src="../assets/images/vinyl-320.webp" alt="" width="160" height="160" decoding="async" /></div>
+    <div class="intro-meta"><div class="intro-line"></div><div class="intro-caption"><span>Sounds Good.</span><span class="intro-pct">000</span></div></div>
+  </div>
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand" aria-label="Mangiadischi Pub Varese — home">
+        <img src="../assets/images/logo-wordmark.png" alt="Mangiadischi Pub" />
+      </a>
+      <nav class="site-nav" id="site-nav-primary" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menù</a>
+        <a href="bevande.html">Bevande</a>
+        <a href="chi-siamo.html">Chi siamo</a>
+        <span class="lang-switch" aria-label="Lingua">
+          <span class="active">IT</span>
+          <a href="../en/privacy.html">EN</a>
+        </span>
+        <button class="theme-toggle" type="button" aria-pressed="false" data-label-light="Tema chiaro" data-label-dark="Tema scuro" aria-label="Tema chiaro" title="Tema chiaro"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="theme-toggle-label">Tema chiaro</span></button>
+      </nav>
+    </div>
+  </header>
+
+    <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <p class="eyebrow">Privacy · Cookie</p>
+      <h1>Privacy e cookie.</h1>
+      <p class="lede">Niente pubblicità, niente profilazione. Qui trovi cosa usa il sito, perché, e come cambiare idea quando vuoi.</p>
+    </div>
+  </section>
+
+  <main class="legal">
+    <h2>Titolare del trattamento</h2>
+    <p><strong>Mangiadischi Pub Varese</strong> · Via Felice Cavallotti, 4, 21100 Varese VA, Italia<br />
+    <span class="todo">Ragione sociale e Partita IVA in arrivo</span><br />
+    Email: <a href="mailto:mangiadischipub@gmail.com">mangiadischipub@gmail.com</a></p>
+
+    <h2>Quali dati raccogliamo</h2>
+    <p>Il sito non ha moduli, account, newsletter, statistiche di visita o pubblicità: non ti chiediamo dati personali.</p>
+    <p>Il sito è ospitato da <strong>Cloudflare</strong>, che per farlo funzionare e proteggerlo registra dati tecnici di connessione (ad esempio indirizzo IP, browser, pagina richiesta) e può impostare un cookie tecnico di sicurezza. Base giuridica: legittimo interesse a offrire un sito sicuro e funzionante (art. 6.1.f GDPR).</p>
+    <p>Se ci scrivi via email, usiamo il tuo indirizzo e il messaggio solo per risponderti.</p>
+
+    <h2>Cookie e archiviazione nel browser</h2>
+    <p>Usiamo solo strumenti <strong>tecnici</strong>, che non richiedono consenso. Restano sul tuo dispositivo e non ci vengono inviati:</p>
+    <table class="legal-table">
+      <thead><tr><th>Nome</th><th>A cosa serve</th><th>Durata</th></tr></thead>
+      <tbody>
+        <tr><td><code>mangiadischi.theme</code></td><td>Ricorda se hai scelto il tema chiaro o scuro.</td><td>Finché non lo cancelli</td></tr>
+        <tr><td><code>mangiadischi.consent</code></td><td>Ricorda la tua scelta sui cookie, così non te la chiediamo a ogni pagina.</td><td>6 mesi</td></tr>
+        <tr><td><code>mangiadischi.allergenExcluded</code></td><td>Mantiene i filtri allergeni del menù mentre navighi.</td><td>Fino alla chiusura della scheda</td></tr>
+        <tr><td><code>mangiadischi.intro</code>, <code>mangiadischi.nav</code></td><td>Mostrano l’animazione di apertura una sola volta e gestiscono le transizioni tra le pagine.</td><td>Fino alla chiusura della scheda</td></tr>
+        <tr><td><code>__cf_bm</code> e simili (Cloudflare)</td><td>Sicurezza e protezione dai bot.</td><td>Fino a 30 minuti</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Contenuti di terze parti: Google Maps</h2>
+    <p>Nella home e nella pagina Chi siamo c’è una mappa di <strong>Google Maps</strong>. Quando viene caricata, Google può impostare propri cookie e ricevere dati come il tuo indirizzo IP. Per questo la mappa <strong>si carica solo se accetti</strong> nel banner o premi “Mostra la mappa”. Base giuridica: il tuo consenso (art. 6.1.a GDPR), che puoi revocare in qualsiasi momento.</p>
+    <p>Per i dettagli: <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">informativa privacy di Google</a>.</p>
+    <p>I collegamenti a Instagram e alle indicazioni di Google Maps sono semplici link: non caricano nulla finché non li apri.</p>
+
+    <h2>Cambiare la tua scelta</h2>
+    <p>Puoi riaprire il banner e cambiare idea quando vuoi, anche dal link “Preferenze cookie” in fondo a ogni pagina. Puoi anche cancellare i dati del sito dalle impostazioni del browser.</p>
+    <p class="legal-actions"><button type="button" class="btn primary cc-open">Preferenze cookie</button></p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiederci accesso, rettifica, cancellazione, limitazione od opposizione al trattamento dei tuoi dati (artt. 15–22 GDPR) scrivendo a <a href="mailto:mangiadischipub@gmail.com">mangiadischipub@gmail.com</a>. Hai anche il diritto di proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+    <p class="legal-updated">Ultimo aggiornamento · 16 dicembre 2026</p>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <h3>Dove siamo</h3>
+        <p>Via Felice Cavallotti, 4</p>
+        <p>21100 Varese VA, Italia</p>
+      </div>
+      <div>
+        <h3>Orari</h3>
+        <p>Dal martedì alla domenica</p>
+        <p>18:00 — 02:00</p>
+        <p>Lunedì chiuso</p>
+      </div>
+      <div>
+        <h3>Contatti</h3>
+        <a href="mailto:mangiadischipub@gmail.com">mangiadischipub@gmail.com</a>
+        <p class="todo">Telefono in arrivo</p>
+      </div>
+      <div>
+        <h3>Seguici</h3>
+        <a class="footer-ig" href="https://instagram.com/mangiadischi_pub_varese" target="_blank" rel="noopener" aria-label="Instagram: @mangiadischi_pub_varese"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg><span>@mangiadischi_pub_varese</span></a>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      Mangiadischi Pub Varese · 2026 · Sounds Good
+      <span class="footer-legal"><a href="privacy.html">Privacy e cookie</a> · <button type="button" class="cc-open">Preferenze cookie</button></span>
+    </div>
+  </footer>
+  <!-- ===== MOBILE QUICK BAR ===== -->
+  <nav class="mbar" aria-label="Scorciatoie">
+    <a class="mbar-item mbar-home" href="index.html"><img src="../assets/images/vinyl-320.webp" alt="" width="24" height="24" /><span>Home</span></a>
+    <a class="mbar-item" href="index.html#mappa"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></svg><span>Indicazioni</span></a>
+    <a class="mbar-item" href="menu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 10v11"/><path d="M17 21V3c-2.2 1.4-3.3 4-3.3 7.2V13H17"/></g></svg><span>Menù</span></a>
+    <a class="mbar-item" href="bevande.html"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5h12l-1.6 16.6a1 1 0 0 1-1 .9H8.6a1 1 0 0 1-1-.9z"/><path d="M6.6 9h10.8"/></g></svg><span>Bevande</span></a>
+    <a class="mbar-item" href="chi-siamo.html"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6"/><path d="M17.2 14.8c1.9.5 3 2.2 3.3 4.7"/></g></svg><span>Chi siamo</span></a>
+  </nav>
+</body>
+</html>

@@ -1002,3 +1002,159 @@ html.hdr-measure *, html.hdr-measure *::before, html.hdr-measure *::after { tran
   }
   .item-allergens .allergen-pill .al-ico { display: none; }
 }
+
+/* =========================================================
+   COOKIE CONSENT (assets/js/consent.js)
+   Banner bottom-left on desktop, card above the bottom bar on phones.
+   Accept and Reject share one style on purpose (Garante: same weight).
+   Lives here because menu/drinks pages don't load site.css.
+   ========================================================= */
+.cc {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 60;
+  width: min(420px, calc(100vw - 48px));
+  padding: 22px 22px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition: opacity 280ms var(--ease, ease), transform 420ms var(--spring, var(--ease, ease));
+}
+.cc[hidden] { display: none !important; }
+.cc.is-in { opacity: 1; transform: none; }
+.cc-eyebrow {
+  margin: 0 0 8px;
+  font-family: "Red Hat Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.cc-title {
+  margin: 0 36px 10px 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.cc-text {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+.cc-policy {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cc-btn {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 14px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+  cursor: pointer;
+  transition: transform 160ms var(--ease, ease), opacity 160ms;
+}
+.cc-btn:hover { opacity: 0.88; }
+.cc-btn:active { transform: scale(0.97); }
+.cc-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--outline-variant);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cc-x:hover { color: var(--ink); border-color: var(--ink); }
+.cc-btn:focus-visible, .cc-x:focus-visible, .cc-policy:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .cc {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    bottom: calc(var(--mbar-h, 0px) + env(safe-area-inset-bottom, 0px) + 10px);
+    padding: 18px 16px 16px;
+  }
+  .cc-title { font-size: 21px; }
+  .cc-text { font-size: 13.5px; }
+  /* keep the bottom bar in place while the banner sits on it */
+  html.cc-open body.hdr-hidden .mbar { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc { transition: opacity 200ms; transform: none; }
+}
+
+/* Map placeholder until Google Maps is allowed */
+.map-frame iframe[hidden] { display: none; }
+.map-consent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 7px, rgba(127,127,127,0.06) 7px 8px),
+    var(--surface-container-low);
+}
+.map-consent[hidden] { display: none !important; }
+.map-consent svg { width: 34px; height: 34px; color: var(--ink-muted); }
+.map-consent p { margin: 0; max-width: 34ch; font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+.map-consent-link {
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Footer legal line */
+.footer-legal { display: block; margin-top: 10px; }
+.footer-legal a,
+.footer-legal button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-legal a:hover,
+.footer-legal button:hover { color: var(--ink); }
