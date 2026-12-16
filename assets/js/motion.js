@@ -60,17 +60,49 @@
   }
 
   /* ===== Shrinking header ===== */
-  var SHRINK_THRESHOLD = 40;
+  /* The sticky header sits in the page flow, so shrinking it used to pull
+     everything below it up by ~28px; the browser then corrected the scroll
+     position back under the threshold, the header grew again, and it looped
+     (stutter + lag when scrolling slowly from the top). Now the header gets a
+     margin-bottom equal to the height it loses (--hdr-gap, measured), so the
+     page below never moves; plus hysteresis so it can't flip at one pixel. */
+  var SHRINK_AT = 48;
+  var hdr = document.querySelector('.site-header');
+  var hdrGap = 0;
   var lastScrolled = false;
+  function measureHeaderGap() {
+    if (!hdr) return;
+    var root = document.documentElement;
+    var was = body.classList.contains('is-scrolled');
+    root.classList.add('hdr-measure');
+    body.classList.remove('is-scrolled');
+    var full = hdr.offsetHeight;
+    body.classList.add('is-scrolled');
+    var small = hdr.offsetHeight;
+    body.classList.toggle('is-scrolled', was);
+    void hdr.offsetHeight;
+    root.classList.remove('hdr-measure');
+    hdrGap = Math.max(0, full - small);
+    root.style.setProperty('--hdr-gap', hdrGap + 'px');
+  }
   function updateScrolled() {
-    var should = window.scrollY > SHRINK_THRESHOLD;
+    var y = window.scrollY;
+    var should = lastScrolled ? y > Math.max(hdrGap + 2, 24) : y > SHRINK_AT;
     if (should !== lastScrolled) {
       lastScrolled = should;
       body.classList.toggle('is-scrolled', should);
     }
   }
-  updateScrolled();
+  lastScrolled = window.scrollY > SHRINK_AT;
+  body.classList.toggle('is-scrolled', lastScrolled);
+  measureHeaderGap();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureHeaderGap);
   window.addEventListener('scroll', updateScrolled, { passive: true });
+  var hdrResizeT;
+  window.addEventListener('resize', function () {
+    clearTimeout(hdrResizeT);
+    hdrResizeT = setTimeout(measureHeaderGap, 150);
+  });
 
   /* ===== Lazy-load iframes (map) ===== */
   if (supportsIO) {

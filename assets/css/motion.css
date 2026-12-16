@@ -872,3 +872,10 @@ html.intro-play .mbar { animation: intro-lift 900ms var(--spring-soft) 600ms bot
 /* Page-to-page transitions: only the logo + spinning vinyl (no progress line / caption) */
 html.intro-leave .intro-meta,
 html.intro-arrive .intro-meta { display: none !important; }
+
+/* Header shrink without moving the page: the header keeps its full in-flow
+   height (margin-bottom = height it lost, --hdr-gap set by motion.js), so the
+   content below never jumps and the scroll position never bounces back. */
+.site-header { transition: margin-bottom 450ms var(--ease-fluid, ease); }
+body.is-scrolled .site-header { margin-bottom: var(--hdr-gap, 0px); }
+html.hdr-measure *, html.hdr-measure *::before, html.hdr-measure *::after { transition: none !important; }
