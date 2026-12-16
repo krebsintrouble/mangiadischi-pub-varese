@@ -98,6 +98,38 @@
   measureHeaderGap();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureHeaderGap);
   window.addEventListener('scroll', updateScrolled, { passive: true });
+  /* ===== Phones: header + bottom bar hide while scrolling down, return on scroll up ===== */
+  var mqPhone = window.matchMedia ? window.matchMedia('(max-width: 560px)') : null;
+  var hideLastY = window.scrollY, hideAcc = 0, barsHidden = false;
+  function setBarsHidden(h) {
+    if (h === barsHidden) return;
+    barsHidden = h;
+    body.classList.toggle('hdr-hidden', h);
+  }
+  function updateBarsHidden() {
+    var y = window.scrollY;
+    var dy = y - hideLastY;
+    hideLastY = y;
+    var nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 48;
+    if (!mqPhone || !mqPhone.matches || y < 120 || nearBottom ||
+        body.classList.contains('al-island-lock') ||
+        /\bintro-/.test(document.documentElement.className)) {
+      hideAcc = 0;
+      setBarsHidden(false);
+      return;
+    }
+    if (dy === 0) return;
+    if ((dy > 0) !== (hideAcc > 0)) hideAcc = 0;
+    hideAcc += dy;
+    if (hideAcc > 28) setBarsHidden(true);
+    else if (hideAcc < -12) setBarsHidden(false);
+  }
+  window.addEventListener('scroll', updateBarsHidden, { passive: true });
+  if (hdr) hdr.addEventListener('focusin', function () { setBarsHidden(false); });
+  var mbarEl = document.querySelector('.mbar');
+  if (mbarEl) mbarEl.addEventListener('focusin', function () { setBarsHidden(false); });
+  if (mqPhone && mqPhone.addEventListener) mqPhone.addEventListener('change', function () { setBarsHidden(false); });
+
   var hdrResizeT;
   window.addEventListener('resize', function () {
     clearTimeout(hdrResizeT);

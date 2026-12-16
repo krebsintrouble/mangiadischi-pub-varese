@@ -879,3 +879,36 @@ html.intro-arrive .intro-meta { display: none !important; }
 .site-header { transition: margin-bottom 450ms var(--ease-fluid, ease); }
 body.is-scrolled .site-header { margin-bottom: var(--hdr-gap, 0px); }
 html.hdr-measure *, html.hdr-measure *::before, html.hdr-measure *::after { transition: none !important; }
+
+/* =========================================================
+   PHONES: HIDE-ON-SCROLL BARS (≤560px)
+   motion.js adds body.hdr-hidden while scrolling down (past 120px) and
+   removes it on scroll up, near the top/bottom, or when the allergen
+   sheet is open. Header slides up, bottom bar slides down, the menu's
+   section tabs take the header's place, floating buttons drop into the
+   bar's space.
+   ========================================================= */
+@media (max-width: 560px) {
+  .site-header {
+    transition: transform 340ms var(--ease-fluid, ease), margin-bottom 450ms var(--ease-fluid, ease);
+    will-change: transform;
+  }
+  body.hdr-hidden .site-header { transform: translateY(calc(-100% - 2px)); }
+  .mbar {
+    transition: transform 340ms var(--ease-fluid, ease);
+    will-change: transform;
+  }
+  body.hdr-hidden .mbar { transform: translateY(calc(100% + 2px)); }
+  .section-nav { transition: top 340ms var(--ease-fluid, ease), background-color 200ms ease; }
+  body.hdr-hidden .section-nav,
+  body.is-scrolled.hdr-hidden .section-nav { top: 0; }
+  .al-island-fab {
+    transition: transform 260ms cubic-bezier(.2,.8,.2,1), opacity 220ms ease-out, background 150ms ease-out, translate 340ms var(--ease-fluid, ease);
+  }
+  .to-top { transition: opacity 240ms ease, transform 560ms var(--spring, ease), translate 340ms var(--ease-fluid, ease); }
+  body.hdr-hidden .al-island-fab,
+  body.hdr-hidden .to-top { translate: 0 var(--mbar-h); }
+}
+@media (max-width: 560px) and (prefers-reduced-motion: reduce) {
+  .site-header, .mbar, .section-nav { transition: none; }
+}
