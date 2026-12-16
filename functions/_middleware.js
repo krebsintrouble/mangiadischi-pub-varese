@@ -79,10 +79,10 @@ const STYLE = `
 @font-face{font-family:"Red Hat Mono";src:url(/assets/fonts/red-hat-mono-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
   background:radial-gradient(120% 80% at 50% 40%,#1c1b1b 0%,#0e0e0e 60%,#080808 100%);
   color:#F4F0EF;font-family:Mulish,system-ui,sans-serif;text-align:center;padding:32px 20px;overflow-x:hidden}
-.stage{display:flex;flex-direction:column;align-items:center;gap:clamp(22px,4vh,36px);width:100%}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,36px);width:100%}
 .logo{width:min(440px,78vw);height:auto;opacity:0;transform:translateY(14px) scale(.96);
   animation:pop 900ms cubic-bezier(.22,1.3,.36,1) 150ms forwards;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
 .disc{position:relative;width:clamp(120px,22vh,170px);aspect-ratio:1;opacity:0;transform:scale(.6) rotate(-40deg);
@@ -91,14 +91,13 @@ body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;jus
   box-shadow:0 20px 50px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.05)}
 .disc::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(244,240,239,.08);
   animation:ring 2.4s ease-out 1.4s infinite}
-h1{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(34px,7vw,64px);
+h1{margin:0;display:grid;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(34px,7vw,64px);
   line-height:1.02;letter-spacing:-.02em;opacity:0;transform:translateY(16px);animation:rise 900ms cubic-bezier(.22,.8,.26,1) 800ms forwards}
 .sub{margin:0;font-family:"Red Hat Mono",monospace;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:#B9B3B1;
   opacity:0;animation:rise 900ms cubic-bezier(.22,.8,.26,1) 1000ms forwards;line-height:2}
 .ig{color:#F4F0EF;text-decoration:none;border-bottom:1px solid rgba(244,240,239,.35)}
 .ig:hover{border-color:#F4F0EF}
-.admin{position:fixed;right:16px;bottom:14px;font-family:"Red Hat Mono",monospace;font-size:10.5px;letter-spacing:.2em;
-  text-transform:uppercase;color:#6f6a69;text-decoration:none;padding:8px}
+.admin{color:#6f6a69;text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
 .admin:hover,.admin:focus-visible{color:#F4F0EF}
 form{display:grid;gap:12px;width:min(340px,88vw);margin-top:4px;opacity:0;animation:rise 800ms cubic-bezier(.22,.8,.26,1) 600ms forwards}
 label{display:grid;gap:6px;text-align:left;font-family:"Red Hat Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#B9B3B1}
@@ -112,12 +111,17 @@ button:active{transform:scale(.98)}
 .back{font-family:"Red Hat Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8a8483;text-decoration:none}
 .back:hover{color:#F4F0EF}
 .small-logo{width:min(260px,62vw)}
+.tl{grid-area:1/1;text-wrap:balance;opacity:0;animation:tl 9s cubic-bezier(.22,.8,.26,1) infinite}
+.tl-it{animation-delay:4.5s}
+@keyframes tl{0%{opacity:0;transform:translateY(14px);filter:blur(6px)}7%,43%{opacity:1;transform:none;filter:blur(0)}50%,100%{opacity:0;transform:translateY(-12px);filter:blur(6px)}}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;width:100%;font-family:"Red Hat Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#6f6a69;opacity:0;animation:rise 900ms cubic-bezier(.22,.8,.26,1) 1200ms forwards}
+.foot p{margin:0}
 @keyframes pop{to{opacity:1;transform:none}}
 @keyframes drop{to{opacity:1;transform:none}}
 @keyframes rise{to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes ring{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important}.disc img{animation:spin 6s linear infinite!important}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important}.tl{animation:tlr 9s steps(1) infinite!important;transform:none!important;filter:none!important}.tl-it{animation-delay:4.5s!important}@keyframes tlr{0%{opacity:1}50%{opacity:0}}.disc img{animation:spin 6s linear infinite!important}}
 `;
 
 function head(title, extra = '') {
@@ -144,11 +148,14 @@ function splash(next) {
 <main class="stage">
   <img class="logo" src="/assets/images/logo-wordmark.png" alt="Mangiadischi Pub" width="1000" height="424">
   <div class="disc" aria-hidden="true"><img src="/assets/images/vinyl-320.webp" alt="" width="160" height="160"></div>
-  <h1>Serving you soon.</h1>
-  <p class="sub">Apriamo a breve · Opening soon<br>Via Felice Cavallotti, 4 · Varese<br>
+  <h1 aria-label="Serving you soon. Presto al vostro servizio."><span class="tl tl-en" lang="en" aria-hidden="true">Serving you soon.</span><span class="tl tl-it" aria-hidden="true">Presto al vostro servizio.</span></h1>
+  <p class="sub">Via Felice Cavallotti, 4 · Varese<br>
   <a class="ig" href="https://instagram.com/mangiadischi_pub_varese" target="_blank" rel="noopener">@mangiadischi_pub_varese</a></p>
 </main>
-<a class="admin" href="/__admin?next=${encodeURIComponent(next)}">Admin</a>
+<footer class="foot">
+  <p>© 2026 Mangiadischi Pub Varese · Tutti i diritti riservati · All rights reserved</p>
+  <a class="admin" href="/__admin?next=${encodeURIComponent(next)}">Admin</a>
+</footer>
 </body></html>`;
 }
 
