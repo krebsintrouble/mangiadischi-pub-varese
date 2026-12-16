@@ -868,3 +868,7 @@ html.intro-play .mbar { animation: intro-lift 900ms var(--spring-soft) 600ms bot
     height: calc(var(--mbar-h) + 64px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* Page-to-page transitions: only the logo + spinning vinyl (no progress line / caption) */
+html.intro-leave .intro-meta,
+html.intro-arrive .intro-meta { display: none !important; }
