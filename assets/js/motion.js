@@ -442,6 +442,33 @@
       }
     }
 
+    /* Phones: the week list folds to today's row + a toggle (CSS hides
+       the toggle above 560px, so desktop always shows the full week). */
+    var isEN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    Array.prototype.forEach.call(weeks, function (w) {
+      if (w.querySelector('.hw-more')) return;
+      var ul = w.querySelector('ul');
+      if (!ul) return;
+      if (!ul.id) ul.id = 'hw-list-' + Math.random().toString(36).slice(2, 7);
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'hw-more';
+      more.setAttribute('aria-controls', ul.id);
+      var lblOpen = isEN ? 'All opening hours' : 'Tutti gli orari';
+      var lblClose = isEN ? 'Show less' : 'Mostra meno';
+      var sync = function () {
+        var open = w.classList.contains('is-expanded');
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+        more.innerHTML = '<span>' + (open ? lblClose : lblOpen) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      };
+      more.addEventListener('click', function () {
+        w.classList.toggle('is-expanded');
+        sync();
+      });
+      sync();
+      ul.parentNode.insertBefore(more, ul.nextSibling);
+    });
+
     Array.prototype.forEach.call(weeks, function (w) {
       var badge = w.querySelector('.hw-status');
       if (badge) {

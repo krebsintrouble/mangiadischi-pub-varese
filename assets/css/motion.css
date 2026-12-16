@@ -912,3 +912,120 @@ html.hdr-measure *, html.hdr-measure *::before, html.hdr-measure *::after { tran
 @media (max-width: 560px) and (prefers-reduced-motion: reduce) {
   .site-header, .mbar, .section-nav { transition: none; }
 }
+
+/* =========================================================
+   PHONES: THEME TOGGLE LIVES IN THE FOOTER (≤560px)
+   Header is just logo · status · IT|EN. The .site-nav keeps the old
+   toggle's 42 → 32px height so the header (and section-nav offsets)
+   don't change.
+   ========================================================= */
+.site-footer-bottom .footer-theme { display: none; }
+@media (max-width: 560px) {
+  .site-nav .theme-toggle:not(.footer-theme) { display: none; }
+  .site-nav { min-height: 42px; transition: min-height 450ms var(--ease-fluid, ease); }
+  body.is-scrolled .site-nav { min-height: 32px; }
+  .site-footer-bottom .footer-theme {
+    display: inline-flex;
+    width: auto;
+    height: 40px;
+    gap: 8px;
+    margin: 0 auto 14px;
+    padding: 0 16px;
+    font-family: "Red Hat Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .site-footer-bottom .footer-theme .theme-toggle-label { display: inline; }
+  .site-footer-bottom { display: flex; flex-direction: column; align-items: center; }
+}
+
+/* =========================================================
+   PHONES: CALMER HOMEPAGE HERO (≤560px)
+   Wordmark, rotating line and one button. The subline and the
+   "Chi siamo / About" button go (About is in the bottom bar); the rotator
+   is smaller and keeps a fixed two-line box so the page doesn't jump
+   when a longer phrase rotates in.
+   ========================================================= */
+@media (max-width: 560px) {
+  .hero[data-surface="dark"] { min-height: calc(100svh - 62px); }
+  .hero[data-surface="dark"] .hero-subline,
+  .hero[data-surface="dark"] .cta-row .btn.secondary { display: none; }
+  .hero[data-surface="dark"] h1.hero-rotator {
+    font-size: clamp(30px, 8.6vw, 44px);
+    line-height: 1.05;
+    min-height: 2.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 28px;
+  }
+  .hero[data-surface="dark"] .scroll-hint { margin-top: 44px; }
+}
+
+/* =========================================================
+   PHONES: ONE "WHERE & WHEN" BLOCK (≤560px)
+   The visit cards repeated the address/hours/contacts that the map card
+   and the footer already show. On phones: visit intro → map card with
+   address, today's hours (full week behind "Tutti gli orari"), the
+   directions buttons, then a compact map.
+   ========================================================= */
+.hw-more { display: none; }
+@media (max-width: 560px) {
+  .visit .info-grid { display: none; }
+  .visit .visit-head { margin-bottom: 0; }
+  .visit { padding-bottom: 20px; }
+  .visit ~ .map-section {
+    border-top: 0;
+    padding-top: 8px;
+    background: var(--surface-dim);
+  }
+  .map-section-head { display: none; }
+  .map-layout { display: flex; flex-direction: column; gap: 14px; }
+  .map-sidebar { order: -1; padding: 20px; }
+  .map-frame { min-height: 200px; }
+
+  .hours-week:not(.is-expanded) li:not(.is-today) { display: none; }
+  .hw-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding: 10px 2px;
+    background: none;
+    border: 0;
+    color: var(--ink-muted);
+    font-family: "Red Hat Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .hw-more svg { width: 14px; height: 14px; transition: transform 300ms var(--ease-fluid, ease); }
+  .hours-week.is-expanded .hw-more svg { transform: rotate(180deg); }
+  .hw-more:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+}
+
+/* =========================================================
+   PHONES: TIDIER DISH CARDS (≤560px)
+   Allergens become small numbered chips (no icon) on one tight row,
+   still tappable for the info popover; card padding tightened.
+   ========================================================= */
+@media (max-width: 560px) {
+  .item { padding: 16px 16px 14px; gap: 8px; }
+  .item-allergens { gap: 4px; margin-top: 2px; }
+  .item-allergens .label { font-size: 9px; letter-spacing: 0.16em; margin-right: 4px; }
+  .item-allergens .allergen-pill,
+  .item-allergens button.allergen-pill {
+    gap: 0;
+    min-width: 0;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .item-allergens .allergen-pill .al-ico { display: none; }
+}
