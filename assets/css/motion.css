@@ -914,33 +914,6 @@ html.hdr-measure *, html.hdr-measure *::before, html.hdr-measure *::after { tran
 }
 
 /* =========================================================
-   PHONES: THEME TOGGLE LIVES IN THE FOOTER (≤560px)
-   Header is just logo · status · IT|EN. The .site-nav keeps the old
-   toggle's 42 → 32px height so the header (and section-nav offsets)
-   don't change.
-   ========================================================= */
-.site-footer-bottom .footer-theme { display: none; }
-@media (max-width: 560px) {
-  .site-nav .theme-toggle:not(.footer-theme) { display: none; }
-  .site-nav { min-height: 42px; transition: min-height 450ms var(--ease-fluid, ease); }
-  body.is-scrolled .site-nav { min-height: 32px; }
-  .site-footer-bottom .footer-theme {
-    display: inline-flex;
-    width: auto;
-    height: 40px;
-    gap: 8px;
-    margin: 0 auto 14px;
-    padding: 0 16px;
-    font-family: "Red Hat Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .site-footer-bottom .footer-theme .theme-toggle-label { display: inline; }
-  .site-footer-bottom { display: flex; flex-direction: column; align-items: center; }
-}
-
-/* =========================================================
    PHONES: CALMER HOMEPAGE HERO (≤560px)
    Wordmark, rotating line and one button. The subline and the
    "Chi siamo / About" button go (About is in the bottom bar); the rotator
